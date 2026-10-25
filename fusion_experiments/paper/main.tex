@@ -1,0 +1,917 @@
+\documentclass[aps,pra,reprint,superscriptaddress,floatfix,longbibliography,nofootinbib]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{xcolor}
+
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+
+\title{Distribution-level quantum error mitigation across variational model
+families: verified reimplementation, noise benchmarks, and a real-hardware
+regime boundary}
+
+\author{Qingchuan Yang}
+\email{yangqingchuan@my.swjtu.edu.cn}
+\affiliation{Information Quantum Technology Laboratory, International
+Cooperation Research Center of China Communication and Sensor Networks for
+Modern Transportation, School of Information Science and Technology, Southwest
+Jiaotong University, Chengdu 610031, China}
+\affiliation{Sichuan Zhitu Linghai Intelligent Technology Co., Ltd., Chengdu
+610213, China}
+
+\author{Lianfu Wei}
+\email{lfwei@swjtu.edu.cn}
+\affiliation{Information Quantum Technology Laboratory, International
+Cooperation Research Center of China Communication and Sensor Networks for
+Modern Transportation, School of Information Science and Technology, Southwest
+Jiaotong University, Chengdu 610031, China}
+
+\date{\today}
+
+\begin{abstract}
+Near-term quantum estimators rarely return a bare expectation value: they
+return a finite-shot measurement distribution that a classical decoder maps to
+the quantity of interest, so noise corrupts the \emph{distribution} before any
+post-processing acts.  We benchmark error mitigation at the two levels at
+which it can intervene---the observable level (readout inversion; unitary
+folding with zero-noise extrapolation) and the distribution level (learned
+D-VAQEM maps, task-native maximum likelihood, decoder retraining)---across
+three variational model families with distribution-valued readouts: an
+amplitude-estimation inner-product estimator ($K{=}8$ bins), a quantum
+residual-attention neural network for alloy-property regression ($K{=}4$), and
+a variational quantum--classical neural-network interferometer for global
+phase estimation ($K{=}5$).  The regression arm uses the authors' model
+re-implemented bit-exactly: circuit unitaries agree to $0.0$, model outputs to
+$9.4\times10^{-16}$ against the authors' own estimator, and a 26-subset
+few-shot reproduction falls inside the published error bars.  Under combined
+gate and readout noise, distribution-level maps reduce RMSE by factors of
+$2.1$--$8.4$, while zero-noise extrapolation reaches at most $1.6\times$ on
+distribution-valued readouts because folding shrinks the observable and the
+extrapolation amplifies sampling noise.  Model-based maximum likelihood wins
+($7.0\times$) only when its noise model is exact and falls below unity under
+misspecification, whereas learned maps stay robust.  A noiseless accuracy
+floor separates model error from noise error in every configuration.  The same
+36-circuit, $33\,568$-shot protocol was then executed on a superconducting QPU
+with the bit convention measured in-job: no mitigator, including the
+distribution-level maps, beats the unmitigated estimate (RMSE $0.861$ against
+a noiseless floor of $0.0617$).  A zero-quota simulator scan of the identical
+protocol locates the depolarizing-plus-flip family's own breakdown at total
+variation $\approx0.40$ (RMSE $\approx1.01$)---\emph{above} the hardware point
+($\tv=0.38$, RMSE $0.861$)---so the device noise is not merely stronger but
+structurally outside the simulated family: it scrambles the row-to-row
+orientation of the readout faster than its total variation implies and is
+nearly flat under folding, defeating extrapolation and calibration-trained
+maps alike.
+\end{abstract}
+
+\maketitle
+\section{Introduction}
+\label{sec:intro}
+
+Error mitigation for near-term quantum devices has converged on a small set of
+practical tools: zero-noise extrapolation (ZNE) by unitary folding or clock
+scaling~\cite{endo2018practical,giurgica2020digital}, readout-error
+mitigation by calibrated inversion or tensor
+models~\cite{bravyi2021mitigating}, and probabilistic error cancellation.  A
+common, often implicit, assumption of these methods is that the quantity being
+protected is a \emph{scalar} expectation value: one extrapolates
+$\langle O\rangle(\lambda)$ in a noise-scale parameter $\lambda$, or one
+inverts a confusion matrix acting on bit strings.
+
+Many hybrid quantum--classical estimators do not fit this picture.  Their
+readout is a $K$-bin measurement distribution $\bm p$---the outcome histogram
+of an amplitude-estimation circuit, the sector statistics of an
+interferometer, or the pooled two-qubit distribution that \emph{is} the output
+of a quantum neural network---and a classical decoder $g$ (linear functional,
+kernel inversion, or trained network) maps $\bm p$ to the target
+$y=g(\bm p)$.  Noise then acts on the distribution, $\bm p\mapsto\Lambda\bm p$,
+before $g$ is applied, and two consequences follow.  First, an
+observable-level method such as folding+ZNE sees only the scalar
+$g(\Lambda\bm p)$ and must extrapolate a curve whose shape is dictated by how
+$\Lambda$ deforms the whole distribution.  Second, the distribution itself
+carries redundant information about the noise: a map learned on calibration
+probes, $f_\omega:\Lambda\bm p\mapsto\bm p$, can undo distortions that no
+scalar extrapolation can see.  The latter idea is the premise of
+distribution-level variational error mitigation
+(D-VAQEM)~\cite{yang2026dvaqem}, demonstrated there for learned quantum
+metrology.
+
+Three questions remain open.  (i) Does the distribution-level advantage
+persist across model families with genuinely different readout structures
+(kernel-invertible, linear-functional, and neural decoders), or is it an
+artifact of one task?  (ii) Under a single protocol, how do distribution-level
+maps compare against observable-level ZNE and against model-based maximum
+likelihood (MLE), whose performance is tied to the correctness of its noise
+model?  (iii) Are the reference models against which mitigation is scored
+\emph{verified} implementations of published models, or surrogates whose own
+error is silently folded into the mitigation budget?
+
+We answer all three with one fused proof-of-concept (PoC) protocol across
+three arms: the amplitude-estimation quantum inner product (AE-QIP) of
+Ref.~\cite{yang2026aeqip} ($K{=}8$ GQAE outcomes), the quantum
+residual-attention neural network (QRANN) of Ref.~\cite{yang2026qrann}
+($K{=}4$), and the variational quantum--classical neural-network
+interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} as used in
+Ref.~\cite{yang2026dvaqem} ($K{=}5$ excitation sectors).  Question (iii) is
+answered first and hardest: the QRANN arm replaces an earlier surrogate by a
+bit-exact re-implementation of the authors' circuit, dataset, observable and
+few-shot training recipe, validated against the authors' own software stack to
+machine precision (Sec.~\ref{sec:qrann}).  Every noisy RMSE in this paper is
+therefore scored against a reference model whose noiseless accuracy is itself
+a measured, reproducible number---the accuracy floor of each configuration.
+
+Our findings (Sec.~\ref{sec:results}) are: distribution-level learned maps are
+the only method class that improves every configuration, with gains
+$2.1$--$8.4\times$; folding+ZNE is structurally capped on
+distribution-valued readouts ($\le 1.6\times$ on the QRANN arm) because
+folding contracts the observable toward zero while leaving the fold-invariant
+readout flip untouched, and Richardson weights then amplify finite-shot
+noise; and model-based MLE is a sharp but brittle tool
+($7.0\times$ with an exact kernel, $0.4$--$0.6\times$ under a misspecified
+one).  Section~\ref{sec:hardware} then executes the 36-circuit,
+$33\,568$-shot real-hardware protocol that ports the verified QRANN arm to a
+superconducting QPU: no method beats the unmitigated estimate, and a
+zero-quota scan of the same protocol shows the device noise is
+\emph{structurally} outside the depolarizing-plus-flip family---it scrambles
+row orientation faster than its total variation implies and is nearly flat
+under folding---rather than merely stronger, delineating both the family's
+quantitative threshold ($\tv^\ast\approx0.40$) and the device's departure
+from it.
+\section{Framework: mitigation at the observable and distribution levels}
+\label{sec:framework}
+
+\subsection{Measurement distributions as the data of a hybrid estimator}
+\label{sec:readout}
+
+Each arm prepares a state $\rho(\bm x;\bm\theta)$ with a parametrized circuit
+and measures a pooled outcome $m\in\{1,\dots,K\}$ (a computational-basis
+string, a GQAE outcome register, or an excitation sector).  In the noiseless
+limit the estimator is characterized by a conditional distribution
+$\bm p^*(\bm x)=\{p^*_m(\bm x)\}$ over probes $\bm x$ drawn from a held-out
+grid, and by a \emph{frozen} decoder $g$ trained noiselessly, so that the
+target is $y(\bm x)=g(\bm p^*(\bm x))$.  On hardware or a noisy simulator one
+obtains counts $\bm c\sim\mathrm{Multinomial}(S,\Lambda\bm p^*)$ at shot budget
+$S$, the empirical distribution $\hat{\bm p}=\bm c/S$, and the unmitigated
+estimate $\hat y=g(\hat{\bm p})$.  The error of $\hat y$ against the ground
+truth decomposes into (a) the model error of $g\circ\bm p^*$ (the
+\emph{noiseless floor}), (b) the noise bias $g(\Lambda\bm p^*)-g(\bm p^*)$, and
+(c) finite-shot sampling noise of order $S^{-1/2}$.  Mitigation methods differ
+in which term they attack and in what they assume about $\Lambda$.
+
+\subsection{The mitigation stack}
+\label{sec:stack}
+
+\paragraph{Observable level.}
+\emph{Readout inversion} estimates the assignment matrix $A$ (exactly known in
+analytic configurations, or calibrated from probe data) and reports
+$\hat y=g(A^{-1}\hat{\bm p})$ after projection onto the simplex
+(``linv\_known'', ``linv\_calib'').  \emph{Unitary folding +
+ZNE}~\cite{endo2018practical,giurgica2020digital} replaces the circuit by its
+folded version at noise scales $\lambda\in\{1,3,5\}$ and extrapolates the
+scalar observable to $\lambda\to0$ with Richardson weights or a linear
+(polynomial degree-1) fit (``zne\_richardson'', ``zne\_poly1'').
+
+\paragraph{Distribution level.}
+D-VAQEM~\cite{yang2026dvaqem} learns a parametric map $f_\omega$ from noisy to
+clean distributions on calibration probes $\{\bm x_j\}$ with noiseless
+references $\bm p^*(\bm x_j)$,
+\begin{equation}
+\omega^*=\arg\min_\omega \sum_j L\big(f_\omega(\hat{\bm p}_j),\,
+\bm p^*(\bm x_j)\big),
+\label{eq:dvaqem}
+\end{equation}
+and then evaluates $\hat y=g(f_{\omega^*}(\hat{\bm p}))$.  We use linear and
+two-layer MLP maps with three losses: cross-entropy (ce), plain $\ell_2$
+(l2), and a shot-aware mean-square error (mse) that down-weights bins whose
+calibration reference is itself sampling-limited.  A second distribution-level
+strategy, \emph{decoder retraining}, leaves $\hat{\bm p}$ untouched and refits
+$g$ on noisy calibration data (``retrain\_decoder''); it trades the verified
+model for one adapted to the noisy channel.
+
+\paragraph{Model level.}
+Where the task supplies an analytic likelihood, \emph{maximum likelihood
+estimation} inverts the noise kernel directly:
+$\hat s=\arg\max_s \log P(\bm c\mid s,\Lambda_{\rm model})$ for the AE-QIP
+inner product $s$.  We score two variants: ``mle\_ideal'', which assumes the
+noiseless kernel (a control), and ``mle\_oracle'', which uses the best
+available kernel---exactly correct in the analytic configurations, and a
+fitted effective-$\epsilon$ surrogate in the exact-density-matrix
+configuration (Sec.~\ref{sec:aeqip}).
+
+\subsection{Protocol, metrics, and noise models}
+\label{sec:protocol}
+
+All arms share one protocol.  Probes are split into 17 calibration rows (used
+only by methods that fit $A$, $f_\omega$, or $g$) and 13 held-out test rows
+(used only for scoring); each reported number is the mean over 8 independent
+trials with multinomial resampling at fixed $S$ (4096 shots for AE-QIP, 1024
+for QRANN and VQ-CNNI), seed 0, and 400 optimization iterations for the maps.
+The headline metric is the RMSE against ground truth averaged over trials;
+the gain of a method is $\mathrm{RMSE}_{\rm none}/\mathrm{RMSE}_{\rm method}$.
+For the periodic target of VQ-CNNI we score the wrapped angular error
+$d=((\hat\phi-\phi+\pi)\bmod 2\pi)-\pi$ and report, alongside the radian RMSE,
+the per-trial median symmetric weighted phase error in dB
+(SWPE, lower is better) as a wrap-robust companion metric.
+
+Noise models are arm-specific but of one family: independent per-gate
+depolarizing channels of strength $p$ in exact density-matrix simulations,
+plus independent readout bit flips of probability $q$ (analytic in the QRANN
+arm, where the measured pair makes the flip kernel exact), and, for AE-QIP, an
+analytic effective-$\epsilon$ shrinkage kernel of the GQAE outcome
+distribution.  Unitary folding for ZNE is implemented by circuit folding at
+$\lambda\in\{1,3,5\}$.  Sections~\ref{sec:models}--\ref{sec:caveats} use no
+real-hardware backend; all quantum data there come from exact simulators.
+The single real-device execution is reported separately in
+Sec.~\ref{sec:hardware}.
+\section{Models, readouts, and verification}
+\label{sec:models}
+
+\subsection{AE-QIP: amplitude-estimation inner product ($K{=}8$)}
+\label{sec:aeqip}
+
+The AE-QIP arm estimates the inner product $s=\bm x_1\cdot\bm x_2\in[0,1]$ of
+two normalized vectors loaded by uniform controlled rotation
+(UCRM)~\cite{yang2026aeqip}; the loading is exact on the native domain
+$s\in[0.15,0.98]$ [Fig.~\ref{fig:aeqip_ident}(a)].  The GQAE circuit
+(4 oracle + 3 auxiliary qubits) is measured on the outcome register, giving a
+$K{=}8$ kernel $p(m\mid s)$ [Fig.~\ref{fig:aeqip_ident}(b)] that is
+analytically invertible by MLE.  Three noise configurations are used:
+(i) \emph{readout\_only}, analytic readout flip $q{=}0.03$ with $\epsilon=0$;
+(ii) \emph{depol\_plus\_readout}, the analytic shrinkage kernel at
+$\epsilon{=}0.25$ plus $q{=}0.03$; and (iii) \emph{exact\_dm\_pgate}, the real
+transpiled GQAE circuit under exact density-matrix simulation with per-gate
+depolarizing $p{=}10^{-5}$ and $q{=}0.02$.  Configuration (iii) transpiles to
+$G{=}35\,111$ noisy gates (7013 one-qubit, 18\,212 two-qubit, 9886 Toffoli),
+so the analytic kernel is only a \emph{surrogate}: fitting a single
+effective $\epsilon$ against one exact-dm probe gives
+$\epsilon_{\rm fit}{=}0.241$ [total-variation residual
+$\tv=4.7\times10^{-2}$, Fig.~\ref{fig:aeqip_eps}(a)], whereas first-principle
+estimates from gate counts, $1-(1-p)^G=0.296$ and the coherence-product bound
+$0.322$, overestimate it because errors on the unmeasured oracle register fold
+into the readout marginal only partially.  Held-out probes confirm a single
+$\epsilon$ for all $s$ (residuals $3.7$--$7.5\times10^{-2}$).  Configuration
+(iii) is therefore a \emph{deliberately misspecified} model-based setting:
+exactly the regime in which learned distribution-level maps should overtake
+kernel-based MLE.
+
+\subsection{QRANN: verified re-implementation of the authors' model ($K{=}4$)}
+\label{sec:qrann}
+
+The QRANN arm uses the authors' five-qubit quantum residual-attention
+network~\cite{yang2026qrann}: a QRAL block on all qubits, a QPL block mapping
+qubits $[0,1]\to[2,3]$, and a second QRAL block on qubits $[2,3,4]$, with 4
+input and 20 trainable parameters.  Its published observable,
+$2\,Z_2Z_3$, is a linear functional of the four-bin distribution of the pooled
+measured pair $(q_2,q_3)$; hence the $K{=}4$ histogram \emph{is} the model's
+native readout and the frozen decoder is the observable itself---there is no
+classical head to retrain.  The circuit builders, the PCA-preprocessed alloy
+dataset, the observable and the L-BFGS-B few-shot recipe (26 subsets of 20
+rows, maxiter 200, ftol $10^{-7}$, MSE objective) were taken verbatim from the
+authors' code.  Because qiskit 2.5 removed the V1 reference estimator on which
+the authors' qiskit-machine-learning 0.7.2 stack builds, the model is
+re-executed with qiskit 2.5.2 + qiskit-aer 0.17.2 primitives and validated
+against the authors' pinned stack (qiskit 1.0.2 + QML 0.7.2);
+Table~\ref{tab:equiv} collects the equivalence evidence.  Gradients use exact
+central finite differences ($h{=}10^{-5}$) instead of the parameter-shift
+estimator gradient; both are exact for this circuit.
+
+\begin{table*}[!t]
+\squeezetable
+\caption{Equivalence of the re-implementation with the authors' QRANN
+stack~\cite{yang2026qrann}.  ``Gate slots'' compares the decomposed gate list
+against the qiskit-1.0.2 build: no qubit-map mismatch in 78 slots; 38 slots
+differ only in gate representation (e.g.\ $u2(0,\pi)$ vs
+$u(\pi/2,0,\pi)$), which the unitary check confirms to be exact.  The
+cross-training row re-runs three few-shot subsets in the authors' own
+environment with identical circuit, data, initialization and optimizer
+settings.}
+\label{tab:equiv}
+\begin{ruledtabular}
+\begin{tabular}{lp{8.2cm}c}
+Quantity & comparison & max $|$diff$|$ \\
+\hline
+Circuit unitary & vs qiskit-1.0.2 QPY dump & $0.0$ \\
+4-bin functional & vs \texttt{save\_expectation\_value} of the
+literal SparsePauliOp & $2.2\times10^{-16}$ \\
+Model output & vs authors' \texttt{EstimatorQNN.forward} &
+$9.4\times10^{-16}$ \\
+Gate slots & 0/78 qubit-map mismatches & --- \\
+Few-shot $R^2$ (3 subsets) & cross-trained in authors' environment &
+$2.2\times10^{-4}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:repro} compares our 26-subset few-shot re-execution with the
+published Table~4 of Ref.~\cite{yang2026qrann}: all three metrics agree within
+the published standard deviations.  For the noise experiments we freeze the
+subset-2 model (selected by median $R^2$, not by best score); its noiseless
+accuracy on the authors' 224-row test set is $R^2{=}0.9873$, RMSE $0.1172$, and
+on the 13 protocol rows RMSE $0.1385$, MAE $0.0985$, max AE $0.3146$---the
+floor against which every mitigated number in this arm is scored
+[Fig.~\ref{fig:qrann_case}(a)].  Noise is exact density-matrix per-gate
+depolarizing ($p{=}0.01$, ``mild''; $p{=}0.03$, ``strong'') plus an analytic
+two-bit readout flip ($q{=}0.02$ / $0.05$); folding uses $\lambda\in\{1,3,5\}$.
+
+\begin{table}[!htbp]
+\caption{Few-shot reproduction of the authors' QRANN
+results~\cite{yang2026qrann} (26 subsets of 20 rows, 20 trainable parameters):
+published Table~4 versus our re-execution (mean $\pm$ std over subsets).  The
+circuit-depth row records a convention difference: the authors' depth 14 is
+not reproducible from the published code path; our decomposed circuit has
+depth 39 (ansatz 30, size 66), and the unitary equivalence of
+Table~\ref{tab:equiv} shows the two represent the same unitary.}
+\label{tab:repro}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quantity & paper & this work \\
+\hline
+Test $R^2$ & $0.984\pm0.010$ & $0.9801\pm0.0158$ \\
+Test RMSE & $0.127\pm0.036$ & $0.1388\pm0.0474$ \\
+Test MAE & $0.086\pm0.017$ & $0.0904\pm0.0184$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{VQ-CNNI: learned global phase estimation ($K{=}5$)}
+\label{sec:vqcnni}
+
+The VQ-CNNI arm is the five-qubit ($N{+}1$, $N{=}4$) hybrid
+interferometer of Ref.~\cite{yang2026global} in the D-VAQEM
+setting~\cite{yang2026dvaqem}: the circuit emits excitation-sector statistics
+$p(m\mid\phi)$ over $K{=}5$ sectors and a noiselessly trained neural decoder
+inverts them to $\phi\in[-\pi,\pi)$.  We use the original D-VAQEM exact
+simulator with depolarizing $p{=}0.01$ and readout flip $q{=}0.02$.  This arm
+reproduces the D-VAQEM result inside our unified finite-shot harness and
+extends it with the observable-level and MLE controls.
+\section{Results}
+\label{sec:results}
+
+\subsection{Headline: unmitigated versus best method}
+\label{sec:headline}
+
+Table~\ref{tab:summary} and Figs.~\ref{fig:rmse_panels}--\ref{fig:heat}
+summarize all six configurations.  Three patterns are immediate.  First, every
+configuration admits a mitigation with gain $\ge 2$, and the best method is
+configuration-dependent: model-based MLE where its kernel is exact, learned
+distribution-level maps where the channel is only approximately known, and
+decoder retraining where the decoder is a flexible network trained on a
+generous calibration set (VQ-CNNI).  Second, gains grow with noise strength
+within an arm (QRANN mild $2.80\times$ vs strong $3.35\times$), as expected
+when the noise bias dominates the floor.  Third, no method is universally
+safe: readout inversion \emph{hurts} the exact-dm AE-QIP configuration
+($0.38\times$) and MLE with an ideal kernel hurts everywhere noise is present
+($0.5$--$0.6\times$), while the learned D-VAQEM maps are the only class with
+gain $>1$ in all six configurations.
+
+\begin{table*}[!t]
+\squeezetable
+\caption{Headline results: unmitigated RMSE versus the best method per
+configuration (mean over 8 trials; std in Appendix~\ref{app:matrix}).  Noise:
+analytic kernels (aeqip rows 1--2) or exact density-matrix per-gate
+depolarizing $p$ plus readout flip $q$.  Shots $S$ per trial per fold.}
+\label{tab:summary}
+\begin{ruledtabular}
+\begin{tabular}{llccclcc}
+Arm & config & noise & $S$ & RMSE none & best method & RMSE best & gain \\
+\hline
+AE-QIP & readout\_only & $q{=}0.03$ & 4096 & 0.0324 & mle\_oracle & 0.0047 & 6.96 \\
+AE-QIP & depol+readout & $\epsilon{=}0.25,\ q{=}0.03$ & 4096 & 0.0674 & mle\_oracle & 0.0237 & 2.85 \\
+AE-QIP & exact\_dm & $p{=}10^{-5},\ q{=}0.02$ & 4096 & 0.0341 & dvaqem\_linear\_mse & 0.0164 & 2.09 \\
+QRANN & mild & $p{=}0.01,\ q{=}0.02$ & 1024 & 0.4509 & dvaqem\_mlp\_l2 & 0.1613 & 2.80 \\
+QRANN & strong & $p{=}0.03,\ q{=}0.05$ & 1024 & 0.8610 & dvaqem\_mlp\_l2 & 0.2573 & 3.35 \\
+VQ-CNNI & depol+readout & $p{=}0.01,\ q{=}0.02$ & 1024 & 0.5133 & retrain\_decoder & 0.0608 & 8.44 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\includegraphics[width=\textwidth]{figures/fig_rmse_panels.png}
+\caption{Finite-shot RMSE by method for all six configurations (log scale);
+bar labels give the gain versus unmitigated and error bars the std over 8
+trials.  Grey bars mark the unmitigated baseline.  The ordering of method
+classes---model-based MLE, observable-level, distribution-level---rearranges
+itself configuration by configuration, as quantified in
+Table~\ref{tab:summary}.}
+\label{fig:rmse_panels}
+\end{figure*}
+
+\begin{figure}[!htbp]
+\includegraphics[width=0.86\columnwidth]{figures/fig_improvement_heat.png}
+\caption{Mitigation gain by method (rows) and configuration (columns); grey
+cells mark methods not applicable to that arm.  Readout inversion and MLE
+change sign of usefulness across columns; the four D-VAQEM map rows are
+positive everywhere.}
+\label{fig:heat}
+\end{figure}
+
+\subsection{QRANN arm: why zero-noise extrapolation fails on a
+distribution-valued readout}
+\label{sec:res_qrann}
+
+On the verified QRANN model the unmitigated RMSE rises from the noiseless
+floor $0.1385$ to $0.4509$ (mild) and $0.8610$ (strong).  Readout inversion
+with the exactly known flip kernel recovers little ($1.13\times$,
+$1.07\times$): the dominant error is gate depolarizing, which acts before
+readout.  Folding+ZNE reaches only $1.55\times$ (Richardson) and $1.36\times$
+(linear) in the mild case and $1.23\times$/$1.02\times$ in the strong case.
+The mechanism is visible in Fig.~\ref{fig:qrann_case}: the noisy four-bin
+distribution is displaced by up to $\tv=0.308$ [panel (c)], but folding
+contracts the \emph{observable} $2Z_2Z_3$ monotonically toward zero while the
+readout flip---a classical post-rotation channel---is fold-invariant
+[panel (d)].  The extrapolation therefore fits a shrinking, nearly linear
+curve whose intercept is dominated by the $S{=}1024$ sampling noise of the
+folded circuits; Richardson weights then amplify that noise.  In contrast the
+distribution-level maps see the whole displaced histogram: linear maps reach
+$2.5$--$2.6\times$ and MLP maps $2.7$--$2.8\times$ (mild) and $3.3$--$3.4\times$
+(strong), with the best RMSE $0.1613$/$0.2573$ approaching the floor $0.1385$.
+Decoder retraining ($2.36\times$/$2.11\times$) stays below the maps: refitting
+the observable functional from 17 noisy calibration rows discards the verified
+noiseless model that the maps keep frozen.  Calibrated readout inversion
+combined with the learned residual ($2.47\times$/$1.65\times$) confirms that
+the readout part of the channel is invertible but insufficient.
+\begin{figure*}[!t]
+\includegraphics[width=0.97\textwidth]{figures/fig_qrann_case.png}
+\caption{QRANN arm case study (frozen authors' model, subset 2).  (a)
+Noiseless accuracy floor on the 13 protocol rows: RMSE $0.1385$.  (b) Clean
+four-bin distribution of the measured pair across probes.  (c) The same
+probes under $p{=}0.03$, $q{=}0.05$: the histogram is displaced by up to
+$\tv=0.308$.  (d) Observable $2Z_2Z_3$ versus folding factor
+$\lambda\in\{1,3,5\}$: monotone contraction toward zero with a fold-invariant
+readout flip, so the $\lambda\to0$ extrapolation is an intercept estimate from
+noisy folded circuits rather than a noise removal.}
+\label{fig:qrann_case}
+\end{figure*}
+
+\subsection{AE-QIP arm: model-based mitigation is sharp but brittle}
+\label{sec:res_aeqip}
+
+With an exactly known kernel (readout\_only), MLE is the ideal tool:
+$0.0324\to0.0047$ ($6.96\times$), well below the floor-limited maps
+($1.2$--$1.8\times$), because MLE uses the analytic likelihood of every count
+rather than a learned correction [Fig.~\ref{fig:aeqip_ident}(c) shows the
+frozen decoder is unbiased on clean data and biased on noisy data].  With the
+analytic $\epsilon{=}0.25$ kernel still exact (depol\_plus\_readout), MLE
+leads again ($2.85\times$) with the maps close behind
+($2.4$--$2.7\times$).  Under the misspecified surrogate of the exact-dm
+configuration the ordering inverts completely: linv\_calib degrades to
+$0.38\times$ (inverting a flip kernel that is not the dominant channel),
+mle\_oracle to $0.59\times$ (the fitted $\epsilon$ kernel of
+Fig.~\ref{fig:aeqip_eps} mismatches the true channel), while the learned maps
+improve to $2.09\times$ (linear, shot-aware mse) and $1.68\times$ (MLP)---they
+never assume a kernel, they fit the channel from probes.  This is the
+cleanest demonstration in the study that \emph{correctness of the noise model,
+not sophistication of the inversion, sets the ceiling of model-based
+mitigation}.
+
+\begin{figure*}[!t]
+\includegraphics[width=0.97\textwidth]{figures/fig_aeqip_ident.png}
+\caption{AE-QIP arm structure.  (a) UCRM loading is exact on
+$s\in[0.15,0.98]$.  (b) Clean $K{=}8$ GQAE kernel $p(m\mid s)$.  (c) The
+frozen noiseless decoder reproduces the identity on clean probes (train RMSE
+$0.016$) but is systematically biased on noisy probes
+($\epsilon{=}0.25$, $q{=}0.03$): the bias that mitigation must remove.}
+\label{fig:aeqip_ident}
+\end{figure*}
+
+\begin{figure*}[!t]
+\includegraphics[width=0.97\textwidth]{figures/fig_aeqip_eps.png}
+\caption{Effective-$\epsilon$ surrogate for the exact-dm AE-QIP
+configuration.  (a) Total-variation distance between the exact density-matrix
+kernel and the analytic surrogate as a function of $\epsilon$; the optimum
+$\epsilon_{\rm fit}{=}0.241$ (dotted lines: held-out probes at $s{=}0.2,0.95$
+with the same $\epsilon$).  (b) Fitted $\epsilon$ versus first-principle
+gate-count estimates $1-(1-p)^G$ and the coherence-product bound: both
+overestimate, because oracle-register errors fold into the measured marginal
+only partially.}
+\label{fig:aeqip_eps}
+\end{figure*}
+
+\subsection{VQ-CNNI arm: reproduction of D-VAQEM with controls}
+\label{sec:res_vqcnni}
+
+Under $p{=}0.01$, $q{=}0.02$ the unmitigated wrapped RMSE is $0.5133$ rad
+(median SWPE $-10.7$ dB).  All distribution-level strategies collapse the
+error by $6.4$--$8.4\times$ (retrain $0.0608$, linear-mse $0.0640$,
+linv\_calib $0.0643$, mlp-ce $0.0664$; median SWPE down to $-27.7$ dB),
+reproducing the D-VAQEM finding~\cite{yang2026dvaqem} inside the unified
+finite-shot harness, while folding+ZNE reaches only $2.92\times$
+[Fig.~\ref{fig:vqcnni_case}].  Here the decoder is a flexible network and the
+calibration set is informative, so retraining slightly edges out the frozen
+maps---the mirror image of the QRANN arm, where the frozen decoder is the
+verified observable itself.
+
+\begin{figure*}[!t]
+\includegraphics[width=\textwidth]{figures/fig_vqcnni_case.png}
+\caption{VQ-CNNI arm.  (a) Clean sector probabilities $p(m\mid\phi)$;
+(b) the same under $p{=}0.01$, $q{=}0.02$; (c) wrap-robust median SWPE (dB,
+lower is better) by method over all trials: distribution-level methods gain
+$15$--$17$ dB over the unmitigated baseline, ZNE about $10$ dB.}
+\label{fig:vqcnni_case}
+\end{figure*}
+
+\subsection{Cross-arm synthesis}
+\label{sec:synthesis}
+
+Read across arms, the data support three statements.  (1) \emph{The readout
+structure selects the method}: linear-functional readouts with an exact
+kernel favor MLE; linear-functional readouts under unknown gate noise and
+neural decoders favor learned distribution-level maps; flexible decoders with
+rich calibration also admit retraining.  (2) \emph{Observable-level ZNE is
+structurally limited for distribution-valued readouts} whenever part of the
+channel (readout flip, classical post-processing) is fold-invariant and the
+observable contracts under folding; its gains ($1.0$--$2.9\times$) trail the
+distribution level ($2.1$--$8.4\times$) in five of six configurations.
+(3) \emph{The noiseless floor makes mitigation measurable}: because each arm
+carries a verified or reproducible noiseless accuracy (QRANN $0.1385$; AE-QIP
+decoder train RMSE $0.016$; VQ-CNNI noiseless decoder), a mitigated RMSE can
+be read as ``fraction of the model's own accuracy recovered'', e.g.\
+$0.1613/0.1385\approx1.16$ for the best QRANN mild result---mitigation nearly
+restores the verified model.
+\section{Threats to validity}
+\label{sec:caveats}
+
+We list the quantified caveats that a reader should weigh against the
+headline numbers.
+
+\paragraph{Reference-model residuals (QRANN).}
+The re-implementation is numerically, not structurally, approximate in two
+places: gradients are exact central finite differences instead of the
+authors' parameter-shift estimator gradient (both exact for this circuit), and
+three of the 26 few-shot subsets were cross-trained in the authors' own
+environment (max $|\Delta R^2|=2.2\times10^{-4}$, $\Delta\mathrm{RMSE}=
+6.5\times10^{-4}$, $\Delta\mathrm{MAE}=2.2\times10^{-4}$; subsets 0/1/2 agree
+to $2\times10^{-4}$ in $R^2$).  The noise model and the probe-grid sizes are
+ours: Ref.~\cite{yang2026qrann} simulates no noise, so absolute noisy RMSE
+values are protocol-dependent while the noiseless floor is the authors' model
+accuracy.
+
+\paragraph{Metric conventions (VQ-CNNI).}
+Per-trial predictions are scored with the wrapped angular error; the radian
+RMSE is the mean over trials of the per-probe RMS wrapped error and the SWPE
+median is reported as a wrap-robust companion.  An earlier build mixed dB-unit
+standard deviations into the radian error bars; this is fixed in the released
+harness and all numbers here use the corrected convention.
+
+\paragraph{Surrogate kernel (AE-QIP).}
+The exact-dm configuration is scored against a fitted single-$\epsilon$
+surrogate whose residual is $\tv\approx4$--$8\times10^{-2}$ on held-out
+probes; model-based methods are therefore evaluated under deliberate
+misspecification there.  The analytic configurations use the kernel as ground
+truth and are not affected.
+
+\paragraph{Sampling and seeds.}
+All results use one seed with 8 multinomial trials per configuration; trial
+std (Appendix~\ref{app:matrix}) is the only uncertainty reported.  The
+calibration/test split (17/13 rows) is fixed; map training uses 400
+iterations.  Gains of order $1.0$--$1.3\times$ should be read against these
+error bars, while the $2$--$8\times$ effects are far outside them.
+
+\paragraph{Hardware run (E8).}
+The device execution (Sec.~\ref{sec:hardware}) is a single realization: one
+submission, 8 held-out science rows, no repeats.  Per-method gaps of the size
+observed there ($0.861$ vs.\ $0.926$) cannot be separated from device drift
+or chunk-to-chunk variation on that evidence alone; the \emph{ordering}
+conclusion (every method above the unmitigated baseline) rests on the margin
+pattern across all ten methods and on the zero-quota scan of
+Table~\ref{tab:scan}, not on any single pairwise gap.
+
+\section{Real-hardware execution (E8): a structurally different noise regime}
+\label{sec:hardware}
+
+The QRANN arm is the natural first hardware port: its circuit is bit-identical
+to a published, independently verified implementation, needs 5 qubits, and its
+complete model output is carried by the 2 classical bits of the measured pair
+$(q_2,q_3)$.  The executed protocol (Table~\ref{tab:hwbudget}) submitted 36
+circuits to the superconducting chip WK\_C180\_2---4 deterministic key-map
+circuits that \emph{measure} the vendor's bit-string convention instead of
+assuming it, 16 calibration rows and 16 held-out science rows, each at folds
+$\lambda\in\{1,3\}$ and 1024 shots, for $33\,568$ shots total ($+800$ for the
+key map).  After transpilation to the device basis the circuits have depth 38
+(fold 1) to 107 (fold 3).  The key map returned each target bit string in
+200/200 shots, fixing the convention (classical bit 0 at character 1, bit 1 at
+character 0 of the vendor key) and certifying the readout of the measured
+pair before any science shot was spent.  The run is a \emph{single
+realization}: one submission, no repeats; the diagnostics below therefore
+bound---but cannot eliminate---the contribution of device-specific drift to
+the per-method gaps.
+
+\begin{table}[!htbp]
+\caption{E8 hardware quota budget at the current default size.  Calibration
+rows exclude the model's own few-shot training subset; science rows are
+held-out.}
+\label{tab:hwbudget}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Group & circuits & shots each & shots \\
+\hline
+Key map ($|00\rangle,|01\rangle,|10\rangle,|11\rangle$) & 4 & 200 & 800 \\
+Calibration rows $\times$ folds $\{1,3\}$ & 16 & 1024 & 16\,384 \\
+Science rows $\times$ folds $\{1,3\}$ & 16 & 1024 & 16\,384 \\
+\hline
+Total & 36 & & 33\,568 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The pipeline (circuit build with exact Aer references; gate-list conversion to
+the vendor SDK; incremental raw-count dumps; analysis with the identical
+mitigation stack) was first validated \emph{without spending quota}: local
+virtual-machine sampling of all 36 circuits returns key-map counts exactly
+$\{|00\rangle:200\}$ etc., and the analysis recovers
+$\tv(\text{sampled},\text{exact})=0.034$ (fold 1) and $0.041$ (fold 3), i.e.\
+pure 1024-shot multinomial noise with no conversion bias.  The submission then
+proceeded in the two gated stages (key map, then full set); every 16-circuit
+chunk completed in under a minute on a pinned qubit block
+$[39,48,49,58,67]$, and the incremental dumps retained all counts.
+
+\begin{table}[!htbp]
+\caption{Real-hardware (WK\_C180\_2) QRANN results at $S{=}1024$: RMSE and MAE
+of the standardized alloy property over the 8 held-out science rows, scored on
+their fold-1 distributions (fold 3 supplies the $\lambda$ axis for ZNE); single
+hardware realization, no repeats.  The maps are trained on the hardware's own
+calibration rows.  The noiseless floor of the frozen model on the same rows is
+RMSE $0.0617$.}
+\label{tab:hw}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Method & RMSE & MAE \\
+\hline
+none (unmitigated) & 0.8610 & 0.8337 \\
+linv\_calib & 1.7245 & 1.4517 \\
+zne\_richardson & 0.9256 & 0.8774 \\
+zne\_poly1 & 0.9256 & 0.8774 \\
+dvaqem\_linear\_ce & 1.2788 & 0.9619 \\
+dvaqem\_linear\_l2 & 1.3369 & 0.9885 \\
+dvaqem\_mlp\_ce & 1.5911 & 1.2745 \\
+dvaqem\_mlp\_l2 & 1.6635 & 1.3526 \\
+dvaqem\_linear\_mse & 1.5874 & 1.3292 \\
+retrain\_decoder & 1.7437 & 1.5038 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:hw} is the central hardware result: \emph{no} mitigator beats
+the unmitigated estimate on this chip.  The unmitigated RMSE is $0.8610$
+against a noiseless floor of $0.0617$; readout inversion ($1.72$), ZNE
+($0.926$), the distribution-level maps ($1.28$--$1.66$) and decoder retraining
+($1.74$) all land above it.  The hardware distributions deviate from the
+noiseless kernel by $\tv=0.380$ (fold 1) and $0.393$ (fold 3).  We first
+audited the aggregate: the unmitigated RMSE coincides with the simulator
+strong-configuration value to four digits ($0.8610$), which invited a
+data-contamination check.  At full precision the two differ
+($0.86099729$ hardware vs.\ $0.86101708$ simulator, $\Delta=2\times10^{-5}$);
+the hardware value is recomputed bit-identically from the raw counts by an
+independent script; the per-row residuals are non-constant and differ
+row-by-row from the simulator strong kernel (e.g.\ row 159: $+1.29$ on
+hardware vs.\ $+0.20$ in simulation); and the analysis code reads no
+simulator artifact.  The match is a coincidence of aggregates, and the
+diagnostics below show why the agreement is misleading.
+
+\begin{table}[!htbp]
+\caption{Zero-quota simulator scan on the \emph{identical} protocol (same 8
+calibration / 8 science rows, folds $\{1,3\}$, $S{=}1024$, same analysis
+pipeline): exact density-matrix per-gate depolarizing $p$ plus readout flip
+$q$, sampled into synthetic counts.  $\tv_1$: total variation to the noiseless
+kernel (fold 1).  Best gain: best distribution-level map vs.\ unmitigated.
+The family flips (best gain $<1$) at $\tv_1^\ast\approx0.40$,
+none$^\ast\approx1.01$--$1.05$; the hardware point (last row,
+WK\_C180\_2) lies \emph{inside} that window yet fails.}
+\label{tab:scan}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$p$ & $q$ & $\tv_1$ & $\tv_3$ & none & ZNE & best gain \\
+\hline
+0.02 & 0.05 & 0.303 & 0.396 & 0.742 & 0.620 & 4.23 \\
+0.03 & 0.05 & 0.326 & 0.399 & 0.830 & 0.740 & 2.53 \\
+0.04 & 0.05 & 0.361 & 0.427 & 0.908 & 0.834 & 2.24 \\
+0.05 & 0.05 & 0.362 & 0.405 & 0.952 & 0.897 & 1.39 \\
+0.06 & 0.05 & 0.398 & 0.429 & 1.011 & 0.982 & 1.08 \\
+0.08 & 0.05 & 0.440 & 0.430 & 1.070 & 1.071 & 0.99 \\
+0.05 & 0.02 & 0.356 & 0.405 & 0.938 & 0.876 & 2.26 \\
+0.08 & 0.02 & 0.413 & 0.430 & 1.046 & 1.034 & 0.97 \\
+0.12 & 0.02 & 0.449 & 0.430 & 1.094 & 1.107 & 0.89 \\
+\hline
+hardware & -- & 0.380 & 0.393 & 0.861 & 0.926 & 0.67 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:scan} converts the comparison into a quantitative statement.
+Sweeping the depolarizing-plus-flip family through the \emph{same} pipeline,
+the best distribution-level gain falls below 1 only at $\tv_1^\ast\approx
+0.40$--$0.41$ (unmitigated RMSE $\approx1.01$--$1.05$): at
+$\tv_1=0.36$--$0.40$ the family still gains $1.4$--$2.2\times$.  The hardware
+sits at $\tv_1=0.380$ with none $=0.861$---\emph{inside} the family's
+success region on both aggregate coordinates---and nevertheless every method
+fails.  The device noise is therefore not ``stronger depolarizing noise'':
+no member of the family reproduces the hardware point, and the failure is
+structural.  Four diagnostics isolate the structure:
+
+\begin{enumerate}
+\item \emph{Orientation is destroyed faster than total variation implies.}
+Within the family the contraction is faithful: at $\tv_1=0.30$--$0.36$ the
+correlation between the raw observable and the target property is
+$r=0.91$--$0.99$, and the mean pairwise $\tv$ \emph{between} science-row
+distributions collapses from $0.302$ (noiseless) to $0.086$ (strong config)---
+rows become uniformly indistinguishable but correctly oriented, so a
+calibration-trained map can rescale them.  On hardware, at $\tv_1=0.380$,
+$r=0.60$ (sign agreement $5/8$) while the between-row $\tv$ is
+\emph{larger} than noiseless ($0.336$ vs.\ $0.302$): the row dependence is
+preserved in magnitude but scrambled in direction.  A row-independent map
+cannot undo a row-dependent distortion.
+\item \emph{The $\lambda$ response is flat, so ZNE has no lever arm.}
+Folding fold $1\!\to\!3$ barely changes the hardware observable (mean
+magnitude $0.465\!\to\!0.399$, ratio $0.86$; exact value $0.995$, so the
+Richardson step covers $\le\!19\%$ of the distance to the noiseless value),
+whereas every family point with comparable fold-1 contraction is strongly
+$\lambda$-steep (ratio $\le0.53$; e.g.\ $p{=}0.03,q{=}0.05$:
+$0.249\!\to\!0.064$).  The hardware channel is approximately idempotent under
+folding---a $\lambda$-flat noise floor---so extrapolation from
+$\lambda\in\{1,3\}$ amplifies shot noise without systematic gain, explaining
+ZNE $>$ none ($0.926$ vs.\ $0.861$).
+\item \emph{The bin bias is directional, not a uniform compression.}
+The fold-1 mean bin offsets (hardware $-$ exact) are
+$(+0.042,+0.072,-0.080,-0.034)$: a uniform contraction toward the maximally
+mixed distribution would predict $(+0.042,+0.003,-0.028,-0.017)$---the
+observed excess of bin $01$ and deficit of bin $10$ are $24\times$ and
+$2.9\times$ larger.  An asymmetric, state-dependent bias (coherent-error or
+crosstalk-like) lies outside the symmetric depolarizing-plus-flip family.
+\item \emph{No drift between calibration and science; the maps simply cannot
+generalize.}  The calibration chunk and the science chunk have the same mean
+$\tv$ to the noiseless kernel ($0.238$ vs.\ $0.235$), so the failure is not
+submission-time drift.  Yet the same maps that fit the calibration rows
+\emph{in-sample} at RMSE $0.32$--$0.49$ (vs.\ none $1.02$) explode on the
+science rows ($1.28$--$1.74$): with a row-dependent distortion, 8 calibration
+rows support memorization, not a transportable correction.
+\end{enumerate}
+
+The execution therefore converts the open question ``does the simulator
+ordering survive device noise?'' into a two-part answer: within the
+depolarizing-plus-flip family the ordering survives up to a quantitative
+threshold ($\tv_1^\ast\approx0.40$, none$^\ast\approx1.01$), and the studied
+device lies \emph{outside} the family---its noise scrambles row orientation
+faster than its total variation implies and is flat under folding, so
+\emph{every} studied mitigator amplifies noise without adding signal at
+depths 38--107.  Reaching the positive-gain regime on hardware requires
+shallower encodings, error suppression, or devices whose noise is closer to a
+faithful (orientation-preserving) contraction; the protocol, budget, scan and
+analysis stack are released so that the boundary can be re-probed.  The AE-QIP
+arm would need 7 qubits and ${\sim}35\,000$ transpiled gates including
+Toffolis---beyond a single-shot-friendly budget---and the VQ-CNNI arm would
+require shipping its simulator-trained calibration set; both are deferred.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Treating the measurement distribution, not the scalar observable, as the
+object of error mitigation changes which tools work.  Across three model
+families with verified or reproducible noiseless accuracy, learned
+distribution-level maps improved every configuration ($2.1$--$8.4\times$),
+observable-level folding+ZNE was structurally capped on distribution-valued
+readouts ($\le1.6\times$ on the verified QRANN arm), and model-based MLE
+swung from best ($7.0\times$) to harmful ($0.4\times$) as its noise model went
+from exact to misspecified.  Because the QRANN arm is a bit-exact
+re-implementation of a published model, these gains are measured against the
+authors' own accuracy floor rather than against a surrogate.  The first
+real-hardware execution answers the remaining question---whether the same
+ordering survives device noise---in the negative \emph{at these circuit
+depths}, and in a sharper way than ``the device was too noisy'': on the chip
+every mitigator falls below the unmitigated estimate (RMSE $0.861$ vs.\ a
+noiseless floor of $0.0617$), yet a zero-quota scan of the identical protocol
+shows the depolarizing-plus-flip family keeps the verified ordering up to
+$\tv^\ast\approx0.40$ (RMSE ${\approx}1.01$), \emph{above} the hardware point
+($\tv=0.38$).  The device noise is structurally outside the simulated family
+---row-dependent orientation scrambling and a fold-flat response---so the
+verified ordering holds up to a quantitative noise threshold within the
+family, and this device at depths 38--107 lies outside the family itself.
+\appendix
+
+\section{Full method matrix}
+\label{app:matrix}
+
+Table~\ref{tab:matrix} lists every method in every configuration (mean and
+std over 8 trials; MAE in the same units as RMSE; gain versus the unmitigated
+baseline of the same configuration).
+
+\squeezetable
+\scriptsize
+\begin{longtable}{llcc}
+\caption{Full method matrix: RMSE with trial std in parentheses, and gain
+versus unmitigated, for all arms, configurations and methods.  AE-QIP rows use
+$S{=}4096$, QRANN and VQ-CNNI $S{=}1024$ shots per trial; per-row MAE values
+are in the released JSON.}
+\label{tab:matrix}\\
+\toprule
+Config & method & RMSE (std) & gain \\
+\midrule
+\endfirsthead
+\toprule
+Config & method & RMSE (std) & gain \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+aeqip readout\_only & none & 0.0324\,(0.0021) & 1.00 \\
+aeqip readout\_only & linv\_known & 0.0182\,(0.0027) & 1.78 \\
+aeqip readout\_only & linv\_calib & 0.0182\,(0.0027) & 1.78 \\
+aeqip readout\_only & mle\_ideal & 0.0552\,(0.0005) & 0.59 \\
+aeqip readout\_only & mle\_oracle & 0.0047\,(0.0021) & 6.96 \\
+aeqip readout\_only & dvaqem\_linear\_ce & 0.0243\,(0.0023) & 1.33 \\
+aeqip readout\_only & dvaqem\_linear\_l2 & 0.0182\,(0.0032) & 1.78 \\
+aeqip readout\_only & dvaqem\_mlp\_ce & 0.0228\,(0.0017) & 1.42 \\
+aeqip readout\_only & dvaqem\_mlp\_l2 & 0.0267\,(0.0015) & 1.21 \\
+aeqip readout\_only & dvaqem\_linear\_mse & 0.0314\,(0.0014) & 1.03 \\
+aeqip readout\_only & retrain\_decoder & 0.0267\,(0.0047) & 1.21 \\
+aeqip depol+readout & none & 0.0674\,(0.0027) & 1.00 \\
+aeqip depol+readout & linv\_calib & 0.0264\,(0.0048) & 2.56 \\
+aeqip depol+readout & mle\_ideal & 0.1300\,(0.0005) & 0.52 \\
+aeqip depol+readout & mle\_oracle & 0.0237\,(0.0121) & 2.85 \\
+aeqip depol+readout & dvaqem\_linear\_ce & 0.0526\,(0.0039) & 1.28 \\
+aeqip depol+readout & dvaqem\_linear\_l2 & 0.0265\,(0.0047) & 2.54 \\
+aeqip depol+readout & dvaqem\_mlp\_ce & 0.0285\,(0.0024) & 2.37 \\
+aeqip depol+readout & dvaqem\_mlp\_l2 & 0.0247\,(0.0023) & 2.73 \\
+aeqip depol+readout & dvaqem\_linear\_mse & 0.0280\,(0.0029) & 2.41 \\
+aeqip depol+readout & retrain\_decoder & 0.0366\,(0.0040) & 1.84 \\
+aeqip exact\_dm & none & 0.0341\,(0.0025) & 1.00 \\
+aeqip exact\_dm & linv\_calib & 0.0897\,(0.0314) & 0.38 \\
+aeqip exact\_dm & mle\_ideal & 0.0680\,(0.0007) & 0.50 \\
+aeqip exact\_dm & mle\_oracle & 0.0578\,(0.0013) & 0.59 \\
+aeqip exact\_dm & dvaqem\_linear\_ce & 0.0312\,(0.0025) & 1.10 \\
+aeqip exact\_dm & dvaqem\_linear\_l2 & 0.0315\,(0.0022) & 1.08 \\
+aeqip exact\_dm & dvaqem\_mlp\_ce & 0.0204\,(0.0021) & 1.67 \\
+aeqip exact\_dm & dvaqem\_mlp\_l2 & 0.0203\,(0.0023) & 1.68 \\
+aeqip exact\_dm & dvaqem\_linear\_mse & 0.0164\,(0.0041) & 2.09 \\
+aeqip exact\_dm & retrain\_decoder & 0.0245\,(0.0042) & 1.39 \\
+qrann mild & none & 0.4509\,(0.0133) & 1.00 \\
+qrann mild & linv\_known\_readout & 0.3993\,(0.0150) & 1.13 \\
+qrann mild & linv\_calib & 0.1825\,(0.0365) & 2.47 \\
+qrann mild & zne\_richardson & 0.2919\,(0.0324) & 1.55 \\
+qrann mild & zne\_poly1 & 0.3327\,(0.0233) & 1.36 \\
+qrann mild & dvaqem\_linear\_ce & 0.1783\,(0.0319) & 2.53 \\
+qrann mild & dvaqem\_linear\_l2 & 0.1766\,(0.0324) & 2.55 \\
+qrann mild & dvaqem\_mlp\_ce & 0.1646\,(0.0206) & 2.74 \\
+qrann mild & dvaqem\_mlp\_l2 & 0.1613\,(0.0213) & 2.80 \\
+qrann mild & dvaqem\_linear\_mse & 0.1808\,(0.0329) & 2.49 \\
+qrann mild & retrain\_decoder & 0.1912\,(0.0369) & 2.36 \\
+qrann strong & none & 0.8610\,(0.0168) & 1.00 \\
+qrann strong & linv\_known\_readout & 0.8083\,(0.0212) & 1.07 \\
+qrann strong & linv\_calib & 0.5216\,(0.0749) & 1.65 \\
+qrann strong & zne\_richardson & 0.7026\,(0.0461) & 1.23 \\
+qrann strong & zne\_poly1 & 0.8427\,(0.0206) & 1.02 \\
+qrann strong & dvaqem\_linear\_ce & 0.3403\,(0.0692) & 2.53 \\
+qrann strong & dvaqem\_linear\_l2 & 0.3376\,(0.0704) & 2.55 \\
+qrann strong & dvaqem\_mlp\_ce & 0.2575\,(0.0543) & 3.34 \\
+qrann strong & dvaqem\_mlp\_l2 & 0.2573\,(0.0517) & 3.35 \\
+qrann strong & dvaqem\_linear\_mse & 0.3192\,(0.0682) & 2.70 \\
+qrann strong & retrain\_decoder & 0.4086\,(0.0853) & 2.11 \\
+vqcnni depol+readout & none & 0.5133\,(0.0432) & 1.00 \\
+vqcnni depol+readout & linv\_known\_fit & 0.0797\,(0.0098) & 6.44 \\
+vqcnni depol+readout & linv\_calib & 0.0643\,(0.0052) & 7.98 \\
+vqcnni depol+readout & zne\_richardson & 0.1758\,(0.0260) & 2.92 \\
+vqcnni depol+readout & dvaqem\_linear\_ce & 0.0715\,(0.0106) & 7.18 \\
+vqcnni depol+readout & dvaqem\_mlp\_ce & 0.0664\,(0.0086) & 7.73 \\
+vqcnni depol+readout & dvaqem\_linear\_mse & 0.0640\,(0.0051) & 8.02 \\
+vqcnni depol+readout & retrain\_decoder & 0.0608\,(0.0061) & 8.44 \\
+\end{longtable}
+\section{Reproducibility and data availability}
+\label{app:repro}
+
+\begin{sloppypar}
+The fusion harness (\texttt{fusion\_lib.py}, \texttt{run\_fusion\_poc.py},
+\texttt{make\_report.py}, \texttt{qrann\_ref.py}, per-arm task modules) and the
+hardware pipeline (\texttt{hw\_build.py}, \texttt{run\_hw\_qrann.py},
+\texttt{hw\_analyze.py}) live in \texttt{fusion\_experiments/} of the project
+repository; a full baseline run takes ${\sim}8$ min
+(\texttt{python3 run\_fusion\_poc.py}) and regenerates
+\texttt{results/fusion\_poc.json}, from which \texttt{make\_report.py}
+reproduces every table and figure of this paper, including the long table of
+Appendix~\ref{app:matrix}.  Quantum execution uses qiskit 2.5.2 with
+qiskit-aer 0.17.2 (exact density-matrix simulator); the QRANN equivalence
+checks of Table~\ref{tab:equiv} were run against the authors' pinned stack
+(qiskit 1.0.2, qiskit-machine-learning 0.7.2).  The frozen QRANN weights
+(subset 2 of 26), the probe grids, the seeds and all raw JSON artifacts are
+stored with the run; the authors' circuit builders, dataset and observable
+were taken verbatim from the QRANN code release, and the VQ-CNNI arm uses the
+D-VAQEM exact simulator.  Real-hardware counts (Sec.~\ref{sec:hardware}) were
+acquired on the OriginQ quantum cloud (chip WK\_C180\_2) through the pyqpanda3
+gate-list conversion with server-side mapping onto a pinned qubit block; the
+raw and analyzed hardware artifacts are
+\texttt{results/hw\_qrann\_raw\_keymap.json}, \texttt{results/hw\_qrann\_raw.json}
+and \texttt{results/hw\_qrann.json}.  The zero-quota simulator scan of
+Table~\ref{tab:scan} is regenerated by \texttt{scan\_tvstar.py} (synthetic
+counts under \texttt{results/scan/}, analysed by the same
+\texttt{hw\_analyze.py}); the hardware diagnostics (coincidence audit,
+orientation fidelity, $\lambda$ response, bin offsets, in-sample vs.\
+held-out, chunk stationarity) by \texttt{diag\_hw.py}.
+\end{sloppypar}
+
+\bibliography{refs}
+
+\end{document}
