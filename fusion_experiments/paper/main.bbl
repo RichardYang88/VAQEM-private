@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{7}%
+\begin{thebibliography}{37}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -50,6 +50,55 @@
 \providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
 \let\auto@bib@innerbib\@empty
 %</preamble>
+\bibitem [{\citenamefont {Cai}\ \emph {et~al.}(2023)\citenamefont {Cai},
+  \citenamefont {Babbush}, \citenamefont {Benjamin}, \citenamefont {Endo},
+  \citenamefont {Huggins}, \citenamefont {Li}, \citenamefont {McClean},\ and\
+  \citenamefont {O'Brien}}]{cai2023quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Cai}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Babbush}},
+  \bibinfo {author} {\bibfnamefont {S.~C.}\ \bibnamefont {Benjamin}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Endo}}, \bibinfo {author}
+  {\bibfnamefont {W.~J.}\ \bibnamefont {Huggins}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont
+  {J.~R.}\ \bibnamefont {McClean}},\ and\ \bibinfo {author} {\bibfnamefont
+  {T.~E.}\ \bibnamefont {O'Brien}},\ }\bibfield  {title} {\bibinfo {title}
+  {Quantum error mitigation},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {95}},\ \bibinfo
+  {pages} {045005} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Endo}\ \emph {et~al.}(2021)\citenamefont {Endo},
+  \citenamefont {Cai}, \citenamefont {Benjamin},\ and\ \citenamefont
+  {Yuan}}]{endo2021hybrid}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Endo}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Cai}}, \bibinfo
+  {author} {\bibfnamefont {S.~C.}\ \bibnamefont {Benjamin}},\ and\ \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Yuan}},\ }\bibfield  {title}
+  {\bibinfo {title} {Hybrid quantum-classical algorithms and quantum error
+  mitigation},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Journal of the Physical Society of Japan}\ }\textbf {\bibinfo {volume}
+  {90}},\ \bibinfo {pages} {032001} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Temme}\ \emph {et~al.}(2017)\citenamefont {Temme},
+  \citenamefont {Bravyi},\ and\ \citenamefont {Gambetta}}]{temme2017error}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Temme}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Bravyi}},\ and\
+  \bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Gambetta}},\
+  }\bibfield  {title} {\bibinfo {title} {Error mitigation for short-depth
+  quantum circuits},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {119}},\ \bibinfo {pages}
+  {180509} (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Li}\ and\ \citenamefont
+  {Benjamin}(2017)}]{li2017efficient}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Li}}\ and\ \bibinfo {author} {\bibfnamefont {S.~C.}\ \bibnamefont
+  {Benjamin}},\ }\bibfield  {title} {\bibinfo {title} {Efficient variational
+  quantum simulator incorporating active error minimization},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. X}\ }\textbf {\bibinfo
+  {volume} {7}},\ \bibinfo {pages} {021050} (\bibinfo {year}
+  {2017})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Endo}\ \emph {et~al.}(2018)\citenamefont {Endo},
   \citenamefont {Benjamin},\ and\ \citenamefont {Li}}]{endo2018practical}%
   \BibitemOpen
@@ -87,6 +136,272 @@
   experiments},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
   {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {103}},\ \bibinfo {pages}
   {042605} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Maciejewski}\ \emph {et~al.}(2020)\citenamefont
+  {Maciejewski}, \citenamefont {Zimbor\'as},\ and\ \citenamefont
+  {Oszmaniec}}]{maciejewski2020mitigation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~B.}\ \bibnamefont
+  {Maciejewski}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Zimbor\'as}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Oszmaniec}},\ }\bibfield  {title} {\bibinfo {title} {Mitigation of readout
+  noise in near-term quantum devices by classical post-processing based on
+  detector tomography},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Quantum}\ }\textbf {\bibinfo {volume} {4}},\ \bibinfo {pages}
+  {257} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {van~den Berg}\ \emph {et~al.}(2023)\citenamefont
+  {van~den Berg}, \citenamefont {Minev}, \citenamefont {Kandala},\ and\
+  \citenamefont {Temme}}]{vandenberg2023probabilistic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {van~den Berg}}, \bibinfo {author} {\bibfnamefont {Z.~K.}\ \bibnamefont
+  {Minev}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kandala}},\
+  and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Temme}},\ }\bibfield
+   {title} {\bibinfo {title} {Probabilistic error cancellation with sparse
+  pauli--lindblad models},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Physics}\ }\textbf {\bibinfo {volume} {19}},\ \bibinfo
+  {pages} {1116} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kandala}\ \emph {et~al.}(2019)\citenamefont
+  {Kandala}, \citenamefont {Temme}, \citenamefont {C\'orcoles}, \citenamefont
+  {Mezzacapo}, \citenamefont {Chow},\ and\ \citenamefont
+  {Gambetta}}]{kandala2019error}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Kandala}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Temme}},
+  \bibinfo {author} {\bibfnamefont {A.~D.}\ \bibnamefont {C\'orcoles}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Mezzacapo}}, \bibinfo
+  {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Chow}},\ and\ \bibinfo
+  {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Gambetta}},\ }\bibfield
+  {title} {\bibinfo {title} {Error mitigation extends the computational reach
+  of a noisy quantum processor},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {567}},\ \bibinfo
+  {pages} {491} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Arute}\ \emph {et~al.}(2019)\citenamefont {Arute},
+  \citenamefont {Arya}, \citenamefont {Babbush}, \citenamefont {Bacon},
+  \citenamefont {Bardin}, \citenamefont {Barends}, \citenamefont {Biswas},
+  \citenamefont {Boixo}, \citenamefont {Brandao}, \citenamefont {Buell} \emph
+  {et~al.}}]{arute2019quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Arute}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Arya}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Babbush}}, \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Bacon}}, \bibinfo {author}
+  {\bibfnamefont {J.~C.}\ \bibnamefont {Bardin}}, \bibinfo {author}
+  {\bibfnamefont {R.}~\bibnamefont {Barends}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Biswas}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Boixo}}, \bibinfo {author} {\bibfnamefont {F.~G. S.~L.}\
+  \bibnamefont {Brandao}}, \bibinfo {author} {\bibfnamefont {D.~A.}\
+  \bibnamefont {Buell}}, \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title}
+  {Quantum supremacy using a programmable superconducting processor},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nature}\ }\textbf
+  {\bibinfo {volume} {574}},\ \bibinfo {pages} {505} (\bibinfo {year}
+  {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhong}\ \emph {et~al.}(2020)\citenamefont {Zhong},
+  \citenamefont {Wang}, \citenamefont {Deng}, \citenamefont {Chen},
+  \citenamefont {Peng}, \citenamefont {Luo}, \citenamefont {Qin}, \citenamefont
+  {Wu}, \citenamefont {Ding}, \citenamefont {Hu}, \citenamefont {Hu},
+  \citenamefont {Yang}, \citenamefont {Zhang}, \citenamefont {Li},
+  \citenamefont {Li}, \citenamefont {Jiang}, \citenamefont {Gan}, \citenamefont
+  {Yang}, \citenamefont {You}, \citenamefont {Wang}, \citenamefont {Li},
+  \citenamefont {Liu}, \citenamefont {Lu},\ and\ \citenamefont
+  {Pan}}]{zhong2020quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-S.}\ \bibnamefont
+  {Zhong}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {Y.-H.}\ \bibnamefont {Deng}}, \bibinfo
+  {author} {\bibfnamefont {M.-C.}\ \bibnamefont {Chen}}, \bibinfo {author}
+  {\bibfnamefont {L.-C.}\ \bibnamefont {Peng}}, \bibinfo {author}
+  {\bibfnamefont {Y.-H.}\ \bibnamefont {Luo}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Qin}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Wu}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Ding}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Hu}}, \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Hu}}, \bibinfo {author} {\bibfnamefont
+  {X.-Y.}\ \bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont {W.-J.}\
+  \bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Li}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Li}}, \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Jiang}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Gan}}, \bibinfo {author} {\bibfnamefont
+  {G.}~\bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {You}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Wang}}, \bibinfo
+  {author} {\bibfnamefont {L.}~\bibnamefont {Li}}, \bibinfo {author}
+  {\bibfnamefont {N.-L.}\ \bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {C.-Y.}\ \bibnamefont {Lu}},\ and\ \bibinfo {author} {\bibfnamefont {J.-W.}\
+  \bibnamefont {Pan}},\ }\bibfield  {title} {\bibinfo {title} {Quantum
+  computational advantage using photons},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume} {370}},\ \bibinfo
+  {pages} {1460} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kim}\ \emph {et~al.}(2023)\citenamefont {Kim},
+  \citenamefont {Eddins}, \citenamefont {Anand}, \citenamefont {Wei},
+  \citenamefont {van~den Berg}, \citenamefont {Rosenblatt}, \citenamefont
+  {Nayfeh}, \citenamefont {Wu}, \citenamefont {Zaletel}, \citenamefont
+  {Temme},\ and\ \citenamefont {Kandala}}]{kim2023evidence}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Kim}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Eddins}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Anand}}, \bibinfo
+  {author} {\bibfnamefont {K.~X.}\ \bibnamefont {Wei}}, \bibinfo {author}
+  {\bibfnamefont {E.}~\bibnamefont {van~den Berg}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Rosenblatt}}, \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {Nayfeh}}, \bibinfo {author} {\bibfnamefont
+  {Y.}~\bibnamefont {Wu}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Zaletel}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Temme}},\
+  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kandala}},\
+  }\bibfield  {title} {\bibinfo {title} {Evidence for the utility of quantum
+  computing before fault tolerance},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {618}},\ \bibinfo
+  {pages} {500} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Preskill}(2018)}]{preskill2018quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Preskill}},\ }\bibfield  {title} {\bibinfo {title} {Quantum computing in the
+  {NISQ} era and beyond},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Quantum}\ }\textbf {\bibinfo {volume} {2}},\ \bibinfo {pages} {79}
+  (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cerezo}\ \emph {et~al.}(2021)\citenamefont {Cerezo},
+  \citenamefont {Arrasmith}, \citenamefont {Babbush}, \citenamefont {Benjamin},
+  \citenamefont {Endo}, \citenamefont {Fujii}, \citenamefont {McClean},
+  \citenamefont {Mitarai}, \citenamefont {Yuan}, \citenamefont {Cincio},\ and\
+  \citenamefont {Coles}}]{cerezo2021variational}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Cerezo}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Arrasmith}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Babbush}}, \bibinfo
+  {author} {\bibfnamefont {S.~C.}\ \bibnamefont {Benjamin}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Endo}}, \bibinfo {author} {\bibfnamefont
+  {K.}~\bibnamefont {Fujii}}, \bibinfo {author} {\bibfnamefont {J.~R.}\
+  \bibnamefont {McClean}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Mitarai}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Yuan}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Cincio}},\ and\ \bibinfo
+  {author} {\bibfnamefont {P.~J.}\ \bibnamefont {Coles}},\ }\bibfield  {title}
+  {\bibinfo {title} {Variational quantum algorithms},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nature Reviews Physics}\ }\textbf
+  {\bibinfo {volume} {3}},\ \bibinfo {pages} {625} (\bibinfo {year}
+  {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bharti}\ \emph {et~al.}(2022)\citenamefont {Bharti},
+  \citenamefont {Cervera-Lierta}, \citenamefont {Kyaw}, \citenamefont {Haug},
+  \citenamefont {Alperin-Lea}, \citenamefont {Anand}, \citenamefont {Degroote},
+  \citenamefont {Lim}, \citenamefont {Kottmann} \emph
+  {et~al.}}]{bharti2022noisy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Bharti}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Cervera-Lierta}}, \bibinfo {author} {\bibfnamefont {T.~H.}\ \bibnamefont
+  {Kyaw}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Haug}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Alperin-Lea}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Anand}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Degroote}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Lim}}, \bibinfo {author} {\bibfnamefont {J.~S.}\
+  \bibnamefont {Kottmann}}, \emph {et~al.},\ }\bibfield  {title} {\bibinfo
+  {title} {Noisy intermediate-scale quantum algorithms},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Rev. Mod. Phys.}\ }\textbf
+  {\bibinfo {volume} {94}},\ \bibinfo {pages} {015004} (\bibinfo {year}
+  {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {McArdle}\ \emph {et~al.}(2020)\citenamefont
+  {McArdle}, \citenamefont {Endo}, \citenamefont {Aspuru-Guzik}, \citenamefont
+  {Benjamin},\ and\ \citenamefont {Yuan}}]{mcardle2020quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {McArdle}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Endo}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Aspuru-Guzik}}, \bibinfo
+  {author} {\bibfnamefont {S.~C.}\ \bibnamefont {Benjamin}},\ and\ \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Yuan}},\ }\bibfield  {title}
+  {\bibinfo {title} {Quantum computational chemistry},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Rev. Mod. Phys.}\ }\textbf
+  {\bibinfo {volume} {92}},\ \bibinfo {pages} {015003} (\bibinfo {year}
+  {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Peruzzo}\ \emph {et~al.}(2014)\citenamefont
+  {Peruzzo}, \citenamefont {McClean}, \citenamefont {Shadbolt}, \citenamefont
+  {Yung}, \citenamefont {Zhou}, \citenamefont {Love}, \citenamefont
+  {Aspuru-Guzik},\ and\ \citenamefont {O'Brien}}]{peruzzo2014variational}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Peruzzo}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {McClean}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Shadbolt}}, \bibinfo
+  {author} {\bibfnamefont {M.-H.}\ \bibnamefont {Yung}}, \bibinfo {author}
+  {\bibfnamefont {X.-Q.}\ \bibnamefont {Zhou}}, \bibinfo {author}
+  {\bibfnamefont {P.~J.}\ \bibnamefont {Love}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Aspuru-Guzik}},\ and\ \bibinfo {author}
+  {\bibfnamefont {J.~L.}\ \bibnamefont {O'Brien}},\ }\bibfield  {title}
+  {\bibinfo {title} {A variational eigenvalue solver on a photonic quantum
+  processor},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Nature Communications}\ }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages}
+  {4213} (\bibinfo {year} {2014})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {McClean}\ \emph {et~al.}(2016)\citenamefont
+  {McClean}, \citenamefont {Romero}, \citenamefont {Babbush},\ and\
+  \citenamefont {Aspuru-Guzik}}]{mcclean2016theory}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~R.}\ \bibnamefont
+  {McClean}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Romero}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Babbush}},\ and\ \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {Aspuru-Guzik}},\ }\bibfield
+  {title} {\bibinfo {title} {The theory of variational hybrid quantum-classical
+  algorithms},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {New
+  Journal of Physics}\ }\textbf {\bibinfo {volume} {18}},\ \bibinfo {pages}
+  {023023} (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caves}(1981)}]{caves1981quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~M.}\ \bibnamefont
+  {Caves}},\ }\bibfield  {title} {\bibinfo {title} {Quantum-mechanical noise in
+  an interferometer},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {23}},\ \bibinfo
+  {pages} {1693} (\bibinfo {year} {1981})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Giovannetti}\ \emph {et~al.}(2004)\citenamefont
+  {Giovannetti}, \citenamefont {Lloyd},\ and\ \citenamefont
+  {Maccone}}]{giovannetti2004quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Giovannetti}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Lloyd}},\
+  and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Maccone}},\
+  }\bibfield  {title} {\bibinfo {title} {Quantum-enhanced measurements: Beating
+  the standard quantum limit},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Science}\ }\textbf {\bibinfo {volume} {306}},\ \bibinfo {pages}
+  {1330} (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Giovannetti}\ \emph {et~al.}(2011)\citenamefont
+  {Giovannetti}, \citenamefont {Lloyd},\ and\ \citenamefont
+  {Maccone}}]{giovannetti2011advances}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Giovannetti}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Lloyd}},\
+  and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Maccone}},\
+  }\bibfield  {title} {\bibinfo {title} {Advances in quantum metrology},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nature Photonics}\
+  }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages} {222} (\bibinfo {year}
+  {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pezz\`e}\ \emph {et~al.}(2018)\citenamefont
+  {Pezz\`e}, \citenamefont {Smerzi}, \citenamefont {Oberthaler}, \citenamefont
+  {Schmied},\ and\ \citenamefont {Treutlein}}]{pezze2018quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Pezz\`e}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Smerzi}},
+  \bibinfo {author} {\bibfnamefont {M.~K.}\ \bibnamefont {Oberthaler}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Schmied}},\ and\ \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Treutlein}},\ }\bibfield  {title}
+  {\bibinfo {title} {Quantum metrology with nonclassical states of atomic
+  ensembles},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Rev.
+  Mod. Phys.}\ }\textbf {\bibinfo {volume} {90}},\ \bibinfo {pages} {035005}
+  (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Degen}\ \emph {et~al.}(2017)\citenamefont {Degen},
+  \citenamefont {Reinhard},\ and\ \citenamefont
+  {Cappellaro}}]{degen2017quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~L.}\ \bibnamefont
+  {Degen}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Reinhard}},\
+  and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Cappellaro}},\
+  }\bibfield  {title} {\bibinfo {title} {Quantum sensing},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Rev. Mod. Phys.}\ }\textbf
+  {\bibinfo {volume} {89}},\ \bibinfo {pages} {035002} (\bibinfo {year}
+  {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Biamonte}\ \emph {et~al.}(2017)\citenamefont
+  {Biamonte}, \citenamefont {Wittek}, \citenamefont {Scalzo}, \citenamefont
+  {Deshpande},\ and\ \citenamefont {Lloyd}}]{biamonte2017quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Biamonte}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Wittek}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Scalzo}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Deshpande}},\ and\ \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Lloyd}},\ }\bibfield  {title}
+  {\bibinfo {title} {Quantum machine learning},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {549}},\
+  \bibinfo {pages} {195} (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Yang}\ and\ \citenamefont
   {Wei}(2026{\natexlab{a}})}]{yang2026dvaqem}%
   \BibitemOpen
@@ -132,4 +447,103 @@
   \bibinfo {note} {manuscript (VQ-CNNI interferometer),
   \texttt{Global\_quantum\_\allowbreak{}phase\_\allowbreak{}estimation\_\allowbreak{}via\_\allowbreak{}hybrid\_\allowbreak{}quantum\_\allowbreak{}classical\_\allowbreak{}learning/}
   in the project repository}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Huang}\ \emph {et~al.}(2020)\citenamefont {Huang},
+  \citenamefont {Kueng},\ and\ \citenamefont {Preskill}}]{huang2020predicting}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-Y.}\ \bibnamefont
+  {Huang}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Kueng}},\ and\
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Preskill}},\ }\bibfield
+  {title} {\bibinfo {title} {Predicting many properties of a quantum system
+  from very few measurements},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Physics}\ }\textbf {\bibinfo {volume} {16}},\ \bibinfo
+  {pages} {1050} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chen}\ \emph {et~al.}(2021)\citenamefont {Chen},
+  \citenamefont {Yu}, \citenamefont {Zeng},\ and\ \citenamefont
+  {Flammia}}]{chen2021robust}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Chen}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Yu}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Zeng}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.~T.}\ \bibnamefont {Flammia}},\ }\bibfield  {title}
+  {\bibinfo {title} {Robust shadow estimation},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume}
+  {2}},\ \bibinfo {pages} {030348} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Richardson}(1911)}]{richardson1911}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~F.}\ \bibnamefont
+  {Richardson}},\ }\bibfield  {title} {\bibinfo {title} {The approximate
+  arithmetical solution by finite differences of physical problems involving
+  differential equations, with an application to the stresses in a masonry
+  dam},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Philos.
+  Trans. R. Soc. A}\ }\textbf {\bibinfo {volume} {210}},\ \bibinfo {pages}
+  {307} (\bibinfo {year} {1911})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Huggins}\ \emph {et~al.}(2021)\citenamefont
+  {Huggins}, \citenamefont {McArdle}, \citenamefont {O'Brien}, \citenamefont
+  {Lee}, \citenamefont {Rubin}, \citenamefont {Boixo}, \citenamefont {Whaley},
+  \citenamefont {Babbush},\ and\ \citenamefont {McClean}}]{huggins2021virtual}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~J.}\ \bibnamefont
+  {Huggins}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {McArdle}},
+  \bibinfo {author} {\bibfnamefont {T.~E.}\ \bibnamefont {O'Brien}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Lee}}, \bibinfo {author}
+  {\bibfnamefont {N.~C.}\ \bibnamefont {Rubin}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Boixo}}, \bibinfo {author} {\bibfnamefont
+  {K.~B.}\ \bibnamefont {Whaley}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Babbush}},\ and\ \bibinfo {author} {\bibfnamefont {J.~R.}\
+  \bibnamefont {McClean}},\ }\bibfield  {title} {\bibinfo {title} {Virtual
+  distillation for quantum error mitigation},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. X}\ }\textbf {\bibinfo {volume}
+  {11}},\ \bibinfo {pages} {041036} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Czarnik}\ \emph {et~al.}(2021)\citenamefont
+  {Czarnik}, \citenamefont {Arrasmith}, \citenamefont {Coles},\ and\
+  \citenamefont {Cincio}}]{czarnik2021error}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Czarnik}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Arrasmith}},
+  \bibinfo {author} {\bibfnamefont {P.~J.}\ \bibnamefont {Coles}},\ and\
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Cincio}},\ }\bibfield
+  {title} {\bibinfo {title} {Error mitigation with clifford quantum-circuit
+  data},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {npj
+  Quantum Information}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo {pages}
+  {126} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {McClean}\ \emph {et~al.}(2018)\citenamefont
+  {McClean}, \citenamefont {Boixo}, \citenamefont {Smelyanskiy}, \citenamefont
+  {Babbush},\ and\ \citenamefont {Neven}}]{mcclean2018barren}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~R.}\ \bibnamefont
+  {McClean}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Boixo}},
+  \bibinfo {author} {\bibfnamefont {V.~N.}\ \bibnamefont {Smelyanskiy}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Babbush}},\ and\ \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Neven}},\ }\bibfield  {title}
+  {\bibinfo {title} {Barren plateaus in quantum neural network training
+  landscapes},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Nature Communications}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages}
+  {4812} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nielsen}\ and\ \citenamefont
+  {Chuang}(2010)}]{nielsen2010quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~A.}\ \bibnamefont
+  {Nielsen}}\ and\ \bibinfo {author} {\bibfnamefont {I.~L.}\ \bibnamefont
+  {Chuang}},\ }\href@noop {} {\emph {\bibinfo {title} {Quantum Computation and
+  Quantum Information}}},\ \bibinfo {edition} {10th}\ ed.\ (\bibinfo
+  {publisher} {Cambridge University Press},\ \bibinfo {address} {Cambridge},\
+  \bibinfo {year} {2010})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kjaergaard}\ \emph {et~al.}(2020)\citenamefont
+  {Kjaergaard}, \citenamefont {Schwartz}, \citenamefont {Braumuller},
+  \citenamefont {Krantz}, \citenamefont {Wang}, \citenamefont {Gustavsson},\
+  and\ \citenamefont {Oliver}}]{kjaergaard2020superconducting}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Kjaergaard}}, \bibinfo {author} {\bibfnamefont {M.~E.}\ \bibnamefont
+  {Schwartz}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Braumuller}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Krantz}},
+  \bibinfo {author} {\bibfnamefont {J.~I.-J.}\ \bibnamefont {Wang}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Gustavsson}},\ and\ \bibinfo
+  {author} {\bibfnamefont {W.~D.}\ \bibnamefont {Oliver}},\ }\bibfield  {title}
+  {\bibinfo {title} {Superconducting qubits: Current state of play},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Annual Review of
+  Condensed Matter Physics}\ }\textbf {\bibinfo {volume} {11}},\ \bibinfo
+  {pages} {369} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
 \end{thebibliography}%
