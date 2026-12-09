@@ -68,13 +68,20 @@ def b2_str(b):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=0,
+                    help="multinomial sampling seed for the synthetic counts")
+    ap.add_argument("--suffix", default="",
+                    help="filename suffix, e.g. _s1 (default: none = seed-0 set)")
+    args = ap.parse_args()
     os.makedirs(OUTDIR, exist_ok=True)
     circ = json.load(open(CIRC))
     rows = []
     for (p, q) in GRID:
-        rawp = os.path.join(OUTDIR, f"raw_p{p}_q{q}.json")
-        outp = os.path.join(OUTDIR, f"ana_p{p}_q{q}.json")
-        json.dump(synth_raw(circ, p, q), open(rawp, "w"))
+        rawp = os.path.join(OUTDIR, f"raw_p{p}_q{q}{args.suffix}.json")
+        outp = os.path.join(OUTDIR, f"ana_p{p}_q{q}{args.suffix}.json")
+        json.dump(synth_raw(circ, p, q, seed=args.seed), open(rawp, "w"))
         out = ha.analyze(raw_path=rawp, circ_path=CIRC, out_path=outp,
                          verbose=False)
         tv = out["meta"]["tv_hw_vs_exact_by_fold"]
@@ -96,8 +103,8 @@ def main():
               f"gain lin_ce={gain('dvaqem_linear_ce'):.2f} "
               f"mlp_l2={gain('dvaqem_mlp_l2'):.2f} "
               f"best={rows[-1]['gain_best']:.2f}", flush=True)
-    json.dump(rows, open(os.path.join(OUTDIR, "scan_summary.json"), "w"),
-              indent=1)
+    json.dump(rows, open(os.path.join(
+        OUTDIR, f"scan_summary{args.suffix}.json"), "w"), indent=1)
     print("hardware: TV=0.380/0.393 none=0.8610 all gains < 1")
 
 

@@ -1,8 +1,10 @@
 # E8 -- real-hardware experiment plan (QRANN arm)
 
-**Status: implemented and validated end-to-end *without* spending quota.
-Submission is deliberately gated and has NOT been executed -- it needs your
-confirmation plus a chip id (see "Go / no-go" below).**
+**Status: executed.  The single-realization submission ran 2026-10-25
+(`results/hw_qrann_raw.json`); the P1 repeated-submission replication ran
+2026-12-09 (R=5, WK_C180_2, ~169k shots; `results/hw_rep/raw_s{0..4}.json`,
+`results/revision/hw_replication.json` mode=real).  See `P1_EXECUTION_PLAN.md`
+for the step/shots/command/acceptance breakdown and results.**
 
 The E8 experiment puts the **authors' QRANN model** (the same frozen weights used
 by the simulator PoC, few-shot subset chosen by `median_r2`) on a real
@@ -118,6 +120,17 @@ Needed from you before `--mode run` is executed:
 
 Recommended sequence once confirmed: `--mode keymap` (800 shots) to re-verify
 quota and the convention on the actual device, then `--mode run`.
+
+**Executed 2026-12-09 (P1):** confirmation given (user instruction); chip
+`WK_C180_2`; quota verified by the 800-shot keymap probe (|00>/|01>/|10>
+200/200, |11> 192/200).  R=5 full submissions ran via
+`results/revision/run_p1_replication.sh` (skip-existing + 3× retry; one transient
+vendor `DbRetryConfig` Java error on s1 retried successfully).  Result: the
+negative result reproduces (every mean gain < 1; ZNE paired p=0.009, mlp_l2
+p=0.034), measured between-submission drift SD 0.052, MDE 0.086 at R=5; the
+submissions span 18 min (one calibration window → drift SD is a lower bound).
+Total ~169 440 shots.  Artifacts: `results/hw_rep/raw_s{0..4}.json`,
+`results/revision/hw_replication.json` (mode=real, timestamps + window_note).
 
 ## Known risks
 

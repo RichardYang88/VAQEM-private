@@ -2,37 +2,37 @@
 
 | arm | config | noise | method | shots | rmse | rmse_std | mae | gain_vs_none | swpe_db_median |
 |---|---|---|---|---|---|---|---|---|---|
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | none | 4096 | 0.0324 | 0.0021 | 0.0215 | 1.00 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | linv_known | 4096 | 0.0182 | 0.0027 | 0.0141 | 1.78 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | linv_calib | 4096 | 0.0182 | 0.0027 | 0.0142 | 1.78 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | mle_ideal | 4096 | 0.0552 | 0.0005 | 0.0335 | 0.59 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | mle_oracle | 4096 | 0.0047 | 0.0021 | 0.0031 | 6.96 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_linear_ce | 4096 | 0.0243 | 0.0023 | 0.0206 | 1.33 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_linear_l2 | 4096 | 0.0182 | 0.0032 | 0.0143 | 1.78 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_mlp_ce | 4096 | 0.0228 | 0.0017 | 0.0174 | 1.42 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_mlp_l2 | 4096 | 0.0267 | 0.0015 | 0.0200 | 1.21 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_linear_mse | 4096 | 0.0314 | 0.0014 | 0.0230 | 1.03 |  |
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | retrain_decoder | 4096 | 0.0267 | 0.0047 | 0.0217 | 1.21 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | none | 4096 | 0.0674 | 0.0027 | 0.0489 | 1.00 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | linv_calib | 4096 | 0.0264 | 0.0048 | 0.0180 | 2.56 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | mle_ideal | 4096 | 0.1300 | 0.0005 | 0.0904 | 0.52 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | mle_oracle | 4096 | 0.0237 | 0.0121 | 0.0105 | 2.85 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_linear_ce | 4096 | 0.0526 | 0.0039 | 0.0364 | 1.28 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_linear_l2 | 4096 | 0.0265 | 0.0047 | 0.0179 | 2.54 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_mlp_ce | 4096 | 0.0285 | 0.0024 | 0.0216 | 2.37 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_mlp_l2 | 4096 | 0.0247 | 0.0023 | 0.0173 | 2.73 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_linear_mse | 4096 | 0.0280 | 0.0029 | 0.0199 | 2.41 |  |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | retrain_decoder | 4096 | 0.0366 | 0.0040 | 0.0300 | 1.84 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | none | 4096 | 0.0341 | 0.0025 | 0.0272 | 1.00 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | linv_calib | 4096 | 0.0897 | 0.0314 | 0.0622 | 0.38 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | mle_ideal | 4096 | 0.0680 | 0.0007 | 0.0534 | 0.50 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | mle_oracle | 4096 | 0.0578 | 0.0013 | 0.0329 | 0.59 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_linear_ce | 4096 | 0.0312 | 0.0025 | 0.0241 | 1.10 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_linear_l2 | 4096 | 0.0315 | 0.0022 | 0.0239 | 1.08 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_mlp_ce | 4096 | 0.0204 | 0.0021 | 0.0154 | 1.67 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_mlp_l2 | 4096 | 0.0203 | 0.0023 | 0.0167 | 1.68 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_linear_mse | 4096 | 0.0164 | 0.0041 | 0.0124 | 2.09 |  |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | retrain_decoder | 4096 | 0.0245 | 0.0042 | 0.0202 | 1.39 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | none | 4096 | 0.0309 | 0.0021 | 0.0210 | 1.00 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | linv_known | 4096 | 0.0161 | 0.0034 | 0.0106 | 1.91 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | linv_calib | 4096 | 0.0162 | 0.0034 | 0.0107 | 1.91 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | mle_ideal | 4096 | 0.0552 | 0.0005 | 0.0335 | 0.56 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | mle_oracle | 4096 | 0.0047 | 0.0021 | 0.0031 | 6.63 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_linear_ce | 4096 | 0.0218 | 0.0028 | 0.0178 | 1.42 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_linear_l2 | 4096 | 0.0162 | 0.0038 | 0.0108 | 1.91 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_mlp_ce | 4096 | 0.0205 | 0.0020 | 0.0139 | 1.51 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_mlp_l2 | 4096 | 0.0259 | 0.0020 | 0.0171 | 1.19 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | dvaqem_linear_mse | 4096 | 0.0388 | 0.0016 | 0.0258 | 0.80 |  |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | retrain_decoder | 4096 | 0.0267 | 0.0047 | 0.0217 | 1.16 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | none | 4096 | 0.0683 | 0.0027 | 0.0518 | 1.00 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | linv_calib | 4096 | 0.0250 | 0.0049 | 0.0155 | 2.73 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | mle_ideal | 4096 | 0.1300 | 0.0005 | 0.0904 | 0.53 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | mle_oracle | 4096 | 0.0237 | 0.0121 | 0.0105 | 2.89 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_linear_ce | 4096 | 0.0512 | 0.0038 | 0.0366 | 1.33 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_linear_l2 | 4096 | 0.0251 | 0.0048 | 0.0154 | 2.72 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_mlp_ce | 4096 | 0.0261 | 0.0025 | 0.0179 | 2.62 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_mlp_l2 | 4096 | 0.0239 | 0.0024 | 0.0150 | 2.86 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | dvaqem_linear_mse | 4096 | 0.0382 | 0.0022 | 0.0288 | 1.79 |  |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | retrain_decoder | 4096 | 0.0366 | 0.0040 | 0.0300 | 1.87 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | none | 4096 | 0.0381 | 0.0023 | 0.0311 | 1.00 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | linv_calib | 4096 | 0.0886 | 0.0319 | 0.0601 | 0.43 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | mle_ideal | 4096 | 0.0680 | 0.0007 | 0.0534 | 0.56 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | mle_oracle | 4096 | 0.0578 | 0.0013 | 0.0329 | 0.66 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_linear_ce | 4096 | 0.0301 | 0.0024 | 0.0215 | 1.27 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_linear_l2 | 4096 | 0.0300 | 0.0023 | 0.0208 | 1.27 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_mlp_ce | 4096 | 0.0189 | 0.0021 | 0.0128 | 2.02 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_mlp_l2 | 4096 | 0.0188 | 0.0024 | 0.0137 | 2.02 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | dvaqem_linear_mse | 4096 | 0.0139 | 0.0039 | 0.0102 | 2.74 |  |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | retrain_decoder | 4096 | 0.0245 | 0.0042 | 0.0202 | 1.56 |  |
 | qrann | mild | exact dm, p_gate=0.01, q_read=0.02 | none | 1024 | 0.4509 | 0.0133 | 0.4099 | 1.00 |  |
 | qrann | mild | exact dm, p_gate=0.01, q_read=0.02 | linv_known_readout | 1024 | 0.3993 | 0.0150 | 0.3659 | 1.13 |  |
 | qrann | mild | exact dm, p_gate=0.01, q_read=0.02 | linv_calib | 1024 | 0.1825 | 0.0365 | 0.1449 | 2.47 |  |

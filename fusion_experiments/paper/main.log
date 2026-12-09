@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  25 OCT 2026 13:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  9 DEC 2026 21:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -262,88 +262,93 @@ e
 ))
 \openout3 = `mainNotes.bib'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 46.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
 
 
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 46.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
 
 
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Underfull \hbox (badness 5119) in paragraph at lines 105--114
+) [1{/home/yqc/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 5119) in paragraph at lines 125--134
 []\OT1/cmr/m/n/10 Three ques-tions re-main open. (i) Does the
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 115--128
+Underfull \hbox (badness 1521) in paragraph at lines 135--148
 \OT1/cmr/m/n/10 (PoC) pro-to-col across three arms: the amplitude-
  []
 
-[1{/home/yqc/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-Underfull \hbox (badness 1694) in paragraph at lines 171--179
+
+Underfull \hbox (badness 1694) in paragraph at lines 194--205
  \OT1/cmr/m/it/10 a. Ob-serv-able level.[] Read-out in-ver-sion \OT1/cmr/m/n/10
  es-ti-mates
  []
 
-[2]
-<figures/fig_rmse_panels.png, id=28, 1120.185pt x 614.295pt>
+[2] [3]
+<figures/fig_rmse_panels.png, id=31, 1120.185pt x 614.295pt>
 File: figures/fig_rmse_panels.png Graphic file (type png)
 <use figures/fig_rmse_panels.png>
-Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 395.
+Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 441.
 (pdftex.def)             Requested size: 510.0pt x 279.68275pt.
-<figures/fig_improvement_heat.png, id=30, 621.522pt x 614.295pt>
+<figures/fig_improvement_heat.png, id=33, 621.522pt x 614.295pt>
 File: figures/fig_improvement_heat.png Graphic file (type png)
 <use figures/fig_improvement_heat.png>
 Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 4
-06.
+52.
 (pdftex.def)             Requested size: 211.56015pt x 209.10124pt.
-<figures/fig_qrann_case.png, id=31, 1336.995pt x 303.534pt>
+<figures/fig_qrann_case.png, id=34, 1336.995pt x 303.534pt>
 File: figures/fig_qrann_case.png Graphic file (type png)
 <use figures/fig_qrann_case.png>
-Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 440.
+Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 489.
 (pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
- [3] [4 <./figures/fig_rmse_panels.png>]
-<figures/fig_aeqip_ident.png, id=40, 1084.05pt x 310.761pt>
+<figures/fig_aeqip_ident.png, id=35, 1084.05pt x 310.761pt>
 File: figures/fig_aeqip_ident.png Graphic file (type png)
 <use figures/fig_aeqip_ident.png>
-Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 474.
+Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 523.
 (pdftex.def)             Requested size: 494.70062pt x 141.81375pt.
-<figures/fig_aeqip_eps.png, id=41, 831.105pt x 317.988pt>
+<figures/fig_aeqip_eps.png, id=36, 831.105pt x 317.988pt>
 File: figures/fig_aeqip_eps.png Graphic file (type png)
 <use figures/fig_aeqip_eps.png>
-Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 484.
+Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 533.
 (pdftex.def)             Requested size: 494.70062pt x 189.27556pt.
 
-Underfull \hbox (badness 2165) in paragraph at lines 499--509
+Underfull \hbox (badness 2165) in paragraph at lines 548--565
 []\OT1/cmr/m/n/10 Under $\OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 
 :\OT1/cmr/m/n/10 01$, $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\
 OT1/cmr/m/n/10 02$ the un-mit-i-gated wrapped
  []
 
-<figures/fig_vqcnni_case.png, id=42, 1084.05pt x 310.761pt>
+
+Underfull \hbox (badness 1048) in paragraph at lines 548--565
+\OT1/cmr/m/n/10 learned distribution-level maps and de-coder re-train-
+ []
+
+[4] [5 <./figures/fig_rmse_panels.png>]
+<figures/fig_vqcnni_case.png, id=45, 1084.05pt x 310.761pt>
 File: figures/fig_vqcnni_case.png Graphic file (type png)
 <use figures/fig_vqcnni_case.png>
-Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 511.
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 567.
 (pdftex.def)             Requested size: 510.0pt x 146.19994pt.
-[5 <./figures/fig_improvement_heat.png>] [6 <./figures/fig_qrann_case.png> <./f
-igures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>]
-Underfull \hbox (badness 1509) in paragraph at lines 544--554
+
+Underfull \hbox (badness 1509) in paragraph at lines 602--612
  \OT1/cmr/m/it/10 a. Reference-model resid-u-als (QRANN).[] \OT1/cmr/m/n/10 The
  re-
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 577--584
+[6 <./figures/fig_improvement_heat.png>] [7 <./figures/fig_qrann_case.png> <./f
+igures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 635--649
  \OT1/cmr/m/it/10 e. Hard-ware run (E8).[] \OT1/cmr/m/n/10 The de-vice ex-e-cu-
 tion
  []
 
-[7 <./figures/fig_vqcnni_case.png>] [8]
-Underfull \hbox (badness 10000) in paragraph at lines 739--746
+[8 <./figures/fig_vqcnni_case.png>] [9]
+Underfull \hbox (badness 10000) in paragraph at lines 828--835
  \OT1/cmr/m/n/10 ex-act) are $(+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 042\OML/cmm/
 m/it/10 ; \OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 072\OML/cmm/m/it/
 10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 080
@@ -352,17 +357,17 @@ cmr/m/n/10 034)$:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 739--746
+Underfull \hbox (badness 10000) in paragraph at lines 828--835
  \OT1/cmr/m/n/10 a uni-form con-trac-tion to-ward the max-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 739--746
+Underfull \hbox (badness 10000) in paragraph at lines 828--835
  \OT1/cmr/m/n/10 i-mally mixed dis-tri-bu-tion would pre-dict
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 739--746
+Underfull \hbox (badness 10000) in paragraph at lines 828--835
  \OT1/cmr/m/n/10 (+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 042\OML/cmm/m/it/10 ; \OT
 1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 003\OML/cmm/m/it/10 ; \OMS/cms
 y/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 028\OML/cmm/m/it
@@ -370,78 +375,181 @@ y/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 028\OML/cmm/m/it
 7)$---the ob-served
  []
 
+LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 
+887.
+LaTeX Font Info:    No file OMScmtt.fd. on input line 887.
 
-Underfull \hbox (badness 2600) in paragraph at lines 773--794
-\OT1/cmr/m/n/10 ver-i-fied or re-pro-ducible noise-less ac-cu-racy, learned
+LaTeX Font Warning: Font shape `OMS/cmtt/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbraceleft' on input line 887.
+
+
+Underfull \hbox (badness 5908) in paragraph at lines 864--890
+\OT1/cmr/m/n/10 5$\OT1/cmr/m/it/10 ).[] \OT1/cmr/m/n/10 The count-bootstrap bou
+nds shot noise and
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 773--794
-\OT1/cmr/m/n/10 distribution-level maps im-proved ev-ery con-fig-u-ra-tion
+Underfull \hbox (badness 4913) in paragraph at lines 864--890
+\OT1/cmr/m/n/10 each raw file (\OT1/cmtt/m/n/10 results/hw[]rep/raw[]s\OMS/cmtt
+/m/n/10 f\OT1/cmtt/m/n/10 0..4\OMS/cmtt/m/n/10 g\OT1/cmtt/m/n/10 .json\OT1/cmr/
+m/n/10 );
  []
 
 
-Underfull \hbox (badness 1320) in paragraph at lines 773--794
-\OT1/cmr/m/n/10 ($2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1$--$8\OML/cmm/m/it/10 :\O
-T1/cmr/m/n/10 4\OMS/cmsy/m/n/10 ^^B$\OT1/cmr/m/n/10 ), observable-level fold-in
-g+ZNE was struc-
+Underfull \hbox (badness 4144) in paragraph at lines 864--890
+\OT1/cmr/m/n/10 the ag-gre-ga-tion, paired tests and power cal-cu-la-
  []
 
-[9]
-Underfull \hbox (badness 10000) in paragraph at lines 887--913
+[10] [11]
+Underfull \hbox (badness 10000) in paragraph at lines 1161--1215
 []\OT1/cmr/m/n/7 The fu-sion har-ness (\OT1/cmtt/m/n/7 fusion[]lib.py\OT1/cmr/m
 /n/7 , \OT1/cmtt/m/n/7 run[]fusion[]poc.py\OT1/cmr/m/n/7 ,
  []
 
 
-Underfull \hbox (badness 6001) in paragraph at lines 887--913
+Underfull \hbox (badness 6001) in paragraph at lines 1161--1215
 \OT1/cmtt/m/n/7 make[]report.py\OT1/cmr/m/n/7 , \OT1/cmtt/m/n/7 qrann[]ref.py\O
 T1/cmr/m/n/7 , per-arm task mod-ules) and the
  []
 
 
-Underfull \hbox (badness 7116) in paragraph at lines 887--913
+Underfull \hbox (badness 7116) in paragraph at lines 1161--1215
 \OT1/cmr/m/n/7 hard-ware pipeline (\OT1/cmtt/m/n/7 hw[]build.py\OT1/cmr/m/n/7 ,
  \OT1/cmtt/m/n/7 run[]hw[]qrann.py\OT1/cmr/m/n/7 , \OT1/cmtt/m/n/7 hw[]analyze.
 py\OT1/cmr/m/n/7 )
  []
 
-(./main.bbl
-Underfull \hbox (badness 1087) in paragraph at lines 95--101
- \OT1/cmr/m/n/9 (2026), manuscript, \OT1/cmtt/m/n/9 Distribution[]level[]variat
-ional[]
+
+Underfull \hbox (badness 1259) in paragraph at lines 1161--1215
+\OT1/cmr/m/n/7 is floating-point sen-si-tive (Ap-pendix B[]), the pa-per's ta-b
+les and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 95--101
+Underfull \hbox (badness 1796) in paragraph at lines 1161--1215
+\OT1/cmr/m/n/7 fig-ures are gen-er-ated from the re-gen-er-ated seed-0 ar-ti-fa
+ct with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1161--1215
+\OT1/cmtt/m/n/7 make[]report.py --results results/revision/fusion[]poc[]seed0.j
+son\OT1/cmr/m/n/7 ;
+ []
+
+
+Underfull \hbox (badness 1448) in paragraph at lines 1161--1215
+\OT1/cmr/m/n/7 the de-fault \OT1/cmtt/m/n/7 results/fusion[]poc.json \OT1/cmr/m
+/n/7 re-pro-duces the QRANN and
+ []
+
+
+Underfull \hbox (badness 2809) in paragraph at lines 1161--1215
+\OT1/cmr/m/n/7 duced by \OT1/cmtt/m/n/7 results/revision/run[]p1[]replication.s
+h \OT1/cmr/m/n/7 (driver) feed-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1161--1215
+\OT1/cmtt/m/n/7 hw[]replicate.py --raws results/hw[]rep/raw[]s\OMS/cmtt/m/n/7 f
+\OT1/cmtt/m/n/7 0..4\OMS/cmtt/m/n/7 g\OT1/cmtt/m/n/7 .json\OT1/cmr/m/n/7 , writ
+-ing
+ []
+
+
+Underfull \hbox (badness 4001) in paragraph at lines 1161--1215
+\OT1/cmtt/m/n/7 results/revision/hw[]replication.json \OT1/cmr/m/n/7 (\OT1/cmtt
+/m/n/7 mode=real\OT1/cmr/m/n/7 ); \OT1/cmtt/m/n/7 stats[]report.py
+ []
+
+[12] (./main.bbl
+Underfull \hbox (badness 1286) in paragraph at lines 158--166
+ []\OT1/cmr/m/n/9 E. van den Berg, Z. K. Minev, A. Kan-dala, and
+ []
+
+
+Underfull \hbox (badness 1968) in paragraph at lines 335--340
+ \OT1/cmr/m/n/9 Guzik, The the-ory of vari-a-tional hy-brid quantum-
+ []
+
+[13]
+Underfull \hbox (badness 10000) in paragraph at lines 410--416
  \OT1/cmtt/m/n/9 quantum[]error[]mitigation[]for[]learned[]quantum[]
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--113
- \OT1/cmr/m/n/9 cuits), \OT1/cmtt/m/n/9 Image[]similarity[]quantum[]algorithm[]
-and[]its[]
+Underfull \hbox (badness 10000) in paragraph at lines 420--428
+ \OT1/cmr/m/n/9 cir-cuits), \OT1/cmtt/m/n/9 Image[]similarity[]quantum[]algorit
+hm[]and[]
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 129--135
- \OT1/cmtt/m/n/9 phase[]estimation[]via[]hybrid[]quantum[]classical[]
+Underfull \hbox (badness 2529) in paragraph at lines 420--428
+ \OT1/cmtt/m/n/9 its[]application[]in[]image[]retrieval[]system/ \OT1/cmr/m/n/9
+ in the
  []
 
-) [10] (./main.aux)
+
+Underfull \hbox (badness 1168) in paragraph at lines 432--440
+ \OT1/cmr/m/n/9 at-ten-tion neu-ral net-work for high-precision ma-te-rial
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 432--440
+ \OT1/cmtt/m/n/9 A[]quantum[]residual[]attention[]neural[]network[]for[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 432--440
+ \OT1/cmtt/m/n/9 high[]precision[]material[]property[]prediction/ \OT1/cmr/m/n/
+9 in
+ []
+
+
+Underfull \hbox (badness 5345) in paragraph at lines 444--451
+ []\OT1/cmr/m/n/9 Q. Yang, X. Feng, and L. Wei, Global quan-
+ []
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 444--451
+ \OT1/cmr/m/n/9 tum phase es-ti-ma-tion via hy-brid quantum--classical
+ []
+
+
+Underfull \hbox (badness 3601) in paragraph at lines 444--451
+ \OT1/cmr/m/n/9 learn-ing (2026), manuscript (VQ-CNNI in-ter-fer-om-
+ []
+
+
+Underfull \hbox (badness 6316) in paragraph at lines 444--451
+ \OT1/cmr/m/n/9 e-ter), \OT1/cmtt/m/n/9 Global[]quantum[]phase[]estimation[]via
+[]hybrid[]
+ []
+
+
+Underfull \hbox (badness 4805) in paragraph at lines 544--549
+ []\OT1/cmr/m/n/9 M. Kjaer-gaard, M. E. Schwartz, J. Brau-muller,
+ []
+
+) [14] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
  ) 
 Here is how much of TeX's memory you used:
- 4832 strings out of 468997
- 69547 string characters out of 5455826
- 543702 words of memory out of 5000000
- 33917 multiletter control sequences out of 15000+600000
- 641991 words of font info for 90 fonts, out of 8000000 for 9000
+ 4947 strings out of 468997
+ 72212 string characters out of 5455826
+ 552953 words of memory out of 5000000
+ 34030 multiletter control sequences out of 15000+600000
+ 642508 words of font info for 92 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 57i,10n,65p,685b,381s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,848b,381s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></h
 ome/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></hom
@@ -451,23 +559,26 @@ yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/yqc
 xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home/yqc/texli
 ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></home/yqc/texliv
 e/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/yqc/texlive/2
-026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/yqc/texlive/2026/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/yqc/texlive/2026/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/yqc/texlive/2026/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmr9.pfb></home/yqc/texlive/2026/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmsy10.pfb></home/yqc/texlive/2026/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmsy5.pfb></home/yqc/texlive/2026/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmsy6.pfb></home/yqc/texlive/2026/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmsy7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmsy9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmti10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/publi
-c/amsfonts/cm/cmti9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmtt8.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmtt9.pfb>
-Output written on main.pdf (10 pages, 1165551 bytes).
+026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></home/yqc/texlive/2026/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/yqc/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/yqc/texlive/2026/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/yqc/texlive/2026/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr9.pfb></home/yqc/texlive/2026/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy5.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmsy6.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmsy7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmsy9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmti10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmti7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmti9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmtt10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmtt8.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mtt9.pfb>
+Output written on main.pdf (14 pages, 1245454 bytes).
 PDF statistics:
- 160 PDF objects out of 1000 (max. 8388607)
- 91 compressed objects within 1 object stream
+ 189 PDF objects out of 1000 (max. 8388607)
+ 109 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

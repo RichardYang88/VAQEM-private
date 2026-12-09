@@ -55,6 +55,7 @@ def eval_mle(P_rows, truth, mle_fn, shots=None, n_trials=8, seed=0):
     return {"rmse": float(np.mean(errs)), "rmse_std": float(np.std(errs)),
             "mae": float(np.mean(maes)), "method": "mle",
             "shots": shots, "n_trials": int(n_trials),
+            "rmse_trials": list(errs),
             "pred": np.mean(np.stack(preds), axis=0)}
 
 
@@ -76,7 +77,8 @@ def eval_zne_generic(pm_test_by_fold, truth, decoder, kind="richardson",
             "rmse_std": float(np.std(errs)),
             "mae": float(np.mean(np.abs(np.mean(preds, 0) - truth))),
             "method": f"zne_{kind}", "shots": shots,
-            "n_trials": int(n_trials), "pred": np.mean(preds, axis=0)}
+            "n_trials": int(n_trials), "rmse_trials": list(errs),
+            "pred": np.mean(preds, axis=0)}
 
 
 def add_dvaqem_maps(results, data, probes, P_test, truth, decoder, shots,
@@ -368,6 +370,7 @@ def run_vqcnni(args):
             res["rmse"] = float(per.mean())
             res["rmse_median"] = float(np.median(per))
             res["rmse_std"] = float(per.std())
+            res["rmse_trials"] = per.tolist()
             res["mae"] = float(np.abs(d).mean())
         else:
             if "rmse" not in res and "mse_db" in res:

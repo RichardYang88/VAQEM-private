@@ -231,17 +231,20 @@ def fig_rmse_panels(rep, path):
         errs = [res[m].get("rmse_std") or 0.0 for m in ms]
         base = res.get("none", {}).get("rmse")
         ax.barh(np.arange(len(ms)), vals, xerr=errs, height=0.68,
-                color=[mcolor(m) for m in ms], alpha=0.92)
-        for i, (m, v) in enumerate(zip(ms, vals)):
+                color=[mcolor(m) for m in ms], alpha=0.92,
+                error_kw=dict(ecolor="#666666", elinewidth=0.9, capsize=0))
+        # gain labels sit beyond the error-bar extent so the bar never
+        # strikes through the annotation
+        for i, (m, v, e) in enumerate(zip(ms, vals, errs)):
             if m != "none" and base:
-                ax.text(v * 1.12, i, f"{base / v:.1f}x", va="center",
-                        fontsize=7.5, color="#333333")
+                ax.text((v + e) * 1.22, i, f"{base / v:.1f}-fold",
+                        va="center", fontsize=7.0, color="#333333")
         ax.set_yticks(np.arange(len(ms)))
         ax.set_yticklabels(ms, fontsize=7.5)
         ax.set_xscale("log")
         ax.set_xlim(max(min(vals) / 3.0, 1e-4), max(vals) * 3.2)
         ax.set_xlabel("RMSE (log)")
-        ax.set_title(f"{ARM_TITLE[arm]}\n[{cname}]  {noise_label(arm, c)}"
+        ax.set_title(f"{ARM_TITLE[arm]}\n({cname})  {noise_label(arm, c)}"
                      f"   S={rep[arm].get('shots', '')}", fontsize=9)
         ax.grid(axis="x", alpha=0.25, lw=0.5)
         ax.tick_params(axis="x", labelsize=7.5)
@@ -270,9 +273,13 @@ def fig_gain_heat(rep, path):
     norm = TwoSlopeNorm(vmin=0.25, vcenter=1.0, vmax=vmax)
     im = ax.imshow(np.ma.masked_invalid(M), cmap=cmap, norm=norm,
                    aspect="auto")
+    cfg_short = {"readout_only": "readout only",
+                 "depol_plus_readout": "depol+readout",
+                 "exact_dm_pgate": "exact dm",
+                 "depol_readout": "depol+readout"}
     ax.set_xticks(range(len(cfgs)))
-    ax.set_xticklabels([f"{arm}\n[{cname}]" for arm, cname, _ in cfgs],
-                       fontsize=8.5)
+    ax.set_xticklabels([f"{arm}\n{cfg_short.get(cname, cname)}"
+                        for arm, cname, _ in cfgs], fontsize=8.0)
     ax.set_yticks(range(len(methods)))
     ax.set_yticklabels(methods, fontsize=8.5)
     for i in range(len(methods)):
@@ -281,10 +288,13 @@ def fig_gain_heat(rep, path):
                 ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center",
                         fontsize=7.6,
                         color="black" if M[i, j] > 0.6 else "white")
+            else:
+                ax.text(j, i, "\u2014", ha="center", va="center",
+                        fontsize=8.0, color="#78909c")
     cb = fig.colorbar(im, ax=ax, shrink=0.85)
-    cb.set_label("RMSE gain vs unmitigated (x)")
+    cb.set_label("RMSE gain vs unmitigated (factor)")
     ax.set_title("Mitigation gain by method and noise configuration "
-                 "(grey = method not applicable)", fontsize=11)
+                 "(grey \u2014 = method not applicable)", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=170)
     plt.close(fig)
@@ -513,7 +523,7 @@ def fig_aeqip_eps(rep, path):
             label="coherence product bound")
     ax.plot(np.array(ps) * 1e5, np.array(fits) * 100, "o", ms=6,
             color="#08519c", label="eps_fit (exact-dm probe)")
-    ax.set_xlabel("per-gate depolarizing p  [x1e-5]")
+    ax.set_xlabel(r"per-gate depolarizing $p$  ($\times 10^{-5}$)")
     ax.set_ylabel("effective eps [%]")
     ax.set_title("(b) fitted eps vs first-principle estimates\n"
                  "(oracle-register errors fold in only partially)",

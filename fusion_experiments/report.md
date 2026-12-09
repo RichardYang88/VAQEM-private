@@ -1,9 +1,9 @@
 # D-VAQEM x QRANN x AE-QIP fusion PoC -- report
 
-Generated 2026-10-16 00:41:54 from `results/fusion_poc.json`.
+Generated 2026-12-08 23:20:29 from `results/fusion_poc.json`.
 
 ## Protocol
-- Run: 2026-10-16 00:30:34  (total 457 s), seed=0, trials=8, calib/test probes=17/13, map iters=400.
+- Run: 2026-12-08 22:51:16  (total 451 s), seed=0, trials=8, calib/test probes=17/13, map iters=400.
 - Frozen noiseless decoders (per arm) + held-out probe grids; multinomial finite-shot sampling per trial (S: AE-QIP 4096, QRANN 1024, VQ-CNNI 1024).  For QRANN the frozen decoder *is* the authors' observable (a linear functional of the measured pair's 4-bin distribution), so nothing is fitted in that arm.
 - Methods: none / readout inversion (known & calibrated) / folded ZNE (richardson, poly1) / task-native MLE (AE-QIP) / D-VAQEM maps (linear & mlp; ce, l2, shot-aware mse) / decoder retraining.
 - Noise: AE-QIP analytic eps-shrinkage + readout flip, plus an exact Aer density-matrix config of the real GQAE circuit (per-gate depolarizing); QRANN = the authors' 5-qubit circuit on their alloy dataset, exact Aer density-matrix with per-gate depolarizing + analytic 2-bit readout flip and unitary folding (1/3/5); VQ-CNNI the original D-VAQEM exact simulator.
@@ -12,9 +12,9 @@ Generated 2026-10-16 00:41:54 from `results/fusion_poc.json`.
 
 | arm | config | noise | shots | n_trials | rmse_none | best_method | rmse_best | gain_best |
 |---|---|---|---|---|---|---|---|---|
-| aeqip | readout_only | analytic eps=0.0, q=0.03 | 4096 | 8 | 0.0324 | mle_oracle | 0.0047 | 6.96 |
-| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | 4096 | 8 | 0.0674 | mle_oracle | 0.0237 | 2.85 |
-| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | 4096 | 8 | 0.0341 | dvaqem_linear_mse | 0.0164 | 2.09 |
+| aeqip | readout_only | analytic eps=0.0, q=0.03 | 4096 | 8 | 0.0309 | mle_oracle | 0.0047 | 6.63 |
+| aeqip | depol_plus_readout | analytic eps=0.25, q=0.03 | 4096 | 8 | 0.0683 | mle_oracle | 0.0237 | 2.89 |
+| aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | 4096 | 8 | 0.0381 | dvaqem_linear_mse | 0.0139 | 2.74 |
 | qrann | mild | exact dm, p_gate=0.01, q_read=0.02 | 1024 | 8 | 0.4509 | dvaqem_mlp_l2 | 0.1613 | 2.80 |
 | qrann | strong | exact dm, p_gate=0.03, q_read=0.05 | 1024 | 8 | 0.8610 | dvaqem_mlp_l2 | 0.2573 | 3.35 |
 | vqcnni | depol_readout | depol p=0.01, readout q=0.02 | 1024 | 8 | 0.5133 | retrain_decoder | 0.0608 | 8.44 |
@@ -27,41 +27,37 @@ Generated 2026-10-16 00:41:54 from `results/fusion_poc.json`.
 
 | config | method | rmse | rmse_std | mae | gain_vs_none | swpe_db_median |
 |---|---|---|---|---|---|---|
-| readout_only | none | 0.0324 | 0.0021 | 0.0215 | 1.00 |  |
-| readout_only | linv_known | 0.0182 | 0.0027 | 0.0141 | 1.78 |  |
-| readout_only | linv_calib | 0.0182 | 0.0027 | 0.0142 | 1.78 |  |
-| readout_only | mle_ideal | 0.0552 | 0.0005 | 0.0335 | 0.59 |  |
-| readout_only | mle_oracle | 0.0047 | 0.0021 | 0.0031 | 6.96 |  |
-| readout_only | dvaqem_linear_ce | 0.0243 | 0.0023 | 0.0206 | 1.33 |  |
-| readout_only | dvaqem_linear_l2 | 0.0182 | 0.0032 | 0.0143 | 1.78 |  |
-| readout_only | dvaqem_mlp_ce | 0.0228 | 0.0017 | 0.0174 | 1.42 |  |
-| readout_only | dvaqem_mlp_l2 | 0.0267 | 0.0015 | 0.0200 | 1.21 |  |
-| readout_only | dvaqem_linear_mse | 0.0314 | 0.0014 | 0.0230 | 1.03 |  |
-| readout_only | retrain_decoder | 0.0267 | 0.0047 | 0.0217 | 1.21 |  |
-| depol_plus_readout | none | 0.0674 | 0.0027 | 0.0489 | 1.00 |  |
-| depol_plus_readout | linv_calib | 0.0264 | 0.0048 | 0.0180 | 2.56 |  |
-| depol_plus_readout | mle_ideal | 0.1300 | 0.0005 | 0.0904 | 0.52 |  |
-| depol_plus_readout | mle_oracle | 0.0237 | 0.0121 | 0.0105 | 2.85 |  |
-| depol_plus_readout | dvaqem_linear_ce | 0.0526 | 0.0039 | 0.0364 | 1.28 |  |
-| depol_plus_readout | dvaqem_linear_l2 | 0.0265 | 0.0047 | 0.0179 | 2.54 |  |
-| depol_plus_readout | dvaqem_mlp_ce | 0.0285 | 0.0024 | 0.0216 | 2.37 |  |
-| depol_plus_readout | dvaqem_mlp_l2 | 0.0247 | 0.0023 | 0.0173 | 2.73 |  |
-| depol_plus_readout | dvaqem_linear_mse | 0.0280 | 0.0029 | 0.0199 | 2.41 |  |
-| depol_plus_readout | retrain_decoder | 0.0366 | 0.0040 | 0.0300 | 1.84 |  |
-| exact_dm_pgate | none | 0.0341 | 0.0025 | 0.0272 | 1.00 |  |
-| exact_dm_pgate | linv_calib | 0.0897 | 0.0314 | 0.0622 | 0.38 |  |
-| exact_dm_pgate | mle_ideal | 0.0680 | 0.0007 | 0.0534 | 0.50 |  |
-| exact_dm_pgate | mle_oracle | 0.0578 | 0.0013 | 0.0329 | 0.59 |  |
-| exact_dm_pgate | dvaqem_linear_ce | 0.0312 | 0.0025 | 0.0241 | 1.10 |  |
-| exact_dm_pgate | dvaqem_linear_l2 | 0.0315 | 0.0022 | 0.0239 | 1.08 |  |
-| exact_dm_pgate | dvaqem_mlp_ce | 0.0204 | 0.0021 | 0.0154 | 1.67 |  |
-| exact_dm_pgate | dvaqem_mlp_l2 | 0.0203 | 0.0023 | 0.0167 | 1.68 |  |
-| exact_dm_pgate | dvaqem_linear_mse | 0.0164 | 0.0041 | 0.0124 | 2.09 |  |
-| exact_dm_pgate | retrain_decoder | 0.0245 | 0.0042 | 0.0202 | 1.39 |  |
-
-![aeqip illustration](figures/fig_aeqip_ident.png)
-
-![aeqip illustration](figures/fig_aeqip_eps.png)
+| readout_only | none | 0.0309 | 0.0021 | 0.0210 | 1.00 |  |
+| readout_only | linv_known | 0.0161 | 0.0034 | 0.0106 | 1.91 |  |
+| readout_only | linv_calib | 0.0162 | 0.0034 | 0.0107 | 1.91 |  |
+| readout_only | mle_ideal | 0.0552 | 0.0005 | 0.0335 | 0.56 |  |
+| readout_only | mle_oracle | 0.0047 | 0.0021 | 0.0031 | 6.63 |  |
+| readout_only | dvaqem_linear_ce | 0.0218 | 0.0028 | 0.0178 | 1.42 |  |
+| readout_only | dvaqem_linear_l2 | 0.0162 | 0.0038 | 0.0108 | 1.91 |  |
+| readout_only | dvaqem_mlp_ce | 0.0205 | 0.0020 | 0.0139 | 1.51 |  |
+| readout_only | dvaqem_mlp_l2 | 0.0259 | 0.0020 | 0.0171 | 1.19 |  |
+| readout_only | dvaqem_linear_mse | 0.0388 | 0.0016 | 0.0258 | 0.80 |  |
+| readout_only | retrain_decoder | 0.0267 | 0.0047 | 0.0217 | 1.16 |  |
+| depol_plus_readout | none | 0.0683 | 0.0027 | 0.0518 | 1.00 |  |
+| depol_plus_readout | linv_calib | 0.0250 | 0.0049 | 0.0155 | 2.73 |  |
+| depol_plus_readout | mle_ideal | 0.1300 | 0.0005 | 0.0904 | 0.53 |  |
+| depol_plus_readout | mle_oracle | 0.0237 | 0.0121 | 0.0105 | 2.89 |  |
+| depol_plus_readout | dvaqem_linear_ce | 0.0512 | 0.0038 | 0.0366 | 1.33 |  |
+| depol_plus_readout | dvaqem_linear_l2 | 0.0251 | 0.0048 | 0.0154 | 2.72 |  |
+| depol_plus_readout | dvaqem_mlp_ce | 0.0261 | 0.0025 | 0.0179 | 2.62 |  |
+| depol_plus_readout | dvaqem_mlp_l2 | 0.0239 | 0.0024 | 0.0150 | 2.86 |  |
+| depol_plus_readout | dvaqem_linear_mse | 0.0382 | 0.0022 | 0.0288 | 1.79 |  |
+| depol_plus_readout | retrain_decoder | 0.0366 | 0.0040 | 0.0300 | 1.87 |  |
+| exact_dm_pgate | none | 0.0381 | 0.0023 | 0.0311 | 1.00 |  |
+| exact_dm_pgate | linv_calib | 0.0886 | 0.0319 | 0.0601 | 0.43 |  |
+| exact_dm_pgate | mle_ideal | 0.0680 | 0.0007 | 0.0534 | 0.56 |  |
+| exact_dm_pgate | mle_oracle | 0.0578 | 0.0013 | 0.0329 | 0.66 |  |
+| exact_dm_pgate | dvaqem_linear_ce | 0.0301 | 0.0024 | 0.0215 | 1.27 |  |
+| exact_dm_pgate | dvaqem_linear_l2 | 0.0300 | 0.0023 | 0.0208 | 1.27 |  |
+| exact_dm_pgate | dvaqem_mlp_ce | 0.0189 | 0.0021 | 0.0128 | 2.02 |  |
+| exact_dm_pgate | dvaqem_mlp_l2 | 0.0188 | 0.0024 | 0.0137 | 2.02 |  |
+| exact_dm_pgate | dvaqem_linear_mse | 0.0139 | 0.0039 | 0.0102 | 2.74 |  |
+| exact_dm_pgate | retrain_decoder | 0.0245 | 0.0042 | 0.0202 | 1.56 |  |
 
 ## Arm: QRANN alloy-property regression (K=4, authors' model)
 
@@ -90,8 +86,6 @@ Generated 2026-10-16 00:41:54 from `results/fusion_poc.json`.
 | strong | dvaqem_linear_mse | 0.3192 | 0.0682 | 0.2564 | 2.70 |  |
 | strong | retrain_decoder | 0.4086 | 0.0853 | 0.3385 | 2.11 |  |
 
-![qrann illustration](figures/fig_qrann_case.png)
-
 ## Arm: VQ-CNNI phase estimation (N=4)
 
 | config | method | rmse | rmse_std | mae | gain_vs_none | swpe_db_median |
@@ -104,8 +98,6 @@ Generated 2026-10-16 00:41:54 from `results/fusion_poc.json`.
 | depol_readout | dvaqem_mlp_ce | 0.0664 | 0.0086 | 0.0544 | 7.73 | -26.79 |
 | depol_readout | dvaqem_linear_mse | 0.0640 | 0.0051 | 0.0508 | 8.02 | -27.59 |
 | depol_readout | retrain_decoder | 0.0608 | 0.0061 | 0.0499 | 8.44 | -27.65 |
-
-![vqcnni illustration](figures/fig_vqcnni_case.png)
 
 ## QRANN arm: provenance and reproduction of the authors' model
 
@@ -174,17 +166,4 @@ python3 run_fusion_poc.py --quick         # fast smoke pass
 python3 make_report.py [--with-dm]        # this report + figures
 ```
 
-No real-hardware backends were used for the simulator PoC; all simulator quantum data come from exact simulators (Aer density-matrix / D-VAQEM analytic-exact).
-
-## E8 real-hardware execution (QRANN arm, chip WK_C180_2)
-
-Executed after explicit approval in `keymap -> full` mode (OriginQ quantum cloud, pyqpanda3 gate-list conversion, server-side mapping with pinned qubit block [39, 48, 49, 58, 67]).
-
-- Key map (4 circuits x 200 shots): each deterministic circuit returned its target bit string 200/200; convention measured as c0 (q2) at char 1, c1 (q3) at char 0 of the vendor key. Raw: `results/hw_qrann_raw_keymap.json`.
-- Full set (36 circuits, 33,568 shots): all chunks completed in <1 min each; incremental dumps retained everything. Raw: `results/hw_qrann_raw.json`; analysis: `results/hw_qrann.json` (`python3 hw_analyze.py --raw results/hw_qrann_raw.json`).
-- Headline (8 held-out science rows scored on fold-1 distributions, fold 3 = ZNE lambda axis, S=1024, single hardware realization, no repeats; maps trained on the hardware's own calib rows): none 0.8610 (MAE 0.8337); linv_calib 1.7245; zne_richardson/poly1 0.9256; dvaqem linear ce/l2/mse 1.2788/1.3369/1.5874; dvaqem mlp ce/l2 1.5911/1.6635; retrain_decoder 1.7437. Noiseless floor on the same rows: RMSE 0.0617.
-- Regime diagnostics (science rows): TV(hw, noiseless exact) = 0.380 / 0.393 (folds 1/3); TV(hw, dm ref p=0.002,q=0.02) = 0.249 / 0.159; mean |2*Z2Z3|: hw 0.465 / 0.399 (folds 1/3) vs 0.995 noiseless and 0.845 / 0.724 at the dm ref.
-- Coincidence audit (`diag_hw.py`): hw none RMSE recomputed bit-identically from raw counts = 0.8609972898351853; simulator strong aggregate = 0.861017078115766 (Delta = 2e-5, 8-trial mean, 13-row split); per-row residuals non-constant and row-wise different from the sim strong kernel (row 159: +1.29 hw vs +0.20 sim); `hw_analyze.py` reads no simulator artifact. The 4-digit match is an aggregate coincidence.
-- Zero-quota simulator scan (`scan_tvstar.py`, identical 8/8 protocol + same `hw_analyze.py` pipeline, synthetic counts from exact dm): family flip (best dvaqem gain < 1) at TV1* ~ 0.40-0.41, none* ~ 1.01-1.05; at TV1 = 0.36-0.40 the family still gains 1.4-2.2x. Hardware (TV1 = 0.380, none = 0.861) lies inside the family's success window yet every method fails -> device noise is structurally outside the depolarizing+flip family, not merely stronger. Table: `results/scan/scan_summary.json`.
-- Mechanism diagnostics (`diag_hw.py`): (i) orientation: r(obs,y) = 0.60 on hw at TV1=0.380, while the family keeps r = 0.91-0.99 at TV1 = 0.30-0.36 (r=0.57 only at its own flip point); between-row pairwise TV: hw 0.336 > exact 0.302 vs sim-strong 0.086 -- row dependence preserved in magnitude, scrambled in direction. (ii) lambda response: hw fold1->fold3 mean |obs| 0.465->0.399 (ratio 0.86; Richardson lever <=19% of the gap to 0.995) vs family ratio <=0.53 at comparable contraction -> fold-flat floor, ZNE structurally impotent. (iii) bin bias directional: fold-1 mean offsets (hw-exact) = (+0.042,+0.072,-0.080,-0.034) vs uniform-compression prediction (+0.042,+0.003,-0.028,-0.017). (iv) stationarity: calib chunk TV 0.238 vs science chunk TV 0.235 (no drift), yet maps fit calib in-sample at 0.32-0.49 (none 1.02) and explode on science (1.28-1.74) -> row-dependent distortion; 8 calib rows support memorization, not transportable correction.
-- Interpretation: within the depolarizing+flip family the verified ordering survives up to TV* ~ 0.40; the device lies outside the family (orientation scrambling + fold-flat response), so every studied mitigator amplifies noise without adding signal at depths 38-107. Single realization: per-method gaps cannot be separated from device drift; the ordering conclusion rests on the all-method margin pattern + the scan, not single pairwise gaps. No further quota spent.
+No real-hardware backends were used; all quantum data come from exact simulators (Aer density-matrix / D-VAQEM analytic-exact).

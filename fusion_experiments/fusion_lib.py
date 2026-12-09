@@ -420,6 +420,7 @@ def eval_task(pm_noisy, truth, decoder, mitigator=None, shots=None,
         preds_all.append(pred)
     agg = {k: float(np.mean([r[k] for r in out])) for k in out[0]}
     agg["rmse_std"] = float(np.std([r["rmse"] for r in out]))
+    agg["rmse_trials"] = [r["rmse"] for r in out]
     agg["method"] = getattr(mitigator, "name", "none")
     agg["shots"] = shots
     agg["n_trials"] = int(max(1, n_trials))

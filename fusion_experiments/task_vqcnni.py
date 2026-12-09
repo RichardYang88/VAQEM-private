@@ -72,6 +72,7 @@ def eval_zne(data_test, model, kind="richardson", degree=1, shots=1024,
                     "swpe_db_median": float(np.median(db))})
     agg = {k: float(np.mean([r[k] for r in res])) for k in res[0]}
     agg["rmse_std"] = float(np.std([r["rmse"] for r in res]))
+    agg["rmse_trials"] = [r["rmse"] for r in res]
     agg["method"] = f"zne_{kind}"
     agg["shots"] = shots
     agg["n_trials"] = int(max(1, n_trials))
