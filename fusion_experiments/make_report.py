@@ -228,21 +228,18 @@ def fig_rmse_panels(rep, path):
         order = np.argsort(vals)          # best at top of barh
         ms = [ms[i] for i in order[::-1]]
         vals = [vals[i] for i in order[::-1]]
-        errs = [res[m].get("rmse_std") or 0.0 for m in ms]
         base = res.get("none", {}).get("rmse")
-        ax.barh(np.arange(len(ms)), vals, xerr=errs, height=0.68,
-                color=[mcolor(m) for m in ms], alpha=0.92,
-                error_kw=dict(ecolor="#666666", elinewidth=0.9, capsize=0))
-        # gain labels sit beyond the error-bar extent so the bar never
-        # strikes through the annotation
-        for i, (m, v, e) in enumerate(zip(ms, vals, errs)):
+        ax.barh(np.arange(len(ms)), vals, height=0.68,
+                color=[mcolor(m) for m in ms], alpha=0.92)
+        # gain label sits immediately to the right of each bar end
+        for i, (m, v) in enumerate(zip(ms, vals)):
             if m != "none" and base:
-                ax.text((v + e) * 1.22, i, f"{base / v:.1f}-fold",
+                ax.text(v * 1.06, i, f"{base / v:.1f}-fold",
                         va="center", fontsize=7.0, color="#333333")
         ax.set_yticks(np.arange(len(ms)))
         ax.set_yticklabels(ms, fontsize=7.5)
         ax.set_xscale("log")
-        ax.set_xlim(max(min(vals) / 3.0, 1e-4), max(vals) * 3.2)
+        ax.set_xlim(max(min(vals) / 3.0, 1e-4), max(vals) * 2.2)
         ax.set_xlabel("RMSE (log)")
         ax.set_title(f"{ARM_TITLE[arm]}\n({cname})  {noise_label(arm, c)}"
                      f"   S={rep[arm].get('shots', '')}", fontsize=9)

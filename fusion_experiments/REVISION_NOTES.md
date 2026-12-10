@@ -94,7 +94,14 @@ hardware replication package.
 - **P2** fits a 12-point (p,q) grid row-by-row to the hardware fold-1
   distributions; best fit leaves residual TV 0.228 (≫ shot floor 0.021), and
   orientation / depth-response / bias-symmetry diagnostics jointly place the
-  hardware channel outside the scanned family.
+  hardware channel outside the scanned family.  **Path-1 extended-family
+  diagnosis** (`results/revision/p2_extended.py` → `p2_extended.json`, zero
+  quota): adding coherent gate over-rotation, T1 amplitude damping, T2 phase
+  damping and asymmetric readout lowers the best residual only 0.228→0.203
+  (still ~10× floor); the optimal T1/T2 rates collapse to 0 and the best fit
+  stays orientation-preserving (r=0.997) unlike the hardware (r=0.597).  The
+  negative result is robust to these richer physically motivated families —
+  not an artifact of the narrow two-parameter scan.
 
 ## 3. Reviewer-response notes (point-by-point)
 
@@ -132,6 +139,7 @@ cp figures/*.png paper/figures/
 # hardware P0 / P2 (zero quota) and P1 dry-run (zero quota)
 python3 hw_bootstrap.py
 python3 p2_diagnostics.py
+python3 results/revision/p2_extended.py --fit --rich   # path-1 extended noise-family diagnosis
 python3 hw_replicate.py --dry-run 5                 # zero-quota pipeline check
 # P1 real replication (executed 2026-12-09; spends ~169k shots):
 #   bash results/revision/run_p1_replication.sh     # R=5 driver, skip+retry
@@ -157,6 +165,14 @@ cd paper && pdflatex -interaction=nonstopmode main.tex >/dev/null \
   18 min (one calibration window), so the measured drift SD 0.052 is a lower
   bound on full calibration drift; spanning multiple windows would need
   submissions hours apart (more quota + wall-clock).
+- **Path-1 noise-family diagnosis DONE** (zero quota;
+  `results/revision/p2_extended.py` → `p2_extended.json`): the hardware channel
+  is outside not only the two-parameter depolarizing+readout family (residual
+  TV 0.228) but also richer families adding coherent over-rotation, T1/T2
+  relaxation and asymmetric readout (best residual 0.203, still ~10× the 0.021
+  shot floor; optimal T1/T2 = 0; best fit r=0.997 vs hardware 0.597).  No
+  single standard error mechanism explains the device channel; remedy still
+  requires shallower encodings / error suppression / a quieter device.
 - **Reproducibility tidy-up DONE:** the former `/tmp` helpers (`gap_boot.py`,
   `gen_matrix.py`, `gen_sens.py`, `verify_s0.py`, `p1_probe*.py`) now live in
   `results/revision/` with CWD-independent paths; headline retrain 8.4 / MLE 6.6
@@ -165,5 +181,6 @@ cd paper && pdflatex -interaction=nonstopmode main.tex >/dev/null \
   retraining's calibration-size fragility.
 - AE-QIP density-matrix kernel is floating-point sensitive (~1e-2); QRANN and
   VQ-CNNI arms are bit-exact across reruns.
-- Hardware conclusion is structural (channel outside scanned family), not a
-  claim that any mitigator recovers the noiseless floor on this device.
+- Hardware conclusion is structural (channel outside the scanned family AND
+  richer coherent/relaxation/readout families), not a claim that any mitigator
+  recovers the noiseless floor on this device.
