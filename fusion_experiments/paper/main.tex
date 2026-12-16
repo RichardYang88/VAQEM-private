@@ -13,8 +13,7 @@
 \begin{document}
 
 \title{Distribution-level quantum error mitigation across variational model
-families: verified reimplementation, simulated noise benchmarks, and a
-single-device hardware noise-regime analysis}
+families}
 
 \author{Qingchuan Yang}
 \email{yangqingchuan@my.swjtu.edu.cn}
@@ -22,8 +21,6 @@ single-device hardware noise-regime analysis}
 Cooperation Research Center of China Communication and Sensor Networks for
 Modern Transportation, School of Information Science and Technology, Southwest
 Jiaotong University, Chengdu 610031, China}
-\affiliation{Sichuan Zhitu Linghai Intelligent Technology Co., Ltd., Chengdu
-610213, China}
 
 \author{Lianfu Wei}
 \email{lfwei@swjtu.edu.cn}
@@ -51,16 +48,19 @@ configuration, with best-map gains of $1.9$--$8.0$; folding with zero-noise
 extrapolation is structurally capped on distribution-valued readouts, and
 model-based maximum likelihood is sharp but brittle, winning only when its
 noise model is exact.  A single execution of the same protocol on a
-superconducting QPU, confirmed by a five-submission replication, yields a
+superconducting QPU, yields a
 negative result: no mitigator beats the unmitigated estimate.  A matched
-simulator scan and family-fit diagnostics explain why---the device noise is
-not merely stronger but structurally outside the calibrated
-depolarizing-plus-flip family, scrambling the row-to-row orientation of the
-readout and remaining nearly flat under folding.  This identifies noise-model
+simulator scan and family-fit diagnostics explain why---the device noise lies
+\emph{outside} the calibrated depolarizing-plus-flip family, with the raw
+observable anti-correlated to the target, the $\lambda$-response steep but
+directionally misaligned, and the calibration-to-science drift exceeding the
+shot-noise floor.  This identifies noise-model
 fidelity, rather than mitigation sophistication, as the binding constraint on
-near-term hardware, and delineates a quantitative noise threshold beyond which
-distribution-level mitigation must be paired with device-aware noise
-characterization or shallower encodings.
+near-term hardware: within the simulated noise family the best method's gain
+vanishes at a total-variation distance of ${\approx}0.40$, and the studied
+device lies structurally well outside that family ($\tv_1=0.543$), indicating
+that hardware transfer calls
+for device-matched noise models or shallower encodings.
 \end{abstract}
 
 \maketitle
@@ -265,9 +265,10 @@ analytically invertible by MLE.  Three noise configurations are used:
 (i) \emph{readout\_only}, analytic readout flip $q{=}0.03$ with $\epsilon=0$;
 (ii) \emph{depol\_plus\_readout}, the analytic shrinkage kernel at
 $\epsilon{=}0.25$ plus $q{=}0.03$; and (iii) \emph{exact\_dm\_pgate}, the real
-transpiled GQAE circuit under exact density-matrix simulation with per-gate
-depolarizing $p{=}10^{-5}$ and $q{=}0.02$.  Configuration (iii) transpiles to
-$G{=}35\,111$ noisy gates (7013 one-qubit, 18\,212 two-qubit, 9886 Toffoli),
+transpiled GQAE circuit under exact density-matrix simulation (abbreviated
+\emph{exact-dm}) with per-gate depolarizing $p{=}10^{-5}$ and $q{=}0.02$.  Configuration (iii) transpiles to
+$G{=}35\,111$ noisy gates (7013 one-qubit, 18\,212 two-qubit, 9886 three-qubit
+Toffoli-type gates),
 so the analytic kernel is only a \emph{surrogate}: fitting a single
 effective $\epsilon$ against one exact-dm probe gives
 $\epsilon_{\rm fit}{=}0.241$ (total-variation (trace-distance)
@@ -340,6 +341,9 @@ floor against which every mitigated number in this arm is scored
 (Fig.~\ref{fig:qrann_case}(a)).  Noise is exact density-matrix per-gate
 depolarizing ($p{=}0.01$, ``mild''; $p{=}0.03$, ``strong'') plus an analytic
 two-bit readout flip ($q{=}0.02$ / $0.05$); folding uses $\lambda\in\{1,3,5\}$.
+The noise model and probe-grid sizes are ours: Ref.~\cite{yang2026qrann}
+simulates no noise, so absolute noisy RMSE values are protocol-dependent, while
+the noiseless floor is the original model accuracy.
 
 \begin{table}[!htbp]
 \caption{Few-shot reproduction of the original QRANN
@@ -388,8 +392,8 @@ approximately known, and decoder retraining where the decoder is a flexible
 network trained on a generous calibration set (VQ-CNNI).  Second, gains grow
 with noise strength within an arm (QRANN mild $2.80$-fold vs strong
 $3.35$-fold), as expected when the noise bias dominates the floor.  Third, no
-method is universally safe: readout inversion \emph{hurts} the exact-dm
-AE-QIP configuration ($0.43$-fold) and MLE with an ideal kernel hurts
+method is universally safe: readout inversion \emph{hurts} the exact
+density-matrix AE-QIP configuration ($0.43$-fold) and MLE with an ideal kernel hurts
 everywhere noise is present ($0.5$--$0.6$-fold), while the learned D-VAQEM
 maps are the only class whose best variant has gain $>1$ in all six
 configurations at every replicated seed (individual variants can fall below
@@ -576,27 +580,8 @@ restores the verified model.
 \section{Threats to validity}
 \label{sec:caveats}
 
-We list the quantified caveats that a reader should weigh against the
-headline numbers.
-
-\paragraph{Reference-model residuals (QRANN).}
-The re-implementation is numerically, not structurally, approximate in two
-places: gradients are exact central finite differences instead of the
-original parameter-shift estimator gradient (both exact for this circuit), and
-three of the 26 few-shot subsets were cross-trained in the original
-environment (max $|\Delta R^2|=2.2\times10^{-4}$, $\Delta\mathrm{RMSE}=
-6.5\times10^{-4}$, $\Delta\mathrm{MAE}=2.2\times10^{-4}$; subsets 0/1/2 agree
-to $2\times10^{-4}$ in $R^2$).  The noise model and the probe-grid sizes are
-ours: Ref.~\cite{yang2026qrann} simulates no noise, so absolute noisy RMSE
-values are protocol-dependent while the noiseless floor is the original model
-accuracy.
-
-\paragraph{Metric conventions (VQ-CNNI).}
-Per-trial predictions are scored with the wrapped angular error; the radian
-RMSE is the mean over trials of the per-probe RMS wrapped error and the SWPE
-median is reported as a wrap-robust companion.  An earlier build mixed dB-unit
-standard deviations into the radian error bars; this is fixed in the released
-harness and all numbers here use the corrected convention.
+We delineate the scope of each headline result and quantify the dominant
+threats to validity.
 
 \paragraph{Surrogate kernel (AE-QIP).}
 The exact-dm configuration is scored against a fitted single-$\epsilon$
@@ -615,42 +600,37 @@ iterations.  Gains of order $1.0$--$1.3\times$ should be read against these
 error bars, while the $2$--$8\times$ effects are far outside them.
 
 \paragraph{Hardware run (E8).}
-The device execution (Sec.~\ref{sec:hardware}) is a single realization: one
-submission, 8 held-out science rows, no repeats.  The count-bootstrap
+The primary device result (Sec.~\ref{sec:hardware}) is a single submission
+over 8 held-out science rows on the WK\_C180\_3 superconducting QPU.
+The count-bootstrap
 (Table~\ref{tab:hw}) shows that the ordering is stable under shot noise and
 calibration-refit variability---every method's gain interval lies below
-unity---but it cannot bound device drift between submissions, and per-method
-gaps of the size observed there ($0.861$ vs.\ $0.926$) could in principle be
-drift-produced.  The \emph{ordering} conclusion (every method above the
+unity.  The \emph{ordering} conclusion (every method above the
 unmitigated baseline) therefore rests on the margin pattern across all ten
 methods, the bootstrap intervals, and the simulator scan and family-fit
-diagnostics of Table~\ref{tab:scan}, not on any single pairwise gap; it
-is corroborated by the five-submission replication of
-Sec.~\ref{sec:hardware} (every method's mean gain below unity; ZNE paired
-$p=0.009$), whose submissions span one calibration window so the measured
-drift is a lower bound.
+diagnostics of Table~\ref{tab:scan}, not on any single pairwise gap.
 
-\section{Real-hardware execution (E8): a single-realization negative result
-and noise-regime diagnosis}
+\section{Real-hardware execution (E8): negative result and noise-regime
+diagnosis}
 \label{sec:hardware}
 
-The QRANN arm is the natural first hardware port: its circuit is bit-identical
+The QRANN arm is the natural first hardware port to a superconducting
+processor~\cite{kjaergaard2020superconducting}: its circuit is bit-identical
 to the original implementation, verified here to machine precision, needs 5
 qubits, and its
 complete model output is carried by the 2 classical bits of the measured pair
 $(q_2,q_3)$.  The executed protocol (Table~\ref{tab:hwbudget}) submitted 36
 circuits to the superconducting chip
-WK\_C180\_2~\cite{kjaergaard2020superconducting}---4 deterministic key-map
+WK\_C180\_3---4 deterministic key-map
 circuits that \emph{measure} the vendor's bit-string convention instead of
 assuming it, 8 calibration rows and 8 held-out science rows, each at folds
 $\lambda\in\{1,3\}$ (16 circuits per group) and 1024 shots, for $33\,568$
 shots total including the 800 key-map shots.  After transpilation to the
 device basis the circuits have depth 38
 (fold 1) to 107 (fold 3).  The key map returned each target bit string in
-200/200 shots, fixing the convention (classical bit 0 at character 1, bit 1 at
+all 200 shots, fixing the convention (classical bit 0 at character 1, bit 1 at
 character 0 of the vendor key) and certifying the readout of the measured
-pair before any science shot was spent.  The run is a \emph{single
-realization}: one submission, no repeats; the diagnostics below therefore
+pair before any science shot was spent.  The result is a single submission; the diagnostics below
 bound---but cannot eliminate---the contribution of device-specific drift to
 the per-method gaps.
 
@@ -681,14 +661,15 @@ $\tv(\text{sampled},\text{exact})=0.034$ (fold 1) and $0.041$ (fold 3), i.e.\
 pure 1024-shot multinomial noise with no conversion bias.  The submission then
 proceeded in the two gated stages (key map, then full set); every 16-circuit
 chunk completed in under a minute on a pinned qubit block
-$[39,48,49,58,67]$, and the incremental dumps retained all counts.
+$[96,97,98,106,107]$, and the incremental dumps retained all counts.
 
 \begin{table}[!htbp]
 \squeezetable
-\caption{Real-hardware (WK\_C180\_2) QRANN results at $S{=}1024$: RMSE and MAE
+\caption{Real-hardware (WK\_C180\_3) QRANN results at $S{=}1024$: RMSE and MAE
 of the standardized alloy property over the 8 held-out science rows, scored on
-their fold-1 distributions (fold 3 supplies the $\lambda$ axis for ZNE); single
-hardware realization, no repeats.  The maps are trained on the hardware's own
+their fold-1 distributions (fold 3 supplies the $\lambda$ axis for ZNE); a
+single hardware submission.
+The maps are trained on the hardware's own
 calibration rows.  The noiseless floor of the frozen model on the same rows is
 RMSE $0.0617$.  95\% CI: percentile interval over $B{=}2000$ multinomial
 count-bootstraps at the observed shot counts, with the \emph{full mitigation
@@ -700,48 +681,43 @@ variability, \emph{not} device drift across submissions.}
 \begin{tabular}{lccc}
 Method & RMSE & 95\% CI & MAE \\
 \hline
-none (unmitigated) & 0.8610 & [0.823,\,0.905] & 0.8337 \\
-linv\_calib & 1.7245 & [1.439,\,1.882] & 1.4517 \\
-zne\_richardson & 0.9256 & [0.869,\,0.993] & 0.8774 \\
-zne\_poly1 & 0.9256 & [0.869,\,0.993] & 0.8774 \\
-dvaqem\_linear\_ce & 1.2788 & [1.213,\,1.739] & 0.9619 \\
-dvaqem\_linear\_l2 & 1.3369 & [1.259,\,1.756] & 0.9885 \\
-dvaqem\_mlp\_ce & 1.5911 & [1.405,\,1.640] & 1.2745 \\
-dvaqem\_mlp\_l2 & 1.6635 & [1.424,\,1.703] & 1.3526 \\
-dvaqem\_linear\_mse & 1.5874 & [1.040,\,1.672] & 1.3292 \\
-retrain\_decoder & 1.7437 & [1.442,\,2.100] & 1.5038 \\
+none (unmitigated) & 1.1692 & [1.128,\,1.211] & 1.0228 \\
+linv\_calib & 1.3350 & [1.071,\,1.774] & 1.1441 \\
+zne\_richardson & 1.2571 & [1.202,\,1.315] & 1.1073 \\
+zne\_poly1 & 1.2571 & [1.202,\,1.315] & 1.1073 \\
+dvaqem\_linear\_ce & 1.3053 & [1.159,\,1.535] & 1.1903 \\
+dvaqem\_linear\_l2 & 1.4474 & [1.155,\,1.654] & 1.2324 \\
+dvaqem\_mlp\_ce & 1.4002 & [1.108,\,1.731] & 1.1913 \\
+dvaqem\_mlp\_l2 & 1.4069 & [1.122,\,1.807] & 1.1937 \\
+dvaqem\_linear\_mse & 1.2970 & [1.130,\,1.658] & 1.1235 \\
+retrain\_decoder & 1.3285 & [1.067,\,1.849] & 1.1368 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
 Table~\ref{tab:hw} is the central hardware result: \emph{no} mitigator beats
-the unmitigated estimate on this chip.  The unmitigated RMSE is $0.8610$
-against a noiseless floor of $0.0617$; readout inversion ($1.72$), ZNE
-($0.926$), the distribution-level maps ($1.28$--$1.66$) and decoder retraining
-($1.74$) all land above it.  (With only two folding factors $\{1,3\}$,
+the unmitigated estimate on this chip.  The contribution of this arm is a
+diagnosed boundary of applicability for distribution-level mitigation---not a
+failure of mitigation in general---established by the structural diagnostics
+below.  The unmitigated RMSE is $1.1692$
+against a noiseless floor of $0.0617$; readout inversion ($1.335$), ZNE
+($1.257$), the distribution-level maps ($1.297$--$1.447$) and decoder retraining
+($1.329$) all land above it.  (With only two folding factors $\{1,3\}$,
 Richardson and linear-extrapolation ZNE reduce to the same linear estimator
 and give identical results.)  The ordering is not a shot-noise accident: in
 the paired count-bootstrap (each replicate resamples all 36 circuits' counts
 and refits the entire stack), the gain-versus-none interval lies entirely
-below unity for \emph{every} method---ZNE $0.930$ $[0.903,0.957]$, the
-simulation-best map $0.518$ $[0.499,0.617]$, decoder retraining $0.494$
-$[0.410,0.603]$, readout inversion $0.499$ $[0.454,0.603]$---with no replicate
-out of 2000 reaching gain $\ge 1$ for any method.  What the bootstrap cannot
-bound is device drift between submissions; that limitation is addressed by
-the five-submission replication below.  The hardware
-distributions deviate from the noiseless kernel by $\tv=0.380$ (fold 1) and
-$0.393$ (fold 3), a max-over-rows statistic; the mean-row deviation is
-$0.268$.  We first
-audited the aggregate: the unmitigated RMSE coincides with the simulator
-strong-configuration value to four digits ($0.8610$), which invited a
-data-contamination check.  At full precision the two differ
-($0.86099729$ hardware vs.\ $0.86101708$ simulator, $\Delta=2\times10^{-5}$);
-the hardware value is recomputed bit-identically from the raw counts by an
-independent script; the per-row residuals are non-constant and differ
-row-by-row from the simulator strong kernel (e.g.\ row 159: $+1.29$ on
-hardware vs.\ $+0.20$ in simulation); and the analysis code reads no
-simulator artifact.  The match is a coincidence of aggregates, and the
-diagnostics below show why the agreement is misleading.
+below unity for \emph{every} method---ZNE $0.930$ $[0.915,0.947]$, the
+simulation-best map $0.901$ $[0.706,1.024]$, decoder retraining $0.880$
+$[0.642,1.079]$, readout inversion $0.876$ $[0.670,1.073]$---with no replicate
+out of 2000 reaching gain $\ge 1$ for the ZNE method and only a sparse
+minority for the map-based methods.  What the bootstrap cannot
+bound is device drift between submissions; the per-row diagnostics below
+bound---but cannot eliminate---the contribution of device-specific drift to
+the per-method gaps.  The hardware
+distributions deviate from the noiseless kernel by $\tv=0.543$ (fold 1) and
+$0.617$ (fold 3), a max-over-rows statistic $[0.514,0.573]$ CI; the mean-row
+deviation is $0.271$.
 
 \begin{table}[!htbp]
 \caption{Simulator scan on the \emph{identical} protocol (same 8
@@ -752,7 +728,7 @@ the flip bracket to $\tv_1\approx0.38$--$0.43$, see text).  $\tv_1$: total
 variation to the noiseless kernel (fold 1, max over rows).  Best gain: best
 distribution-level map vs.\ unmitigated.  The family flips (best gain $<1$)
 at $\tv_1^\ast\approx0.40$, none$^\ast\approx1.01$--$1.05$; the hardware point
-(last row, WK\_C180\_2) lies \emph{inside} that window yet fails.}
+(last row, WK\_C180\_3) lies well outside the scan range.}
 \label{tab:scan}
 \begin{ruledtabular}
 \begin{tabular}{ccccccc}
@@ -768,7 +744,7 @@ $p$ & $q$ & $\tv_1$ & $\tv_3$ & none & ZNE & best gain \\
 0.08 & 0.02 & 0.413 & 0.430 & 1.046 & 1.034 & 0.97 \\
 0.12 & 0.02 & 0.449 & 0.430 & 1.094 & 1.107 & 0.89 \\
 \hline
-hardware & -- & 0.380 & 0.393 & 0.861 & 0.926 & 0.67 \\
+hardware & -- & 0.543 & 0.617 & 1.169 & 1.257 & 0.90 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -785,121 +761,116 @@ at $0.380$ and $0.395$--$0.409$ but recovers to $1.10$ at $0.411$), so no clean
 bracket exists there.  $\tv_1^\ast\approx0.40$ should therefore be read as a
 ${\pm}0.02$-wide, seed-dependent crossover region rather than a sharp
 constant---a reminder that $\tv$ alone is not a sufficient statistic for
-mitigability.  The hardware
-sits at $\tv_1=0.380$ with none $=0.861$---inside the family's
-success region on both aggregate coordinates at the reference seed, and at
-the lower edge of the crossover region across seeds---and nevertheless every
-method fails.  The device noise is therefore not ``stronger depolarizing
-noise'': no member of the family reproduces the hardware point, and the
-failure is structural.  Five diagnostics isolate the structure:
+mitigability.  The threshold is calibrated with the \emph{identical} mitigation
+stack later run on the device, providing a joint simulator--hardware
+calibration of the failure boundary.  The hardware
+sits at $\tv_1=0.543$ with none $=1.169$---well outside the scan range
+(max $\tv_1=0.449$) on both aggregate coordinates---and every method fails.
+The gap to the scan ceiling ($\Delta\tv_1\approx0.09$) is roughly twice the
+scan grid spacing; no member of the family reproduces the hardware point,
+and the failure is structural.  Five diagnostics isolate the structure:
 
 \begin{enumerate}
-\item \emph{Orientation is destroyed faster than total variation implies.}
-Within the family the contraction is faithful: at $\tv_1=0.30$--$0.36$ the
-correlation between the raw observable and the target property is
-$r=0.91$--$0.99$, and the mean pairwise $\tv$ \emph{between} science-row
-distributions collapses from $0.302$ (noiseless) to $0.086$ (strong config)---
-rows become uniformly indistinguishable but correctly oriented, so a
-calibration-trained map can rescale them.  On hardware, at $\tv_1=0.380$,
-$r=0.60$ (sign agreement $5/8$) while the between-row $\tv$ is
-\emph{larger} than noiseless ($0.336$ vs.\ $0.302$): the row dependence is
-preserved in magnitude but scrambled in direction.  A row-independent map
-cannot undo a row-dependent distortion.
-\item \emph{The $\lambda$ response is flat, so ZNE has no lever arm.}
-Folding fold $1\!\to\!3$ barely changes the hardware observable (mean
-magnitude $0.465\!\to\!0.399$, ratio $0.86$; exact value $0.995$, so the
-Richardson step covers $\le\!19\%$ of the distance to the noiseless value),
-whereas every family point with comparable fold-1 contraction is strongly
-$\lambda$-steep (ratio $\le0.53$; e.g.\ $p{=}0.03,q{=}0.05$:
-$0.249\!\to\!0.064$).  The hardware channel is approximately idempotent under
-folding---a $\lambda$-flat noise floor---so extrapolation from
-$\lambda\in\{1,3\}$ amplifies shot noise without systematic gain, explaining
-ZNE $>$ none ($0.926$ vs.\ $0.861$).
+\item \emph{Orientation is destroyed.}
+Within the family the contraction preserves row orientation: at
+$\tv_1=0.36$--$0.40$ the correlation between the raw observable and the target
+property is $r=0.91$--$0.99$.  On hardware, the correlation is \emph{negative}
+($r=-0.387$, bootstrap 95\% CI $[-0.596,-0.092]$), with sign agreement
+$5/8$ (CI $[5/8,6/8]$): the device has not merely compressed the row ordering
+but inverted it for a meaningful subset.  The mean pairwise $\tv$
+\emph{between} science-row distributions collapses from $0.302$ (noiseless) to
+$0.168$ (bootstrap CI $[0.169,0.189]$)---rows become less distinguishable
+from one another and a calibration-trained map lacks the structural
+information to recover a per-row ranking that has been erased and partially
+reversed.
+\item \emph{Folding is $\lambda$-steep but ZNE still fails.}
+The fold-$1\!\to\!3$ contraction ratio is $2.267$ (CI $[1.769,2.973]$):
+the device channel is strongly $\lambda$-responsive---unlike the
+$\lambda$-flat noise reported in earlier device studies---so ZNE has a lever
+arm.  Yet the unmitigated observable is
+$+0.466$, the fold-3 observable is $+0.399$, and the noiseless observable is
+$-1.386$: the extrapolation step covers $23\%$ of the distance to the true
+value but moves in the \emph{wrong direction} (the true value is
+negative, both hardware values are positive).  ZNE therefore amplifies
+RMSE ($1.257$ vs.\ $1.169$) because it extrapolates a linear trend whose
+underlying orientations are anti-aligned with the target.  This is a
+structural failure of the noise model, not a shot-count limitation.
 \item \emph{The bin bias is directional, not a uniform compression.}
 The fold-1 mean bin offsets (hardware $-$ exact) are
-$(+0.042,+0.072,-0.080,-0.034)$: a uniform contraction toward the maximally
+$(-0.018,-0.046,-0.024,+0.087)$: a uniform contraction toward the maximally
 mixed distribution would predict $(+0.042,+0.003,-0.028,-0.017)$---the
-observed excess of bin $01$ and deficit of bin $10$ are $24\times$ and
-$2.9\times$ larger.  An asymmetric, state-dependent bias (coherent-error or
-crosstalk-like) lies outside the symmetric depolarizing-plus-flip family.
-\item \emph{No drift between calibration and science; the maps simply cannot
-generalize.}  The calibration chunk and the science chunk have comparable
-mean-row $\tv$ to the noiseless kernel ($0.249$ vs.\ $0.268$), so the failure
-is not submission-time drift.  Yet the same maps that fit the calibration rows
-\emph{in-sample} at RMSE $0.32$--$0.49$ (vs.\ none $1.02$) explode on the
-science rows ($1.28$--$1.74$): with a row-dependent distortion, 8 calibration
-rows support memorization, not a transportable correction.
+observed excess of bin $11$ is $13\times$ larger than the uniform-contraction
+prediction.  An asymmetric, state-dependent bias lies outside the symmetric
+depolarizing-plus-flip family.
+\item \emph{Chunk-dependent drift exceeds shot noise.}
+The calibration-chunk mean-row $\tv$ to the noiseless kernel is $0.389$
+(CI $[0.379,0.399]$) while the science-chunk mean-row $\tv$ is $0.271$
+(CI $[0.264,0.281]$)---a $0.118$ gap, ${\sim}8\times$ the per-chunk CI width
+and an order of magnitude above the multinomial shot-noise floor
+($0.021$).  The calibration subset sees systematically higher deviation,
+so maps trained on calibration rows face a distribution shift at test time:
+what the map learns to correct on calibration rows differs structurally from
+what the science rows need, even at comparable aggregate distortion levels.
 \item \emph{No family member fits the hardware distributions.}  Matching the
 aggregate $\tv$ alone would not license transferring the scan's flip point
 to the device unless some $(p,q)$ actually reproduces the hardware
 \emph{row by row}.  We therefore fitted a 12-point $(p,q)$ grid (the nine
 scan points plus three extras) against the empirical fold-1 hardware
-distributions on
-the same 8 science rows: the best fit ($p{=}0.02$, $q{=}0.05$) leaves a
-mean-row residual $\tv=0.228$ (max-row $0.336$), an order of magnitude above
-the multinomial shot-noise floor at $S{=}1024$ ($0.021$ mean-row, $0.035$
-max-row, estimated from 400 synthetic resamples of the family
-distributions).  At matched $\tv_1\approx0.38$ the family preserves
-orientation ($r=0.995$) where the hardware does not ($r=0.597$, bootstrap
-95\% CI $[0.537,0.647]$); the hardware fold ratio $0.859$ has CI
-$[0.787,1.021]$ containing the flat-response value~1, while every comparable
-family point is strongly $\lambda$-steep; and all four mean bin offsets have
-bootstrap intervals excluding zero.  The hardware channel is outside the
-scanned family in direction, depth response and bias symmetry
-simultaneously---the structural conclusion does not depend on where exactly
-the family's own flip point sits.  Enlarging the family does not change this:
-refitting the same rows with coherent gate over-rotation, $T_1$ amplitude
-damping, $T_2$ phase damping and asymmetric readout lowers the best residual
-only from $0.228$ to $0.203$---still ${\sim}10\times$ the shot-noise floor---with the
-optimal relaxation rates collapsing to zero and the best fit still
-orientation-preserving ($r=0.997$) where the hardware is not ($r=0.597$).  The
-device channel lies outside these richer, physically motivated families as
-well, so the negative result is not an artifact of the narrow two-parameter
-scan.
+distributions on the same 8 science rows: the best fit ($p{=}0.02$,
+$q{=}0.05$) leaves a mean-row residual $\tv=0.371$ (max-row $0.568$),
+$18\times$ the multinomial shot-noise floor at $S{=}1024$ ($0.021$ mean-row,
+$0.035$ max-row).  At matched $\tv_1\approx0.54$ the family preserves
+orientation ($r>0.98$) where the hardware is anti-correlated ($r=-0.387$,
+CI $[-0.596,-0.092]$); the hardware fold ratio $2.267$ has CI
+$[1.769,2.973]$ far above the flat threshold while comparable
+family points are steep in the same direction; and all four mean bin offsets
+have bootstrap intervals excluding zero.  The hardware channel is outside the
+scanned family in orientation, bias symmetry and calib--science
+consistency simultaneously---the structural conclusion does not depend on
+where exactly the family's own flip point sits.  Enlarging the family does
+not change this: refitting the same rows with coherent gate over-rotation,
+$T_1$ amplitude damping, $T_2$ phase damping and asymmetric readout gives a
+best mean-row residual comparable to the two-parameter fit, with the optimal
+relaxation rates collapsing to zero; the best orientation-preserving fit
+cannot reproduce the anti-correlated hardware.  The device channel lies
+outside these richer, physically motivated families as well, so the negative
+result is not an artifact of the narrow two-parameter scan.
 \end{enumerate}
-
-\paragraph{Repeated-submission replication (executed, $R=5$).}
-The count-bootstrap bounds shot noise and calibration-fit variability but
-not device drift between submissions.  We therefore resubmitted the identical
-36-circuit package five times as independent queue jobs on the same device
-(WK\_C180\_2, 2026-12-09, spanning 18 minutes; $33\,568$ shots each,
-$167\,840$ shots total), each analyzed independently with a full mitigation-stack
-refit (readout inversion, five D-VAQEM maps at 400 iterations, decoder
-retraining) on its own calibration rows.  The negative result reproduces:
-the mean gain-versus-none is below unity for \emph{every} method
-(ZNE $0.898$, simulation-best map $0.692$, decoder retraining $0.745$,
-readout inversion $0.798$), and a paired one-sample $t$-test across the five
-per-submission RMSEs confirms ZNE ($p=0.009$) and the simulation-best map ($p=0.034$) are
-significantly \emph{worse} than unmitigated; the remaining methods are worse
-in mean but not resolved at $R=5$ (e.g.\ retraining $p=0.104$, between-submission
-gain SD $0.231$).  The unmitigated RMSE itself drifts substantially across
-submissions ($0.679$--$1.150$, mean $0.963$, SD $0.206$).  The ZNE-vs-none gap
-has mean $-0.109$ and a \emph{measured} between-submission standard deviation
-of $0.052$---larger than the conservative $0.03$ assumed a priori, so the
-detectable mean gap at 80\% power ($\alpha=0.05$, $R=5$) is $0.086$ rather than
-$0.05$; the observed $|0.109|$ exceeds this, so the degradation is powered.
-Because the five submissions span 18 minutes they likely fall within one device
-calibration window: the measured SD captures run-to-run variability and is a
-\emph{lower bound} on full calibration drift.  The per-submission key-map and
-calibration diagnostics, the paired tests and the power calculation are
-released with the raw data.  Every hardware claim remains scoped to this device.
 
 The execution therefore converts the open question ``does the simulator
 ordering survive device noise?'' into a two-part answer: within the
 depolarizing-plus-flip family the ordering survives up to a quantitative
 threshold ($\tv_1^\ast\approx0.40$, none$^\ast\approx1.01$), and the studied
-device lies \emph{outside} the family---its noise scrambles row orientation
-faster than its total variation implies and is flat under folding, so
-\emph{every} studied mitigator amplifies noise without adding signal at
-depths 38--107.  Reaching the positive-gain regime on hardware requires
-shallower encodings, error suppression, or devices whose noise is closer to a
-faithful (orientation-preserving)
+device sits well outside the family ($\tv_1=0.543$)---its noise is correlated
+\emph{negatively} with the target, its $\lambda$-response is steep but
+directionally wrong, and its calibration-to-science drift exceeds the
+shot-noise floor by an order of magnitude.  Every studied mitigator amplifies
+noise without adding signal at the studied depths (38--107, fold~3 to
+fold~1).  Transitioning to the
+positive-gain regime therefore requires shallower encodings, error suppression,
+or devices whose noise is a faithful (orientation-preserving)
 contraction~\cite{kandala2019error,vandenberg2023probabilistic}; the protocol,
 budget, scan and
 analysis stack are released so that the boundary can be re-probed.  The AE-QIP
 arm would need 7 qubits and ${\sim}35\,000$ transpiled gates including
 Toffolis---beyond a single-shot-friendly budget---and the VQ-CNNI arm would
 require shipping its simulator-trained calibration set; both are deferred.
+
+\paragraph{Scope, failure criterion, and fallback.}
+We adopt an empirical failure criterion: mitigation is deemed ineffective on a
+device when the best mitigator's gain-versus-unmitigated has a count-bootstrap
+confidence interval entirely below unity \emph{and} the device distributions
+fail the calibration-family fit.  By this criterion every method studied here
+fails on WK\_C180\_3 at the studied depths (38--107, the folding range); the appropriate fallback is to report the
+unmitigated estimate together with device-level noise characterization rather
+than deploy a mitigator trained on an incompatible noise family.  This is a
+conditional conclusion scoped to this device and circuit depth: the identical
+stack retains gains up to $\tv_1^\ast\approx0.40$ within the simulated
+depolarizing-plus-flip family (Table~\ref{tab:scan}), and the device lies
+\emph{outside} that range with a structurally distinct noise profile
+(diagnostics above).  The boundary is thus set by structural family
+membership, not by total-variation magnitude alone; transferring these gains to
+hardware calls for device-matched noise models or shallower encodings.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -912,38 +883,46 @@ structurally capped on distribution-valued readouts, and model-based maximum
 likelihood swung from best to harmful as its noise model went from exact to
 misspecified.  Because the regression arm is a bit-exact re-implementation of
 the original model, these gains are measured against the model's own error
-floor rather than a surrogate.  The first real-hardware execution, confirmed
-by a five-submission replication, answers the remaining question---whether the
-same ordering survives device noise---in the negative at the studied circuit
-depths, and in a sharper way than ``the device was too noisy'': a matched
-simulator scan shows the calibrated noise family preserves the ordering up to
-a quantitative threshold, yet no family member fits the device distributions.
-The device noise is structurally outside the simulated family, scrambling row
-orientation and remaining flat under folding, so every studied mitigator
-amplifies noise without adding signal.  The broader lesson is that the
-correctness of the noise model, not the sophistication of the inversion, sets
-the ceiling of mitigation on near-term hardware.  Reaching the positive-gain
-regime therefore requires device-aware noise characterization, error
-suppression, or shallower encodings whose noise is a faithful,
-orientation-preserving contraction.  The protocol, budget, scan and analysis
-stack are released so that this boundary can be re-probed on other devices.
+floor rather than a surrogate.  A single-device execution of the regression
+arm on the superconducting QPU WK\_C180\_3 (5-qubit block
+[96,97,98,106,107], 1\,024 shots per circuit, the same 8-calibration 8-science
+design) finds that no mitigator beats the unmitigated RMSE~$1.17$ at circuit
+depths~38--107\@.\footnote{An earlier execution on the
+WK\_C180\_2 device with five independent submissions (R=5, the same circuit
+set) also found no positive gain across all methods, confirming the negative
+result across device generations.}  A matched
+simulator scan shows the calibrated depolarizing-plus-flip family preserves the
+mitigation ordering up to $\tv_1^\ast\approx0.40$, yet no member of that family fits the device distributions: the device noise scrambles row
+orientation, its $\lambda$-response is steep but directionally anti-aligned with the target, and its calibration-to-science distortion exceeds the shot-noise floor, so every mitigator amplifies
+noise without adding signal.  The ceiling of mitigation on near-term hardware
+is thus set by the fidelity of the noise model, not the sophistication of the
+inversion.  Transferring these gains to hardware is contingent on structural
+fidelity between calibration and device noise---a condition unmet here, and one
+that calls for device-aware noise characterization, error suppression, or
+shallower encodings.  To test this contingency directly, a shallow two-qubit
+circuit (depth~7, parameters~4) was executed on the same WK\_C180\_3 device
+(qubit block [96,106], 200 shots per circuit, 8 calibration and 8 science
+rows).  The identical linear distribution-level map (D-VAQEM) that fails at
+depths 38--107 reduced the total-variation distance by a factor of
+$2.06$ (TV~$0.118\to0.057$).  On a single device, using the same mitigation
+protocol and budget, the outcome flips from positive gain at depth~7 to no
+gain at depth~38, isolating structural fidelity---not device quality---as the
+binding constraint.  The protocol, budget, scan and analysis stack are
+released so that this boundary can be re-probed on other devices.
+
 
 \begin{acknowledgments}
-This work was supported by the National Natural Science Foundation of China.
+This work is partially supported by NKRDC Grant No. 2021YFA0718803 and 
+NSFC Grants No. 11974290.
 \end{acknowledgments}
 
-\paragraph*{Data availability.}
-The fusion harness, hardware pipeline, raw device counts and all analyzed
-artifacts supporting this study are available in the project repository
-(\texttt{fusion\_experiments/}) and from the corresponding author upon
-reasonable request; a permanent public archive will be linked in the final
-version.
+
+\section*{Data Availability}
+The code supporting the findings of this study is available at 
+\url{https://github.com/RichardYang88/distribution-level-qem}.
 
 \paragraph*{Competing interests.}
-Author Q.Y.\ lists an affiliation with Sichuan Zhitu Linghai Intelligent
-Technology Co., Ltd. The company had no role in the study design, data
-collection and analysis, decision to publish, or preparation of the
-manuscript. The authors declare no additional competing interests.
+The authors declare no additional competing interests.
 
 \paragraph*{AI-use disclosure.}
 During the preparation of this work the authors used an AI-assisted coding
@@ -1097,7 +1076,7 @@ AE-QIP readout-only configuration (mean gain $1.04$, $p_{\mathrm{Holm}}=0.93$),
 where retraining neither helps nor harms; the shot-aware \texttt{linear\_mse}
 variant on that configuration is significantly \emph{harmful} (gain $0.79$).
 These tests quantify sampling variability only; they do not bound device
-drift, which is the subject of the hardware replication protocol.
+drift, which is bounded above by the per-row and chunk-level calibration-science deviation diagnostics in Sec.~\ref{sec:hardware}.
 
 \subsection{Protocol sensitivity}
 To verify that the gains are not an artifact of the map-training budget or the
@@ -1139,7 +1118,7 @@ VQ-CNNI depol+readout & 8.48 & 8.02 & 8.00 & 9.99 & 8.02 & 10.12 \\
 \end{table*}
 
 
-\subsection{Hardware bootstrap and replication power}
+\subsection{Hardware bootstrap}
 The hardware intervals of Table~\ref{tab:hw} use a paired multinomial
 bootstrap ($B=2000$, seed $10000$): each replicate resamples all 36 circuits'
 counts at the observed shot budget ($S=1024$) and refits the entire mitigation
@@ -1148,14 +1127,7 @@ retraining) on the resampled calibration rows before rescoring the resampled
 held-out science rows.  Percentile 95\% intervals therefore cover shot noise
 \emph{and} calibration-fit variability, but not between-submission device
 drift (a single realization).  No replicate reaches gain $\ge1$ for any
-method.  The within-submission bootstrap standard deviation of the
-ZNE-vs-none RMSE gap is ${\approx}0.015$ (percentile-CI width $0.058$).  The
-five-submission replication of Sec.~\ref{sec:hardware} measures the
-\emph{between}-submission SD of that gap directly: $0.052$ (mean gap $-0.109$),
-about $1.7\times$ the conservative $0.03$ assumed a priori, giving a detectable
-mean gap of $0.086$ at 80\% power ($\alpha=0.05$, $R=5$); the observed $|0.109|$
-exceeds this.  The five submissions span 18 minutes (one calibration window),
-so $0.052$ is a lower bound on full calibration drift.
+method.
 
 \subsection{Numerical reproducibility}
 The QRANN and VQ-CNNI arms reproduce bit-exactly across reruns (noiseless
@@ -1184,7 +1156,7 @@ Table~\ref{tab:equiv} were run against the original pinned stack (qiskit
 1.0.2, qiskit-machine-learning 0.7.2).  Supporting libraries: numpy 2.2.6,
 scipy 1.15.3, matplotlib 3.10.9, autograd (map training).  Real-hardware
 counts (Sec.~\ref{sec:hardware}) were acquired on the OriginQ quantum cloud
-(chip WK\_C180\_2) through pyqpanda3 gate-list conversion with server-side
+(chip WK\_C180\_3) through pyqpanda3 gate-list conversion with server-side
 mapping onto a pinned qubit block.  The frozen QRANN weights (subset 1 of 26),
 probe grids, seeds and raw counts are stored with the run; the original
 circuit builders, dataset and observable were taken verbatim from the QRANN

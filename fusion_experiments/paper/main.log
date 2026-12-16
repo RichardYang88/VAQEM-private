@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  10 DEC 2026 22:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  16 DEC 2026 09:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -6,7 +6,7 @@ entering extended mode
 (./main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
-(/home/yqc/texlive/2026/texmf-dist/tex/latex/revtex/revtex4-2.cls
+(./revtex4-2.cls
 Document Class: revtex4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for
  documentation)
  Copyright (c) 2019 American Physical Society.
@@ -262,13 +262,13 @@ e
 ))
 \openout3 = `mainNotes.bib'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 50.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
 
 
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 50.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
 
 
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -290,51 +290,51 @@ Underfull \hbox (badness 1694) in paragraph at lines 175--185
  []
 
 [2] [3]
-<figures/fig_rmse_panels.png, id=30, 1120.185pt x 614.295pt>
+<figures/fig_rmse_panels.png, id=31, 1120.185pt x 614.295pt>
 File: figures/fig_rmse_panels.png Graphic file (type png)
 <use figures/fig_rmse_panels.png>
-Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 422.
+Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 426.
 (pdftex.def)             Requested size: 510.0pt x 279.68275pt.
-<figures/fig_improvement_heat.png, id=32, 621.522pt x 614.295pt>
+<figures/fig_improvement_heat.png, id=33, 621.522pt x 614.295pt>
 File: figures/fig_improvement_heat.png Graphic file (type png)
 <use figures/fig_improvement_heat.png>
 Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 4
-33.
+37.
 (pdftex.def)             Requested size: 211.56015pt x 209.10124pt.
-<figures/fig_qrann_case.png, id=33, 1336.995pt x 303.534pt>
+<figures/fig_qrann_case.png, id=34, 1336.995pt x 303.534pt>
 File: figures/fig_qrann_case.png Graphic file (type png)
 <use figures/fig_qrann_case.png>
-Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 470.
+Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 474.
 (pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
  [4]
 <figures/fig_aeqip_ident.png, id=39, 1084.05pt x 310.761pt>
 File: figures/fig_aeqip_ident.png Graphic file (type png)
 <use figures/fig_aeqip_ident.png>
-Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 504.
+Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 508.
 (pdftex.def)             Requested size: 494.70062pt x 141.81375pt.
 <figures/fig_aeqip_eps.png, id=40, 831.105pt x 317.988pt>
 File: figures/fig_aeqip_eps.png Graphic file (type png)
 <use figures/fig_aeqip_eps.png>
-Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 514.
+Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 518.
 (pdftex.def)             Requested size: 494.70062pt x 189.27556pt.
 
-Underfull \hbox (badness 2165) in paragraph at lines 529--546
+Underfull \hbox (badness 2165) in paragraph at lines 533--550
 []\OT1/cmr/m/n/10 Under $\OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 
 :\OT1/cmr/m/n/10 01$, $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\
 OT1/cmr/m/n/10 02$ the un-mit-i-gated wrapped
  []
 
 
-Underfull \hbox (badness 1048) in paragraph at lines 529--546
+Underfull \hbox (badness 1048) in paragraph at lines 533--550
 \OT1/cmr/m/n/10 learned distribution-level maps and de-coder re-train-
  []
 
 [5 <./figures/fig_rmse_panels.png>]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 546.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 550.
 
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 546.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 550.
 
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
@@ -342,43 +342,31 @@ Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 <figures/fig_vqcnni_case.png, id=45, 1084.05pt x 310.761pt>
 File: figures/fig_vqcnni_case.png Graphic file (type png)
 <use figures/fig_vqcnni_case.png>
-Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 548.
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 552.
 (pdftex.def)             Requested size: 510.0pt x 146.19994pt.
-
-Underfull \hbox (badness 1509) in paragraph at lines 583--593
- \OT1/cmr/m/it/10 a. Reference-model resid-u-als (QRANN).[] \OT1/cmr/m/n/10 The
- re-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 618--632
- \OT1/cmr/m/it/10 e. Hard-ware run (E8).[] \OT1/cmr/m/n/10 The de-vice ex-e-cu-
-tion
- []
-
 [6 <./figures/fig_improvement_heat.png>] [7 <./figures/fig_qrann_case.png> <./f
 igures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>] [8 <./figures/fig_vq
 cnni_case.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 818--825
- \OT1/cmr/m/n/10 ex-act) are $(+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 042\OML/cmm/
-m/it/10 ; \OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 072\OML/cmm/m/it/
-10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 080
-\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/
-cmr/m/n/10 034)$:
+Underfull \hbox (badness 10000) in paragraph at lines 798--805
+ \OT1/cmr/m/n/10 ex-act) are $(\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/
+it/10 :\OT1/cmr/m/n/10 018\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/1
+0 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 046\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@
+\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 024\OML/cmm/m/it/10 ; \OT1/c
+mr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 087)$:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 818--825
+Underfull \hbox (badness 10000) in paragraph at lines 798--805
  \OT1/cmr/m/n/10 a uni-form con-trac-tion to-ward the max-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 818--825
+Underfull \hbox (badness 10000) in paragraph at lines 798--805
  \OT1/cmr/m/n/10 i-mally mixed dis-tri-bu-tion would pre-dict
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 818--825
+Underfull \hbox (badness 10000) in paragraph at lines 798--805
  \OT1/cmr/m/n/10 (+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 042\OML/cmm/m/it/10 ; \OT
 1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 003\OML/cmm/m/it/10 ; \OMS/cms
 y/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 028\OML/cmm/m/it
@@ -386,21 +374,19 @@ y/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 028\OML/cmm/m/it
 7)$---the ob-served
  []
 
-[9]
-Underfull \hbox (badness 5908) in paragraph at lines 862--886
-\OT1/cmr/m/n/10 5$\OT1/cmr/m/it/10 ).[] \OT1/cmr/m/n/10 The count-bootstrap bou
-nds shot noise and
+
+Underfull \hbox (badness 10000) in paragraph at lines 798--805
+ \OT1/cmr/m/n/10 dependent bias lies out-side the sym-met-ric
  []
 
-
-Underfull \hbox (badness 1748) in paragraph at lines 907--930
+[9]
+Underfull \hbox (badness 1748) in paragraph at lines 878--912
 \OT1/cmr/m/n/10 level maps im-proved ev-ery sim-u-lated con-fig-u-ra-tion,
  []
 
 [10]
-Underfull \hbox (badness 3460) in paragraph at lines 936--941
- \OT1/cmr/m/it/10 Data avail-abil-ity.[] \OT1/cmr/m/n/10 The fu-sion har-ness, 
-hard-ware
+Underfull \hbox (badness 2142) in paragraph at lines 921--923
+[]\OT1/cmr/m/n/10 The code sup-port-ing the find-ings of this study
  []
 
 [11] (./main.bbl [12]
@@ -413,25 +399,25 @@ Underfull \hbox (badness 1968) in paragraph at lines 346--352
  \OT1/cmr/m/n/9 Guzik, The the-ory of vari-a-tional hy-brid quantum-
  []
 
-[13]
+
 Underfull \hbox (badness 4805) in paragraph at lines 560--566
  []\OT1/cmr/m/n/9 M. Kjaer-gaard, M. E. Schwartz, J. Brau-muller,
  []
 
-) [14] (./main.aux)
+[13]) [14] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4938 strings out of 468997
- 72129 string characters out of 5455826
- 551362 words of memory out of 5000000
- 34021 multiletter control sequences out of 15000+600000
+ 4937 strings out of 468997
+ 72018 string characters out of 5455826
+ 548771 words of memory out of 5000000
+ 34020 multiletter control sequences out of 15000+600000
  642508 words of font info for 92 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 57i,10n,65p,848b,381s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,837b,394s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></h
 ome/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></hom
@@ -457,7 +443,7 @@ nts/cm/cmti9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmtt10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/c
 m/cmtt8.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mtt9.pfb>
-Output written on main.pdf (14 pages, 1230745 bytes).
+Output written on main.pdf (14 pages, 1231375 bytes).
 PDF statistics:
  189 PDF objects out of 1000 (max. 8388607)
  109 compressed objects within 2 object streams
