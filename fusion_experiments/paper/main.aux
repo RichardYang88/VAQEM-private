@@ -110,6 +110,8 @@
     {4}{71.79585pt}\LT@entry 
     {4}{55.96786pt}\LT@entry 
     {1}{18.65285pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Multi-depth D-VAQEM scan on WK\_C180\_3, qubit block~[96,106], 200~shots per circuit, 8~calibration~$+$~8~science circuits per depth.}}{11}{}}
+\newlabel{tab:depthscan}{{VII}{11}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {}Acknowledgments}{11}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {}Data Availability}{11}{}}
 \@writefile{toc}{\contentsline {paragraph}{\numberline {}Competing interests.}{11}{}}
@@ -117,12 +119,8 @@
 \@writefile{toc}{\appendix }
 \@writefile{toc}{\contentsline {section}{\numberline {A}Full method matrix}{11}{}}
 \newlabel{app:matrix}{{A}{11}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{Full method matrix: RMSE with trial std in parentheses, and gain versus unmitigated, for all arms, configurations and methods. AE-QIP rows use $S{=}4096$, QRANN and VQ-CNNI $S{=}1024$ shots per trial; per-row MAE values are in the released JSON.}}{11}{}}
-\newlabel{tab:matrix}{{VII}{11}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Replication statistics and protocol sensitivity}{11}{}}
-\newlabel{app:stats}{{B}{11}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {1}Multi-seed replication}{11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2}Paired significance tests}{11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{Full method matrix: RMSE with trial std in parentheses, and gain versus unmitigated, for all arms, configurations and methods. AE-QIP rows use $S{=}4096$, QRANN and VQ-CNNI $S{=}1024$ shots per trial; per-row MAE values are in the released JSON.}}{11}{}}
+\newlabel{tab:matrix}{{VIII}{11}{}{}{}}
 \bibdata{mainNotes,refs}
 \bibcite{cai2023quantum}{{1}{2023}{{Cai\ \emph  {et~al.}}}{{Cai, Babbush, Benjamin, Endo, Huggins, Li, McClean,\ and\ O'Brien}}}
 \bibcite{endo2021hybrid}{{2}{2021}{{Endo\ \emph  {et~al.}}}{{Endo, Cai, Benjamin,\ and\ Yuan}}}
@@ -132,8 +130,10 @@
 \bibcite{giurgica2020digital}{{6}{2020}{{Giurgica-Tiron\ \emph  {et~al.}}}{{Giurgica-Tiron, Hindy, LaRose, Mari,\ and\ Zeng}}}
 \bibcite{bravyi2021mitigating}{{7}{2021}{{Bravyi\ \emph  {et~al.}}}{{Bravyi, Sheldon, Kandala, Mckay,\ and\ Gambetta}}}
 \bibcite{maciejewski2020mitigation}{{8}{2020}{{Maciejewski\ \emph  {et~al.}}}{{Maciejewski, Zimbor\'as,\ and\ Oszmaniec}}}
-\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) per configuration and sampling seed; mean$\pm $sample SD over the four seeds, and decoder-retraining gain (mean$\pm $SD). Seed~0 is the reference run of Table~\ref {tab:summary}. The best map exceeds unity in every cell.}}{12}{}}
-\newlabel{tab:seedgains}{{VIII}{12}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Replication statistics and protocol sensitivity}{12}{}}
+\newlabel{app:stats}{{B}{12}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1}Multi-seed replication}{12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2}Paired significance tests}{12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3}Protocol sensitivity}{12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4}Hardware bootstrap}{12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5}Numerical reproducibility}{12}{}}
@@ -161,6 +161,10 @@
 \bibcite{yang2026aeqip}{{27}{2026{}}{{Yang\ and\ Wei}}{{}}}
 \bibcite{yang2026qrann}{{28}{2026{}}{{Yang\ \emph  {et~al.}}}{{Yang, Zhang,\ and\ Wei}}}
 \bibcite{yang2026global}{{29}{2026{}}{{Yang\ \emph  {et~al.}}}{{Yang, Feng,\ and\ Wei}}}
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) per configuration and sampling seed; mean$\pm $sample SD over the four seeds, and decoder-retraining gain (mean$\pm $SD). Seed~0 is the reference run of Table~\ref {tab:summary}. The best map exceeds unity in every cell.}}{13}{}}
+\newlabel{tab:seedgains}{{IX}{13}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) under protocol sensitivity passes at seed~0: map-training iterations $200/400/800$ (default $400$) and calibration-set size $9/17/25$ (default $17$). The best-map gain exceeds unity in every cell; the iter-400 and calib-17 columns are the reference run of Table~\ref {tab:seedgains}.}}{13}{}}
+\newlabel{tab:sens}{{X}{13}{}{}{}}
 \bibcite{huang2020predicting}{{30}{2020}{{Huang\ \emph  {et~al.}}}{{Huang, Kueng,\ and\ Preskill}}}
 \bibcite{chen2021robust}{{31}{2021}{{Chen\ \emph  {et~al.}}}{{Chen, Yu, Zeng,\ and\ Flammia}}}
 \bibcite{richardson1911}{{32}{1911}{{Richardson}}{{}}}
@@ -169,8 +173,6 @@
 \bibcite{mcclean2018barren}{{35}{2018}{{McClean\ \emph  {et~al.}}}{{McClean, Boixo, Smelyanskiy, Babbush,\ and\ Neven}}}
 \bibcite{nielsen2010quantum}{{36}{2010}{{Nielsen\ and\ Chuang}}{{}}}
 \bibcite{kjaergaard2020superconducting}{{37}{2020}{{Kjaergaard\ \emph  {et~al.}}}{{Kjaergaard, Schwartz, Braumuller, Krantz, Wang, Gustavsson,\ and\ Oliver}}}
-\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) under protocol sensitivity passes at seed~0: map-training iterations $200/400/800$ (default $400$) and calibration-set size $9/17/25$ (default $17$). The best-map gain exceeds unity in every cell; the iter-400 and calib-17 columns are the reference run of Table~\ref {tab:seedgains}.}}{13}{}}
-\newlabel{tab:sens}{{IX}{13}{}{}{}}
 \bibstyle{apsrev4-2}
 \citation{REVTEX42Control}
 \citation{apsrev42Control}
