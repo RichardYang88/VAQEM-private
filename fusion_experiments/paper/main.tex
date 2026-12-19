@@ -611,9 +611,11 @@ The primary device result (Sec.~\ref{sec:hardware}) is a single submission
 over 8 held-out science rows on the WK\_C180\_3 superconducting QPU.
 The count-bootstrap
 (Table~\ref{tab:hw}) shows that the ordering is stable under shot noise and
-calibration-refit variability---every method's gain interval lies below
-unity.  The \emph{ordering} conclusion (every method above the
-unmitigated baseline) therefore rests on the margin pattern across all ten
+calibration-refit variability: every method's RMSE 95\% CI lies entirely
+above the unmitigated RMSE (i.e., the gain of every method is below unity;
+per-method gain intervals are reported in Sec.~\ref{sec:hardware}).
+The negative result---no mitigator improves on the unmitigated
+baseline---therefore rests on the margin pattern across all ten
 methods, the bootstrap intervals, and the simulator scan and family-fit
 diagnostics of Table~\ref{tab:scan}, not on any single pairwise gap.
 
@@ -795,7 +797,7 @@ The fold-$1\!\to\!3$ contraction ratio is $2.267$ (CI $[1.769,2.973]$):
 the device channel is strongly $\lambda$-responsive---unlike the
 $\lambda$-flat noise reported in earlier device studies---so ZNE has a lever
 arm.  Yet the unmitigated observable is
-$+0.466$, the fold-3 observable is $+0.399$, and the noiseless observable is
+$0.466$, the fold-3 observable is $0.399$, and the noiseless observable is
 $-1.386$: the extrapolation step covers $23\%$ of the distance to the true
 value but moves in the \emph{wrong direction} (the true value is
 negative, both hardware values are positive).  ZNE therefore amplifies
@@ -804,8 +806,8 @@ underlying orientations are anti-aligned with the target.  This is a
 structural failure of the noise model, not a shot-count limitation.
 \item \emph{The bin bias is directional, not a uniform compression.}
 The fold-1 mean bin offsets (hardware $-$ exact) are
-$(-0.018,-0.046,-0.024,+0.087)$: a uniform contraction toward the maximally
-mixed distribution would predict $(+0.042,+0.003,-0.028,-0.017)$---the
+$(-0.018,-0.046,-0.024,0.087)$: a uniform contraction toward the maximally
+mixed distribution would predict $(0.042,0.003,-0.028,-0.017)$---the
 observed excess of bin $11$ is $13\times$ larger than the uniform-contraction
 prediction.  An asymmetric, state-dependent bias lies outside the symmetric
 depolarizing-plus-flip family.
@@ -927,12 +929,12 @@ circuit family was scanned at depths $\{7,13,19,25,31,37\}$ on the identical
 qubit pair (block~[96,106]), with the same protocol and shot budget (8~calibration
 and 8~science rows, 200~shots each, 16~circuits per depth).  All six depths
 showed positive D-VAQEM gain ($\mathrm{gain} > 1$), with observed TV reduction
-factors between $1.51\times$ and $3.70\times$ (Table~\ref{tab:depthscan}).
+factors between $1.51$-fold and $3.70$-fold (Table~\ref{tab:depthscan}).
 While the raw TV fluctuated across depths ($0.127$--$0.472$)---reflecting
 variable instantaneous device noise rather than a monotonic depth trend---the
 mitigated TV remained tightly clustered ($0.084$--$0.173$), and the gain at
-the deepest accessible circuit ($L{=}6$, depth~37) reached $3.70\times$,
-slightly exceeding the shallowest $2.30\times$.  This provides initial
+the deepest accessible circuit ($L{=}6$, depth~37) reached $3.70$-fold,
+slightly exceeding the shallowest $2.30$-fold.  This provides initial
 evidence that on this device, D-VAQEM maintains a positive margin
 throughout the accessible two-qubit depth range, though the absence of a clear
 monotonic trend underscores the dominance of temporal noise fluctuations over
@@ -942,8 +944,13 @@ devices.
 
 \begin{table}[tb]
   \centering
-  \caption{Multi-depth D-VAQEM scan on WK\_C180\_3, qubit block~[96,106],
-    200~shots per circuit, 8~calibration~$+$~8~science circuits per depth.}\label{tab:depthscan}
+  \caption{Two-qubit multi-depth D-VAQEM scan on WK\_C180\_3, qubit
+    block~[96,106], 200~shots per circuit, 8~calibration~$+$~8~science circuits
+    per depth, $L{=}1$--$6$ layers.  All six depths pass, confirming that
+    D-VAQEM is feasible on this device at the 2-qubit scale.  The complementary
+    5-qubit QRANN family depth ablation (Table~\ref{tab:qranndepth}) tests
+    whether the negative result of Table~\ref{tab:hw} is attributable to qubit
+    count, circuit depth, or gate structure (see text).}\label{tab:depthscan}
   \begin{ruledtabular}
   \begin{tabular}{crrrrc}
     \hline
@@ -977,21 +984,28 @@ Table~\ref{tab:qranndepth} reports the outcome.
 
 \begin{table}[tb]
   \centering
-  \caption{Same-model depth comparison on WK\_C180\_3: the 5-qubit QRANN circuit
-    at three architectural depths, with the identical protocol, mitigation
-    stack, and shot budget as Table~\ref{tab:hw}.  ``Floor'' is the noiseless
-    RMSE of each variant on the same 8 science rows; ``Recovery'' is
-    $\mathrm{RMSE}_{\mathrm{best}}/\mathrm{RMSE}_{\mathrm{floor}}$.
-    $\tv_1$ is the fold-1 total-variation distance between the hardware and
-    noiseless distributions (maximum over rows).}\label{tab:qranndepth}
+  \footnotesize
+  \caption{QRANN family depth ablation on WK\_C180\_3: the 5-qubit QRANN
+    circuit at three architectural depths (Shallow/Medium/Full), with the
+    identical protocol, mitigation stack, and shot budget as
+    Table~\ref{tab:hw}.  Variant abbreviations: Shallow (QRANN-shallow,
+    attention layer only, depth~17, 9~params), Medium (QRANN-medium,
+    attention~+~pooling, depth~27, 15~params), Full (QRANN-full, the complete
+    model of Table~\ref{tab:hw}, depth~38, 20~params).  $n_p$: trainable
+    parameters.  Floor: noiseless RMSE of each variant on the same 8 science
+    rows.  Recovery: $\mathrm{RMSE}_{\mathrm{best}}/\mathrm{RMSE}_{\mathrm{floor}}$.
+    $\tv_1$: fold-1 total-variation distance between the hardware and
+    noiseless distributions (maximum over rows).  This table complements the
+    2-qubit depth scan of Table~\ref{tab:depthscan} by isolating depth within
+    the same 5-qubit QRANN family (see text).}\label{tab:qranndepth}
   \begin{ruledtabular}
-  \begin{tabular}{lcrrrrrcc}
+  \begin{tabular}{lrrrrrrcc}
     \hline
-    Variant & Depth & Params & Floor & HW RMSE & RMSE best & Gain & Recovery & $\tv_1$ \\
+    Variant & Depth & $n_p$ & Floor & none & best & Gain & Recovery & $\tv_1$ \\
     \hline
-    QRANN-shallow  & 17 & 9  & 0.5505 & 0.7002 & 0.4289 & \textbf{1.63} & 0.78 & 0.341 \\
-    QRANN-medium   & 27 & 15 & 0.1795 & 0.9793 & 0.9793 & 1.00 & 5.46 & 0.276 \\
-    QRANN-full     & 38 & 20 & 0.0617 & 1.2186 & 1.2186 & 1.00 & 19.74 & 0.588 \\
+    Shallow  & 17 &  9 & 0.5505 & 0.7002 & 0.4289 & \textbf{1.63} & 0.78 & 0.341 \\
+    Medium   & 27 & 15 & 0.1795 & 0.9793 & 0.9793 & 1.00 & 5.46 & 0.276 \\
+    Full     & 38 & 20 & 0.0617 & 1.2186 & 1.2186 & 1.00 & 19.74 & 0.588 \\
     \hline
   \end{tabular}
   \end{ruledtabular}
@@ -999,12 +1013,12 @@ Table~\ref{tab:qranndepth} reports the outcome.
 
 Three observations follow.  First, \emph{mitigation effectiveness transitions
 from positive to negative between depths 17 and 27}, with the shallow variant
-achieving a $1.63\times$ gain (retrain\_decoder) while the medium and full
+achieving a $1.63$-fold gain (retrain\_decoder) while the medium and full
 variants see every method amplify or barely preserve the unmitigated RMSE.
 Second, \emph{the depth-dependent failure is a hardware phenomenon}: a matched
 simulator scan of the identical three variants under device-matched
 depolarizing-plus-flip noise ($p{=}0.002$, $q{=}0.02$, same protocol) found
-gain increasing with depth ($1.08\times$, $1.55\times$, $2.08\times$;
+gain increasing with depth ($1.08$-fold, $1.55$-fold, $2.08$-fold;
 artifact \texttt{exp\_depth\_scan.json}), because deeper circuits offer more
 noise bias to correct---the opposite of the hardware trend.  Third,
 \emph{the TV$_1$ values align with the earlier family-scan

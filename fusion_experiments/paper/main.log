@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  17 DEC 2026 21:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  19 DEC 2026 12:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -73,7 +73,7 @@ Class revtex4-2 Info: RevTeX society APS selected on input line 40.
 )
 Class revtex4-2 Info: Selecting journal pra on input line 7671.
 Class revtex4-2 Info: APS journal PRA selected on input line 7672.
-(./aps10pt4-2.rtx
+ (./aps10pt4-2.rtx
 File: aps10pt4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for document
 ation)
 Class revtex4-2 Info: RevTeX pointsize 10pt selected on input line 39.
@@ -91,24 +91,28 @@ LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count291
 )
 Class revtex4-2 Info: Repairing natbib's \BibitemShut on input line 7676.
+
 (./revsymb4-2.sty
 Package: revsymb4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for docum
 entation)
 LaTeX Info: Redefining \REV@mathfrak on input line 128.
-)) (/home/yqc/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+))
+(/home/yqc/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
 \KV@toks@=\toks19
-) (/home/yqc/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+)
+(/home/yqc/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
-(./trig.sty
+ (./trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 ) (./graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
-(./pdftex.def
+ (./pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen150
@@ -150,9 +154,10 @@ Package: longtable 2026-01-28 v4.27 Multi-page Table package (DPC)
 \c@LT@tables=\count299
 \c@LT@chunks=\count300
 \LT@p@ftn=\toks20
-) (./amssymb.sty
+)
+(./amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-(./amsfonts.sty
+ (./amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \@emptytoks=\toks21
 \symAMSa=\mathgroup4
@@ -174,10 +179,11 @@ LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
 LaTeX Info: Redefining \bm on input line 219.
 ) (./xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
-(./color.cfg
+ (./color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
+
 (./mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
@@ -196,10 +202,12 @@ Class revtex4-2 Info: Patching unrecognized longtable package. (Proceeding with
 Class revtex4-2 Info: cite was not loaded (OK!) on input line 20.
 Class revtex4-2 Info: mcite was not loaded (OK!) on input line 20.
 Class revtex4-2 Info: multicol was not loaded (OK!) on input line 20.
+
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count301
-) (./main.aux)
+)
+(./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
@@ -216,6 +224,7 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
+
 (/home/yqc/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count302
@@ -233,7 +242,7 @@ LaTeX Font Info:    ... okay on input line 20.
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
-(./epstopdf-sys.cfg
+ (./epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
@@ -241,10 +250,12 @@ e
 
 LaTeX Font Info:    Trying to load font information for U+msa on input line 54.
 
+
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
+
 
 (/home/yqc/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -281,7 +292,7 @@ File: figures/fig_qrann_case.png Graphic file (type png)
 <use figures/fig_qrann_case.png>
 Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 481.
 (pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
-[4]
+ [4]
 <figures/fig_aeqip_ident.png, id=39, 1084.05pt x 310.761pt>
 File: figures/fig_aeqip_ident.png Graphic file (type png)
 <use figures/fig_aeqip_ident.png>
@@ -321,61 +332,17 @@ Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 559.
 (pdftex.def)             Requested size: 510.0pt x 146.19994pt.
 [6 <./figures/fig_improvement_heat.png>] [7 <./figures/fig_qrann_case.png> <./f
 igures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>] [8 <./figures/fig_vq
-cnni_case.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 805--812
- \OT1/cmr/m/n/10 ex-act) are $(\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 018\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/1
-0 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 046\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@
-\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 024\OML/cmm/m/it/10 ; \OT1/c
-mr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 087)$:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 805--812
- \OT1/cmr/m/n/10 a uni-form con-trac-tion to-ward the max-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 805--812
- \OT1/cmr/m/n/10 i-mally mixed dis-tri-bu-tion would pre-dict
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 805--812
- \OT1/cmr/m/n/10 (+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 042\OML/cmm/m/it/10 ; \OT
-1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 003\OML/cmm/m/it/10 ; \OMS/cms
-y/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 028\OML/cmm/m/it
-/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 01
-7)$---the ob-served
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 805--812
- \OT1/cmr/m/n/10 dependent bias lies out-side the sym-met-ric
- []
-
-[9]
-Underfull \hbox (badness 1748) in paragraph at lines 885--931
+cnni_case.png>] [9]
+Underfull \hbox (badness 1748) in paragraph at lines 898--944
 \OT1/cmr/m/n/10 level maps im-proved ev-ery sim-u-lated con-fig-u-ra-tion,
  []
 
-[10]
-Underfull \hbox (badness 1796) in paragraph at lines 935--935
-\OT1/cmr/m/n/9 qubit block [96,106], 200 shots per cir-cuit, 8 cal-i-bra-
- []
-
-
-Underfull \hbox (badness 2142) in paragraph at lines 960--962
+[10] [11]
+Underfull \hbox (badness 2142) in paragraph at lines 1046--1048
 []\OT1/cmr/m/n/10 The code sup-port-ing the find-ings of this study
  []
 
-[11]
-Underfull \hbox (badness 1478) in paragraph at lines 1089--1089
-[]\OT1/cmr/m/n/9 TABLE IX. Best distribution-level map gain (un-mit-i-gated/mit
-igated RMSE) per con-fig-u-ra-tion and sam-pling seed;
- []
-
-(./main.bbl [12]
+[12] (./main.bbl [13]
 Underfull \hbox (badness 1286) in paragraph at lines 163--172
  []\OT1/cmr/m/n/9 E. van den Berg, Z. K. Minev, A. Kan-dala, and
  []
@@ -385,12 +352,12 @@ Underfull \hbox (badness 1968) in paragraph at lines 346--352
  \OT1/cmr/m/n/9 Guzik, The the-ory of vari-a-tional hy-brid quantum-
  []
 
-[13]
+
 Underfull \hbox (badness 4805) in paragraph at lines 560--566
  []\OT1/cmr/m/n/9 M. Kjaer-gaard, M. E. Schwartz, J. Brau-muller,
  []
 
-) [14] (./main.aux)
+[14]) [15] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -398,41 +365,44 @@ L3 programming layer <2026-09-09>
  ) 
 Here is how much of TeX's memory you used:
  4930 strings out of 468997
- 69512 string characters out of 5455826
- 553489 words of memory out of 5000000
+ 69517 string characters out of 5455826
+ 548910 words of memory out of 5000000
  34024 multiletter control sequences out of 15000+600000
  642508 words of font info for 92 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 57i,10n,65p,837b,381s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,1003b,394s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
-</home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></h
-ome/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></hom
-e/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/
-yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/yqc
-/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/yqc/te
-xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home/yqc/texli
-ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></home/yqc/texliv
-e/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/yqc/texlive/2
-026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></home/yqc/texlive/2026/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/yqc/texlive/2026/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/yqc/texlive/2026/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/yqc/texlive/2026/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmr9.pfb></home/yqc/texlive/2026/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmsy10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmsy5.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type
-1/public/amsfonts/cm/cmsy6.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmsy7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmsy9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmti10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmti7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfo
-nts/cm/cmti9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmtt10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/c
-m/cmtt8.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/c
-mtt9.pfb>
-Output written on main.pdf (14 pages, 1233868 bytes).
+</home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></h
+ome/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></home
+/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/y
+qc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/yqc
+/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/yqc/te
+xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/yqc/texli
+ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/yqc/texlive/
+2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home/yqc/texlive/202
+6/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></home/yqc/texlive/2026
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/yqc/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></home/yqc/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/yqc/texlive/2026/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/yqc/texlive/2026/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmr8.pfb></home/yqc/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmsy10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmsy5.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmsy6.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsy7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmsy9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmti10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmti7.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmti9.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+tt10.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt
+8.pfb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.p
+fb></home/yqc/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam1
+0.pfb>
+Output written on main.pdf (15 pages, 1269921 bytes).
 PDF statistics:
- 189 PDF objects out of 1000 (max. 8388607)
- 109 compressed objects within 2 object streams
+ 207 PDF objects out of 1000 (max. 8388607)
+ 120 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  31 words of extra memory for PDF output out of 10000 (max. 10000000)
 
