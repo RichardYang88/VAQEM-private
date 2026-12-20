@@ -1,0 +1,497 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  20 DEC 2026 21:10
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**/tmp/refined_check.tex
+(/tmp/refined_check.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-01-21>
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2022-01-21 L3 programming layer (loader) 
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count185
+\l__pdf_internal_box=\box50
+))
+(/home/yqc/github/VAQEM/fusion_experiments/paper/main_refined.tex
+(/home/yqc/github/VAQEM/fusion_experiments/paper/revtex4-2.cls
+Document Class: revtex4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for
+ documentation)
+ Copyright (c) 2019 American Physical Society.
+ mailto:revtex@aps.org
+ Licensed under the LPPL:
+http://www.ctan.org/tex-archive/macros/latex/base/lppl.txt
+ Arthur Ogawa <arthur_ogawa at sbcglobal dot net>
+ Based on work by David Carlisle <david at dcarlisle.demon.co.uk>
+ Version (4.2d--4.2f): Modified by Mark Doyle and Phelype Oleinik
+ .
+ltxutil[2022/06/05 4.2f utilities package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+LaTeX Info: Redefining \@centercr on input line 356.
+Class revtex4-2 Info: Repairing broken LaTeX eqnarray on input line 417.
+\eqncolsep=\skip47
+Class revtex4-2 Info: Repairing hyperref-unfriendly LaTeX definition of \mpfoot
+note on input line 492.
+Class revtex4-2 Info: Repairing broken LateX \@sect on input line 814.
+\intertabularlinepenalty=\count186
+\@tbpen=\count187
+\@arstrutbox@hline=\box51
+Class revtex4-2 Info: Repairing broken LaTeX \@xbitor on input line 1845.
+Class revtex4-2 Info: Making \typeout \long on input line 2110.
+ltxfront[2022/06/05 4.2f frontmatter package (AO,DPC,MD)]
+\c@affil=\count188
+\c@collab=\count189
+\absbox=\box52
+ltxgrid[2022/06/05 4.2f page grid package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+\c@linecount=\count190
+\output@latex=\toks16
+\box@size@1=\box53
+\box@size@2=\box54
+\@protection@box=\box55
+\@topmark@saved=\toks17
+\footins@saved=\box56
+\footins@recovered=\box57
+\column@recovered=\box58
+\pagesofar=\box59
+\footsofar=\box60
+\pagegrid@col=\count191
+Class revtex4-2 Info: Overriding \@vspace, \@vspacer, \@no@pgbk, \@newline, and
+ \\  on input line 5676.
+\c@part=\count192
+\c@section=\count193
+\c@subsection=\count194
+\c@subsubsection=\count195
+\c@paragraph=\count196
+\c@subparagraph=\count197
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\c@figure=\count198
+\fbox@1=\box61
+\c@table=\count199
+\fbox@2=\box62
+\c@video=\count266
+\fbox@4=\box63
+\@bibdataout=\write3
+\widetext@top=\box64
+\widetext@bot=\box65
+Class revtex4-2 Info: Selecting society aps on input line 7669.
+(/home/yqc/github/VAQEM/fusion_experiments/paper/aps4-2.rtx
+File: aps4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for documentatio
+n)
+Class revtex4-2 Info: RevTeX society APS selected on input line 40.
+)
+Class revtex4-2 Info: Selecting journal pra on input line 7671.
+Class revtex4-2 Info: APS journal PRA selected on input line 7672.
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/aps10pt4-2.rtx
+File: aps10pt4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for document
+ation)
+Class revtex4-2 Info: RevTeX pointsize 10pt selected on input line 39.
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/textcase.sty
+Package: textcase 2025/02/16 v1.05 Text only upper/lower case changing (DPC)
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip50
+\bibsep=\skip51
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count267
+)
+Class revtex4-2 Info: Repairing natbib's \BibitemShut on input line 7676.
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/revsymb4-2.sty
+Package: revsymb4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for docum
+entation)
+LaTeX Info: Redefining \REV@mathfrak on input line 128.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+\stockwidth=\dimen138
+\stockheight=\dimen139
+))
+\Gin@req@height=\dimen140
+\Gin@req@width=\dimen141
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen142
+\lightrulewidth=\dimen143
+\cmidrulewidth=\dimen144
+\belowrulesep=\dimen145
+\belowbottomsep=\dimen146
+\aboverulesep=\dimen147
+\abovetopsep=\dimen148
+\cmidrulesep=\dimen149
+\cmidrulekern=\dimen150
+\defaultaddspace=\dimen151
+\@cmidla=\count268
+\@cmidlb=\count269
+\@aboverulesep=\dimen152
+\@belowrulesep=\dimen153
+\@thisruleclass=\count270
+\@lastruleclass=\count271
+\@thisrulewidth=\dimen154
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/longtable.sty
+Package: longtable 2026-01-28 v4.27 Multi-page Table package (DPC)
+\LTleft=\skip52
+\LTright=\skip53
+\LTpre=\skip54
+\LTpost=\skip55
+\LTchunksize=\count272
+\LTcapwidth=\dimen155
+\LT@head=\box66
+\LT@firsthead=\box67
+\LT@foot=\box68
+\LT@lastfoot=\box69
+\LT@gbox=\box70
+\LT@cols=\count273
+\LT@rows=\count274
+\c@LT@tables=\count275
+\c@LT@chunks=\count276
+\LT@p@ftn=\toks19
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks20
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+LaTeX Info: Redefining \frak on input line 111.
+LaTeX Info: Redefining \Bbb on input line 113.
+))
+(/home/yqc/github/VAQEM/fusion_experiments/paper/bm.sty
+Package: bm 2025/10/21 v1.2g Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup6
+\symboldletters=\mathgroup7
+\symboldsymbols=\mathgroup8
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+LaTeX Info: Redefining \bm on input line 219.
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/xcolor-2022-06-12.sty
+Package: xcolor-2022-06-12 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+))
+Class revtex4-2 Info: Unrecognized LaTeX tabular. Please update this document c
+lass! (Proceeding with fingers crossed.) on input line 24.
+Class revtex4-2 Info: Patching unrecognized longtable package. (Proceeding with
+ fingers crossed) on input line 24.
+Class revtex4-2 Info: cite was not loaded (OK!) on input line 24.
+Class revtex4-2 Info: mcite was not loaded (OK!) on input line 24.
+Class revtex4-2 Info: multicol was not loaded (OK!) on input line 24.
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/main_refined.aux)
+\openout1 = `main_refined.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count277
+\scratchdimen=\dimen156
+\scratchbox=\box71
+\nofMPsegments=\count278
+\nofMParguments=\count279
+\everyMPshowfont=\toks21
+\MPscratchCnt=\count280
+\MPscratchDim=\dimen157
+\MPnumerator=\count281
+\makeMPintoPDFobject=\count282
+\everyMPtoPDFconversion=\toks22
+) (/home/yqc/github/VAQEM/fusion_experiments/paper/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+))
+(/home/yqc/github/VAQEM/fusion_experiments/paper/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/home/yqc/github/VAQEM/fusion_experiments/paper/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))
+(/home/yqc/github/VAQEM/fusion_experiments/paper/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+
+(/home/yqc/github/VAQEM/fusion_experiments/paper/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+\openout3 = `main_refinedNotes.bib'.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 58.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 58.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+Underfull \hbox (badness 5119) in paragraph at lines 118--127
+[]\OT1/cmr/m/n/10 Three ques-tions re-main open. (i) Does the
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 128--140
+\OT1/cmr/m/n/10 (PoC) pro-to-col across three arms: the amplitude-
+ []
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 1694) in paragraph at lines 184--194
+ \OT1/cmr/m/it/10 a. Ob-serv-able level.[] Read-out in-ver-sion \OT1/cmr/m/n/10
+ es-ti-mates
+ []
+
+[2]
+<figures/fig_aeqip_ident.png, id=28, 1084.05pt x 310.761pt>
+File: figures/fig_aeqip_ident.png Graphic file (type png)
+<use figures/fig_aeqip_ident.png>
+Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 293.
+(pdftex.def)             Requested size: 494.70062pt x 141.81375pt.
+<figures/fig_aeqip_eps.png, id=30, 831.105pt x 317.988pt>
+File: figures/fig_aeqip_eps.png Graphic file (type png)
+<use figures/fig_aeqip_eps.png>
+Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 324.
+(pdftex.def)             Requested size: 494.70062pt x 189.27556pt.
+<figures/fig_qrann_case.png, id=31, 1336.995pt x 303.534pt>
+File: figures/fig_qrann_case.png Graphic file (type png)
+<use figures/fig_qrann_case.png>
+Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 379.
+(pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
+ [3]
+<figures/fig_rmse_panels.png, id=35, 1120.185pt x 614.295pt>
+File: figures/fig_rmse_panels.png Graphic file (type png)
+<use figures/fig_rmse_panels.png>
+Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 443.
+(pdftex.def)             Requested size: 510.0pt x 279.68275pt.
+<figures/fig_improvement_heat.png, id=36, 621.522pt x 614.295pt>
+File: figures/fig_improvement_heat.png Graphic file (type png)
+<use figures/fig_improvement_heat.png>
+Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 4
+75.
+(pdftex.def)             Requested size: 211.56015pt x 209.10124pt.
+ [4 </home/yqc/github/VAQEM/fusion_experiments/paper/figures/fig_aeqip_ident.pn
+g> </home/yqc/github/VAQEM/fusion_experiments/paper/figures/fig_aeqip_eps.png>]
+ [5 </home/yqc/github/VAQEM/fusion_experiments/paper/figures/fig_qrann_case.png
+> </home/yqc/github/VAQEM/fusion_experiments/paper/figures/fig_rmse_panels.png>
+]
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 510.
+
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 510.
+
+
+Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
+
+
+Underfull \hbox (badness 2165) in paragraph at lines 534--548
+[]\OT1/cmr/m/n/10 Under $\OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 
+:\OT1/cmr/m/n/10 01$, $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\
+OT1/cmr/m/n/10 02$ the un-mit-i-gated wrapped
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 534--548
+\OT1/cmr/m/n/10 learned distribution-level maps and de-coder re-train-
+ []
+
+<figures/fig_vqcnni_case.png, id=49, 1084.05pt x 310.761pt>
+File: figures/fig_vqcnni_case.png Graphic file (type png)
+<use figures/fig_vqcnni_case.png>
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 550.
+(pdftex.def)             Requested size: 510.0pt x 146.19994pt.
+
+Underfull \hbox (badness 1248) in paragraph at lines 561--588
+[]\OT1/cmr/m/n/10 Across arms, the data sup-port three state-ments.
+ []
+
+[6 </home/yqc/github/VAQEM/fusion_experiments/paper/figures/fig_improvement_hea
+t.png>] [7 </home/yqc/github/VAQEM/fusion_experiments/paper/figures/fig_vqcnni_
+case.png>]
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 670.
+
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 670.
+
+
+Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
+
+[8] [9]
+Underfull \hbox (badness 2512) in paragraph at lines 972--980
+\OT1/cmr/m/n/10 level maps im-proved ev-ery sim-u-lated con-fig-u-ra-tion
+ []
+
+[10]
+Underfull \hbox (badness 2142) in paragraph at lines 1008--1010
+[]\OT1/cmr/m/n/10 The code sup-port-ing the find-ings of this study
+ []
+
+[11]
+Underfull \hbox (badness 4266) in paragraph at lines 1264--1271
+ []\OT1/cmr/m/it/7 The bin bias is di-rec-tional, not a uni-form com-pres-
+ []
+
+
+Underfull \hbox (badness 4048) in paragraph at lines 1264--1271
+ \OT1/cmr/m/it/7 sion. \OT1/cmr/m/n/7 The fold-1 mean bin off-sets (hard-ware $
+\OMS/cmsy/m/n/7 ^^@$ \OT1/cmr/m/n/7 ex-
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 1271--1277
+ \OT1/cmr/m/n/7 chunk mean-row $[]$ to the noise-less ker-nel is $0\OML/cmm/m/i
+t/7 :\OT1/cmr/m/n/7 389$ (CI
+ []
+
+[12] (/home/yqc/github/VAQEM/fusion_experiments/paper/main_refined.bbl
+Underfull \hbox (badness 1286) in paragraph at lines 163--172
+ []\OT1/cmr/m/n/9 E. van den Berg, Z. K. Minev, A. Kan-dala, and
+ []
+
+[13]
+Underfull \hbox (badness 1968) in paragraph at lines 346--352
+ \OT1/cmr/m/n/9 Guzik, The the-ory of vari-a-tional hy-brid quantum-
+ []
+
+
+Underfull \hbox (badness 4805) in paragraph at lines 560--566
+ []\OT1/cmr/m/n/9 M. Kjaer-gaard, M. E. Schwartz, J. Brau-muller,
+ []
+
+) [14] (/home/yqc/github/VAQEM/fusion_experiments/paper/main_refined.aux) ) ) 
+Here is how much of TeX's memory you used:
+ 5568 strings out of 480247
+ 84528 string characters out of 5896150
+ 431528 words of memory out of 5000000
+ 23426 multiletter control sequences out of 15000+600000
+ 483278 words of font info for 80 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 63i,10n,68p,1329b,371s stack positions out of 5000i,500n,10000p,200000b,80000s
+</
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on main_refined.pdf (14 pages, 1277788 bytes).
+PDF statistics:
+ 204 PDF objects out of 1000 (max. 8388607)
+ 118 compressed objects within 2 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "analyzed_utc": "2026-12-19T02:34:04Z",
+  "analyzed_utc": "2026-12-20T09:39:29Z",
   "experiment": "QRANN 5-qubit hardware depth scan",
   "backend": "WK_C180_3",
   "shots": 1024,
@@ -49,10 +49,10 @@
    "n_params": 20,
    "floor_rmse": 0.06172794761553249,
    "rmse_none": 1.2185871898582588,
-   "rmse_best": 1.2185871898582588,
-   "best_method": "none",
-   "gain": 1.0,
-   "recovery": 19.7413
+   "rmse_best": 1.3607526663548455,
+   "best_method": "zne_richardson",
+   "gain": 0.8955,
+   "recovery": 22.0444
   },
   {
    "variant": "QRANN-medium",
@@ -60,10 +60,10 @@
    "n_params": 15,
    "floor_rmse": 0.17946894960526885,
    "rmse_none": 0.9792878490986549,
-   "rmse_best": 0.9792878490986549,
-   "best_method": "none",
-   "gain": 1.0,
-   "recovery": 5.4566
+   "rmse_best": 0.9930285210792509,
+   "best_method": "zne_poly1",
+   "gain": 0.9862,
+   "recovery": 5.5331
   },
   {
    "variant": "QRANN-shallow",
@@ -80,10 +80,10 @@
  "results": {
   "QRANN-full": {
    "rmse_none": 1.2185871898582588,
-   "rmse_best_mitigated": 1.2185871898582588,
-   "best_mit_method": "none",
-   "gain": 1.0,
-   "recovery_ratio": 19.7413,
+   "rmse_best_mitigated": 1.3607526663548455,
+   "best_mit_method": "zne_richardson",
+   "gain": 0.8955,
+   "recovery_ratio": 22.0444,
    "noiseless_floor": {
     "rmse": 0.06172794761553249,
     "mae": 0.03966356870038437,
@@ -222,10 +222,10 @@
   },
   "QRANN-medium": {
    "rmse_none": 0.9792878490986549,
-   "rmse_best_mitigated": 0.9792878490986549,
-   "best_mit_method": "none",
-   "gain": 1.0,
-   "recovery_ratio": 5.4566,
+   "rmse_best_mitigated": 0.9930285210792509,
+   "best_mit_method": "zne_poly1",
+   "gain": 0.9862,
+   "recovery_ratio": 5.5331,
    "noiseless_floor": {
     "rmse": 0.17946894960526885,
     "mae": 0.08310539356130597,

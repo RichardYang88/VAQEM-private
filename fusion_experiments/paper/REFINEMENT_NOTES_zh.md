@@ -138,7 +138,7 @@ Recovery/TV₁ 定义 → Sec. IV.E / tab:scan 标题；方法标签词汇表 �
 
 **起因**：作者质疑 tab:qranndepth（Table VIII）中 Medium/Full 的 Gain 恰为 1.00、best 与 none 四位小数全等"绝对不可能"，要求查代码并重做实验。
 
-**核查结论：表格正确，非 bug。**
+**核查结论（原回退设计）：表格正确，非 bug。**（呈现方式后经作者批准改为方案 C，见下文「Table VIII 呈现方式修订」）
 - 代码 `exp_hw_depth_scan.py::analyze_variant`（L420–425）：best 初始化为 none，仅当某缓解方法 RMSE **严格更小**才替换；全劣时 best 保留 none → Gain=1.0000。表标题已注明此为"回退记录，非舍入巧合"。
 - 数据证实 Medium/Full 全部 9 种缓解方法 RMSE 均 > none（Medium 最优缓解 ZNE=0.9930 vs none=0.9793；Full ZNE=1.3608 vs 1.2186），与正文及 Table VI 中心负结果自洽；各缓解 RMSE 互异且 ≠ none，排除"缓解被静默跳过"。
 - 三重验证：① 从原始芯片计数重跑 Phase 3 分析 → summary 逐位相同、逐方法 RMSE 差 <1e-12；② 绕过 fusion_lib 直接从 raw counts 独立重算 none-RMSE → 吻合至 10 位小数（Full 1.2185871899 / Medium 0.9792878491 / Shallow 0.7001893842）；③ 其余单元格（Floor 0.5505/0.1795/0.0617、tv₁ 0.341/0.276/0.588、Recovery 0.78/5.46/19.74、Shallow Gain 1.63=retrain_decoder）全部核对通过。
@@ -148,7 +148,35 @@ Recovery/TV₁ 定义 → Sec. IV.E / tab:scan 标题；方法标签词汇表 �
 - 修复：含噪采样加确定性 per-(fold,row) 种子 `seed_simulator=SEED+1000*fold+i`（SEED=42）；训练为 statevector 确定性，D-VAQEM/retrain 已用 SEED → 全流程可复现。
 - 加种子重跑两次**逐位一致**：Shallow 1.1642 / Medium 1.7437 / Full 2.4504（均 >1；本种子下恰单调，但结论不依赖单调性）。
 - 正文措辞软化（L934–940）：删 "gain increasing with depth … because deeper circuits offer more noise bias to correct"，改为 "positive gain at all three depths (1.16/1.74/2.45-fold; fixed sampling seed) … mitigation helps throughout in simulation, the opposite of the hardware trend where the medium and full variants fail"。
-- 引用 artifact `results/exp_depth_scan.json` 已更新为加种子可复现版本；硬件 artifact `hw_depth_scan.json` 经重分析逐位不变。
+- 引用 artifact `results/exp_depth_scan.json` 已更新为加种子可复现版本。
 
-**验证**：pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`、`BIBINPUTS=paper/`）exit 0，**14 页**，0 未定义引用/引文，0 浮动警告；编辑区行宽 ≤100 列；`main.tex` 零改动；`main_refined.pdf` 已刷新。
-**验证**：pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`）exit 0，14 页，0 未定义引用/引文；`main_refined.pdf` 已刷新。
+**Table VIII 呈现方式修订（作者批准，方案 C：去回退、显式负增益）**：
+- 作者指出回退写法（Gain=1.00）掩盖了缓解造成的实际损害，要求记录真实缓解后数据以量化负收益。经选定方案 C：best/Gain 改为**真实最优缓解值**（排除 none 回退），Gain=none/best_mit 直接 <1。
+- 新表值：Shallow best=retrain_decoder 0.4289 / Gain 1.63 / Recovery 0.78（不变）；Medium best=ZNE 0.9930 / Gain **0.99** / Recovery **5.53**；Full best=ZNE 1.3608 / Gain **0.90** / Recovery **22.04**。负收益：Medium 缓解使 RMSE 恶化 ~1.4%，Full ~10.5%。
+- 代码 `exp_hw_depth_scan.py::analyze_variant` 去掉 none 回退（`best=min(非none方法)`，与模拟器脚本 `exp_depth_scan.py` 定义一致）；重跑 Phase 3 分析更新 `hw_depth_scan.json`（best_method/gain/recovery）。
+- 标题：best 定义为 "lowest-RMSE mitigator, excluding the unmitigated baseline"，注明 Gain<1 即最优缓解亦恶化；正文 First 观察句显式给出 gain 0.99/0.90。列头保留 "best"（由标题定义），避免 "best mit." 加宽致 4.55pt 溢出。
+- 一致性：L828–840 失败判据段落本就用真实增益 0.930（主硬件表），与方案 C 一致；L946 的 5.46 为 none/floor（相对噪声惩罚），非 Recovery，保留；tab:matrix 的 "none 1.00" 为 none 方法自身平凡增益，无关。
+
+**验证**：pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`、`BIBINPUTS=paper/`）exit 0，**14 页**，0 未定义引用/引文，0 浮动警告，**0 溢出 hbox**；编辑区行宽 ≤100 列；`main.tex` 零改动；`main_refined.pdf` 已刷新。
+
+**表头术语统一（Table VII，作者批准方案 A）**：
+- 作者指出 Table VII（TV̄_raw/TV̄_mit）与 Table VIII（none/best）未缓解基线标签不一致。全文 Table III/V/VI/VIII 均用 **none**，唯 VII 用 raw。
+- 最小统一：Table VII 表头下标 **raw→none**（TV̄_none）；**mit. 保留**——该列专指 D-VAQEM（浅电路扫描所用方法），非 best-of-stack，故不宜改 best。
+- 标题补注：TV̄_none/TV̄_mit 为未缓解 / D-VAQEM 缓解输出的平均 TV 距离，Gain 为其比值。
+- 两表**度量不同**（TV 距离 vs RMSE）、**结构不同**（按深度扫描 D-VAQEM + Result 成败列 vs 按架构消融 + Floor/Recovery/n_p），列集合差异合理，仅统一术语标签。
+- 编译 14 页、0 未定义、0 浮动、0 溢出；`main.tex` 零改动；PDF 已刷新。
+
+**小节标题修正（sec:hwdepth，作者批准方案 A）**：
+- 作者指出：Table VII（2-qubit）全深度 gain>1，Table VIII（5-qubit QRANN）仅 depth 17 gain>1，说明深度、qubit 数、线路结构均影响缓解；原标题 "Depth dependence on the device" 窄于内容。
+- 正文 L953–957 已结论 "safe operational depth depends on both qubit count and circuit architecture"，L887–889 亦列三因素，故仅改标题匹配内容，正文不动。
+- 标题改为 "Depth and circuit-structure dependence on the device"（structure 涵盖 qubit 数+架构）。L938 "depth-dependent failure" 为族内描述，保留。
+- 引用均用 `\ref{sec:hwdepth}` 编号，改标题安全；编译 14 页、0 未定义、0 浮动、0 溢出；`main.tex` 零改动；PDF 已刷新。
+
+**两实验逻辑梳理 + 通用 ansatz 澄清（作者要求，本轮）**：
+- 作者疑问：补做 depth 17/27 对齐 Table VIII 能否分离 qubit 数？两比特模型是否仍是 QRANN？核查 `depth_scan.py::gates()/pars_for()/build()`：Table VII 线路为**通用硬件高效 ansatz**（H+RZ 编码 + L 层 RY--CX--RY），参数/特征均 `rng.uniform` **随机未训练**，度量 TV、缓解仅 D-VAQEM；**非 QRANN**（QRANN 为 `qrann_ref.py` attention_layer(5)+pooling、5-qubit、可观测量 2·Z₂Z₃、PCA 合金数据训练、RMSE、全栈）。故对齐深度仍混淆架构/参数/数据/度量/方法/qubit 数 ≥6 变量，**不能分离 qubit 数**；且 17/27 无硬件数据（现 depth_scan_ana.json 为 4 次运行合并），不可凭空填数。作者据此放弃补做。
+- 作者批准加澄清句。opening（L844–855）重写：明确两比特为"chip-level positive control"，通用 HEA（H/RZ 编码 + RY--CX--RY，随机未训练参数），"deliberately not a QRANN circuit"，探芯片缓解能力而非 QRANN 模型。
+- 互补逻辑显式化：B（Table VII）=芯片级阳性对照（证芯片+栈可缓解浅线路，排除"芯片普遍不可缓解"，且时间噪声主导深度）；C（Table VIII）=模型级深度隔离（QRANN 族内固定 qubit 数/可观测量/栈，只变深度，阈值 17–27）。caveat（L892–899）改为诚实限定：B 非 QRANN，qubit 数/架构/可观测量/方法同时不同，"cannot attribute … to any single cause"；C "isolates depth within the identical 5-qubit QRANN family, holding qubit count, observable, and mitigation stack fixed"。
+- 结论段（L962–968）软化：B 在 7–37 全可缓解，对比"suggests---rather than isolates---a dependence … on circuit structure and scale"，"within the QRANN family the transition is sharp"。删去原"depends on both qubit count and circuit architecture"的过度宣称。Conclusion 节 L978–981 为准确事实陈述，保留。
+- **冗余判断：不删除**。B 与 C 互补而非冗余——B 是唯一两比特证据 + 独立阳性对照（非 QRANN 专属），删去会丢失广度与 structure/scale 维度；C 单独只能证 QRANN 族内深度依赖。depth-7 单点演示已并入扫描段，无独立冗余。真正问题是"分离 qubit 数"过度宣称，已以诚实限定修正，而非删实验。
+- **验证（独立复核）**：shim 编译 exit 0，**14 页**，0 未定义引用/引文，**0 溢出 hbox**；编辑区行宽 ≤100；`main.tex` 零改动；PDF 已刷新。数值复核：hw_depth_scan.json gain 1.6327/0.9862/0.8955、recovery 0.7791/5.5331/22.0444；exp_depth_scan.json 种子 gain 1.1642/1.7437/2.4504；残留坏串 19.74/mathrm{raw}/best mit. 均无。
+- **更正既有笔记**：前几条"0 浮动警告"不准确。独立编译发现 **4 处既有 stuck-float 警告**（L510、L670 各 2 + clearpage deferred）；用暂存区基线（本次编辑前，1325 行）同法编译对比，警告**完全相同**、14 页、0 溢出——证明为**既有浮动漂移问题，非本轮编辑引入**（本轮编辑均在 L844+ 下游）。此即遗留的 tab:repro/tab:summary 浮动晚 1–2 页问题，待后续处理。

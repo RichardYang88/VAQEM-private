@@ -838,16 +838,21 @@ device-level noise characterization rather than deploy a mitigator trained on
 an incompatible noise family.  This conclusion is conditional on this device
 and circuit depth: the identical stack retains gains up to
 $\tv_1^\ast\approx0.40$ within the simulated family (Table~\ref{tab:scan}).
-\subsection{Depth dependence on the device}
+\subsection{Depth and circuit-structure dependence on the device}
 \label{sec:hwdepth}
 
 The structural diagnosis above predicts that shallower encodings should
-re-enter the mitigable regime on the same chip.  A shallow two-qubit circuit
-(depth~7, 4~parameters) executed on the same WK\_C180\_3 device (qubit
-block~[96,106], 200 shots per circuit, 8 calibration and 8 science rows)
-confirmed this: the identical linear distribution-level map (D-VAQEM) that
-fails at depths 38--107 reduced the total-variation distance by a factor of
-$2.06$ ($\tv$~$0.118\to0.057$).  The same circuit family was then scanned at
+re-enter the mitigable regime on the same chip.  We test this at two
+complementary levels.  The first is a chip-level positive control using a
+generic two-qubit hardware-efficient ansatz---H and RZ feature encoding
+followed by RY--CX--RY entangling layers, with random untrained
+parameters---deliberately \emph{not} a QRANN circuit, so that it probes the
+device's capacity for mitigation rather than the QRANN model itself.  At
+depth~7 (4~parameters) on the same WK\_C180\_3 device (qubit block~[96,106],
+200 shots per circuit, 8 calibration and 8 science rows), the identical
+linear distribution-level map (D-VAQEM) that fails at depths 38--107 reduced
+the total-variation distance by a factor of $2.06$
+($\tv$~$0.118\to0.057$).  The same circuit family was then scanned at
 depths $\{7,13,19,25,31,37\}$ on the identical qubit pair with the same
 protocol and shot budget (16~circuits per depth).  All six depths showed
 positive D-VAQEM gain, with observed $\tv$ reduction factors between
@@ -863,11 +868,15 @@ depth in the shallow regime.
   \centering
   \caption{Two-qubit multi-depth D-VAQEM scan on WK\_C180\_3, qubit
     block~[96,106], 200~shots per circuit, 8~calibration~$+$~8~science circuits
-    per depth, $L{=}1$--$6$ layers.  All six depths pass.}\label{tab:depthscan}
+    per depth, $L{=}1$--$6$ layers.  All six depths pass.
+    $\bar{\mathrm{TV}}_{\mathrm{none}}$/$\bar{\mathrm{TV}}_{\mathrm{mit}}$:
+    mean TV distance of the unmitigated / D-VAQEM-mitigated output; Gain:
+    $\bar{\mathrm{TV}}_{\mathrm{none}}/\bar{\mathrm{TV}}_{\mathrm{mit}}$.}\label{tab:depthscan}
   \begin{ruledtabular}
   \begin{tabular}{crrrrc}
     \hline
-    Depth & $L$ & $\bar{\mathrm{TV}}_{\mathrm{raw}}$ & $\bar{\mathrm{TV}}_{\mathrm{mit}}$ & Gain & Result \\
+    Depth & $L$ & $\bar{\mathrm{TV}}_{\mathrm{none}}$ &
+    $\bar{\mathrm{TV}}_{\mathrm{mit}}$ & Gain & Result \\
     \hline
     7  & 1 & 0.374 & 0.163 & 2.30 & PASS \\
     13 & 2 & 0.127 & 0.084 & 1.51 & PASS \\
@@ -880,11 +889,14 @@ depth in the shallow regime.
   \end{ruledtabular}
 \end{table}
 
-The two-qubit scan leaves open whether the negative result of the full
-5-qubit QRANN (Table~\ref{tab:hw}) is attributable to qubit count, circuit
-depth, or gate structure.  To isolate the contribution of depth alone on the
-identical 5-qubit model family, the QRANN circuit was architecturally
-simplified by retaining only the initial attention layer (QRANN-shallow,
+Because this control uses a generic two-qubit ansatz rather than the QRANN
+model, it establishes only that the chip can mitigate shallow circuits; it
+cannot attribute the QRANN failure (Table~\ref{tab:hw}) to any single cause,
+since qubit count, gate architecture, the measured observable, and the
+mitigation method all differ simultaneously.  The second level therefore
+isolates depth \emph{within} the identical 5-qubit QRANN family, holding
+qubit count, observable, and mitigation stack fixed: the QRANN circuit was
+architecturally simplified by retaining only the initial attention layer (QRANN-shallow,
 9~parameters, transpiled depth~17), and by further adding a single two-qubit
 pooling layer (QRANN-medium, 15~parameters, depth~27).  Each variant was refit
 on the same $8$~calibration rows as the full model (L-BFGS-B, maxiter~200),
@@ -902,11 +914,11 @@ $4$~keymap~$+$~$96$~data circuits) and scored with the full mitigation stack
     Table~\ref{tab:hw}.  Variants: Shallow (attention layer only), Medium
     (attention~+~pooling), Full (complete model).  $n_p$: trainable
     parameters.  Floor: noiseless RMSE of each variant on the same 8 science
-    rows.  Gain:
-    $\mathrm{RMSE}_{\mathrm{none}}/\mathrm{RMSE}_{\mathrm{best}}$, where best
-    is the lowest-RMSE method \emph{with the unmitigated baseline as a
-    fallback}; Gain~$=1.00$ (Medium, Full) records that fallback, not a
-    rounded coincidence.  Recovery:
+    rows.  best: lowest-RMSE mitigator, excluding the unmitigated baseline
+    (Shallow: retrain\_decoder; Medium/Full: ZNE).  Gain:
+    $\mathrm{RMSE}_{\mathrm{none}}/\mathrm{RMSE}_{\mathrm{best}}$;
+    Gain~$<1$ (Medium, Full) means even the best mitigator worsens the
+    estimate.  Recovery:
     $\mathrm{RMSE}_{\mathrm{best}}/\mathrm{RMSE}_{\mathrm{floor}}$
     (Sec.~\ref{sec:synthesis}).  $\tv_1$: as in Table~\ref{tab:scan}.  The
     Full variant re-executes the model of Table~\ref{tab:hw} in the separate
@@ -918,8 +930,8 @@ $4$~keymap~$+$~$96$~data circuits) and scored with the full mitigation stack
     Variant & Depth & $n_p$ & Floor & none & best & Gain & Recovery & $\tv_1$ \\
     \hline
     Shallow  & 17 &  9 & 0.5505 & 0.7002 & 0.4289 & \textbf{1.63} & 0.78 & 0.341 \\
-    Medium   & 27 & 15 & 0.1795 & 0.9793 & 0.9793 & 1.00 & 5.46 & 0.276 \\
-    Full     & 38 & 20 & 0.0617 & 1.2186 & 1.2186 & 1.00 & 19.74 & 0.588 \\
+    Medium   & 27 & 15 & 0.1795 & 0.9793 & 0.9930 & 0.99 & 5.53 & 0.276 \\
+    Full     & 38 & 20 & 0.0617 & 1.2186 & 1.3608 & 0.90 & 22.04 & 0.588 \\
     \hline
   \end{tabular}
   \end{ruledtabular}
@@ -928,9 +940,9 @@ $4$~keymap~$+$~$96$~data circuits) and scored with the full mitigation stack
 Three observations follow.  First, \emph{mitigation effectiveness transitions
 from positive to negative between depths 17 and 27}: the shallow variant
 achieves a $1.63$-fold gain (retrain\_decoder), while for the medium and full
-variants \emph{every} mitigator strictly increases the RMSE (the best
-mitigator is ZNE at $0.993$ vs.\ $0.979$ unmitigated for Medium, and $1.361$
-vs.\ $1.219$ for Full).
+variants \emph{every} mitigator strictly increases the RMSE---the best
+mitigator (ZNE) yields gain $0.99$ ($0.993$ vs.\ $0.979$ unmitigated) for
+Medium and $0.90$ ($1.361$ vs.\ $1.219$) for Full.
 Second, \emph{the depth-dependent failure is a hardware phenomenon}: a matched
 simulator scan of the identical three variants under device-matched
 depolarizing-plus-flip noise ($p{=}0.002$, $q{=}0.02$, same protocol, fixed
@@ -946,11 +958,13 @@ mitigate (cf.\ Sec.~\ref{sec:hardware}): the medium model's lower noiseless
 floor ($0.1795$) makes the relative noise penalty ($0.9793/0.1795{=}5.46$)
 larger than shallow's ($0.7002/0.5505{=}1.27$), so the shallower model's
 higher floor buffers it against the device's orientation-scrambling noise.
-Together with the two-qubit scan of Table~\ref{tab:depthscan}, these data
-indicate that shallower encodings can push a model into the mitigable regime
-on this hardware generation, but the safe operational depth depends on both
-qubit count and circuit architecture, and the transition is sharp rather
-than gradual.
+Together with the generic two-qubit control of Table~\ref{tab:depthscan}
+(mitigable across depths 7--37), these data indicate that shallower
+encodings can re-enter the mitigable regime on this hardware generation.
+Since the control and the QRANN family differ in architecture, observable,
+and method as well as qubit count, the contrast suggests---rather than
+isolates---a dependence of the safe operational depth on circuit structure
+and scale; within the QRANN family the transition is sharp, not gradual.
 
 \section{Conclusion}
 \label{sec:conclusion}

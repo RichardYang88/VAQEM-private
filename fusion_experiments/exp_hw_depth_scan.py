@@ -418,10 +418,10 @@ def analyze_variant(vname, sci, cal, seed=0):
     floor = fl.eval_task(sci["p_exact"], truth, dec, None, shots=None, n_trials=1, seed=seed)
 
     rmse_none = res["none"]["rmse"]
-    best_name, best_rmse = "none", rmse_none
-    for k, v in res.items():
-        if k == "none": continue
-        if v["rmse"] < best_rmse: best_rmse, best_name = v["rmse"], k
+    # Best mitigator excluding the unmitigated baseline (no fallback): gain<1
+    # then quantifies how much even the best mitigator worsens the estimate.
+    best_name = min((k for k in res if k != "none"), key=lambda k: res[k]["rmse"])
+    best_rmse = res[best_name]["rmse"]
     gain = rmse_none / best_rmse if best_rmse > 1e-12 else float("inf")
     recovery = best_rmse / floor["rmse"]
     return {"rmse_none": float(rmse_none), "rmse_best_mitigated": float(best_rmse),
