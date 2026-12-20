@@ -2,7 +2,7 @@
 
 工作副本：`main_refined.tex`（原稿 `main.tex` 未改动）。
 约束：所有数据、公式、限定语（hedges）、结论保持不变；仅合并重复表述、压缩散文、合并附录小节。
-验证：pdflatex×2 + bibtex 编译通过，14 页，无未定义引用/引文；正文散文行宽 ≤100 列（表格数据行除外）。
+验证：pdflatex×2 + bibtex 编译通过，**14 页**（含完整参考文献），无未定义引用/引文；正文散文行宽 ≤100 列（表格数据行除外）。bibtex 需 `BSTINPUTS=/tmp/bstx:`（apsrev4-2.bst 不在默认搜索路径，见第四节第 4 条）。
 
 ## 一、术语统一表
 
@@ -78,15 +78,59 @@ Recovery/TV₁ 定义 → Sec. IV.E / tab:scan 标题；方法标签词汇表 �
    - App. C ZNE 符号说明 → 本轮已改为可复现表述（幅值增长 2.267 + 反相关 r=−0.387 + ZNE 放大 RMSE 1.257 vs 1.169）；原 0.466/0.399/−1.386/23% 不可复现，已移除（见第四节第 2 条）。
    - Sec. VI 的 TV₁=0.543 重述 → 主结果段、tab:scan 硬件行、噪声族段、摘要仍有；三失败枚举 → Sec. VI 三条诊断 + "three structural failures above"。
    - App. C 校准→测试分布漂移句删除 → Sec. VI 漂移段保留 0.052/0.022、TV≈0.030 及 "contributes a real, unbootstrapped component"。
-4. **本地编译环境问题（非本次精简引入）**：TeX Live 2026 的 longtable.sty 使用 `\tl_if_empty:eTF`，本地 pdflatex 格式未提供该 expl3 变体——**原稿 main.tex 同样在 `\LT@c@ption` 处编译失败**。验证通过临时包装文件 `/tmp/refined_check.tex`（先 `\cs_generate_variant:Nn \tl_if_empty:nTF { e }` 再 `\input` 正文）完成。建议重建格式（`fmtutil-sys --byfmt pdflatex`）或核对 longtable 与 LaTeX 内核版本；论文源文件未为此做任何改动。
+4. **本地编译环境问题（非本次精简引入）**：TeX Live 2026 的 longtable.sty 使用 `\tl_if_empty:eTF`，本地 pdflatex 格式未提供该 expl3 变体——**原稿 main.tex 同样在 `\LT@c@ption` 处编译失败**。验证通过临时包装文件 `/tmp/refined_check.tex`（先 `\cs_generate_variant:Nn \tl_if_empty:nTF { e }` 再 `\input` 正文）完成。建议重建格式（`fmtutil-sys --byfmt pdflatex`）或核对 longtable 与 LaTeX 内核版本；论文源文件未为此做任何改动。**另：bibtex 报 "I found no style file"（apsrev4-2.bst 不在 kpsewhich 路径）**，须以 `BSTINPUTS=/tmp/bstx: bibtex refined_check` 运行（bst 已置于 `/tmp/bstx/apsrev4-2.bst`）；否则 .bbl 为空、引文全部 undefined。此前交接摘要中的"13 页"系 bibtex 未成功（参考文献为空）时的计数；含完整参考文献的真实页数为 **14 页**（移动前后一致）。
 5. **缩减率与 15% 目标的差距**：按词数统计（剔除表格/图环境、标签、引用、注释）：
    - 正文（Intro–Conclusion）5176 → 4523（**12.6%**）；附录 1753 → 1652（5.8%）；图表标题 1018 → 914（10.2%）；摘要 265 → 258（2.6%）；合计 7194 → 6433（**10.6%**，含标题口径 8212 → 7347，10.5%）。本轮矛盾裁决以可复现表述替换不可复现数值、并补全 bootstrap/λ-响应的准确限定，散文略增（数据一致性优先于缩减率）。
    - 剩余散文已高度致密。要达到 15%+ 需进一步删除协议细节、限定语或数字重述（候选：Intro P5 的数字汇总、Conclusion 对正文的重述、tab:qranndepth 标题的 Gain 定义、Sec. VI 漂移段的测量细节），超出"数据/hedges/结论不变"约束，请作者决定是否放宽。
 
 ## 五、验证记录
 
-- 编译：`/tmp/refined_check.tex` → pdflatex×2 + bibtex，exit 0，**13 页**（本轮矛盾裁决后），`LaTeX Warning: Reference/Citation undefined` 计数 0。
+- 编译：`/tmp/refined_check.tex` → pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`），exit 0，**14 页**（含完整参考文献；浮动体移动前后均为 14 页），`LaTeX Warning: Reference/Citation undefined` 计数 0，无 "float too large"/"h float specifier changed" 警告。
 - 本轮数据裁决复核：`hw_bootstrap.json` 各 gain 点估计/CI/p_boot_ge1、`p2_diagnostics.json` 家族 fold-ratio（0.0007–0.24）与 r（≥0.983）、原始计数重算 obs 均值（+0.178/+0.403/−0.100）均已核对；全文无残留 `% [待确认]` 标记，λ-响应与 bootstrap 表述全篇一致。
 - 全部 `\ref` 标签存在（含新增 sec:res_qrann、sec:synthesis）。
-- 行宽：仅 4 行 >100 列，均为表格数据/表头行（L423/424/427/870），散文已全部折行。
+- 行宽：仅 4 行 >100 列，均为表格数据/表头行（浮动体移动后为 L429/430/433/870），散文已全部折行。
 - 统计脚本：`/tmp/wc_check.py`（可复跑）。
+- 浮动体复核（第六节）：图/表编号已按首次引用顺序重排，首引序==编号严格升序（脚本复核 YES）；被移动浮动体内容多重集（去浮动参数）一致；含完整参考文献 14 页、0 未定义。
+
+## 六、浮动体按首次引用顺序重新编号并就位（本轮）
+
+**问题**：原稿图号不按首次引用排序——正文阅读序先见 Fig.4（aeqip_ident，Sec. III.A），再 Fig.5、Fig.3，最后才 Fig.1–2（Sec. IV.A）；表号亦倒置（sens、qranndepth 在 Sec. IV 被提前引用，scan 先于 hw）。学术规范要求图/表编号严格按首次引用顺序（自 Fig.1、Table I 起），且每个浮动体在首次引入处有引用与说明。
+
+**方案**：按首次引用顺序重排同类浮动体源码（LaTeX 按源码顺序编号 ⇒ 编号即首引序），并把每个浮动体置于其首引段之后；单栏 `[htbp]`、双栏通栏 `[!t]`（REVTeX 通栏浮动仅支持 t/p）；不改动图表内容、caption、`\label`、章节顺序；同类浮动体之间以正文段或异类浮动体隔开，不连续堆放。
+
+**图新编号**（按首引序）：
+
+| 新号 | 图 | 首引段 | 放置 |
+|---|---|---|---|
+| Fig.1 | aeqip_ident | Sec. III.A | III.A 段后 |
+| Fig.2 | aeqip_eps | Sec. III.A | III.B 首段后（与 Fig.1 隔一段避免堆叠） |
+| Fig.3 | qrann_case | Sec. III.B | repro 段后 |
+| Fig.4 | rmse_panels | Sec. IV.A | headline 段后 |
+| Fig.5 | heat | Sec. IV.A | 表III 之后（表隔两图） |
+| Fig.6 | vqcnni_case | Sec. IV.D | VQ-CNNI 段后 |
+
+**表新编号**（按首引序）：I=equiv、II=repro、III=summary、IV=hwbudget、**V=scan、VI=hw**（交换源码顺序，scan 首引早于 hw）、VII=depthscan、VIII=qranndepth、IX=matrix（longtable，非浮动）、X=seedgains、XI=sens。
+
+**保留附录结构（作者选项 B）**：sens（附录 B.2）与 qranndepth（Sec. VI.A）留在有完整说明处；Sec. IV 两处提前表号引用改为引章节/附录，使表号首次出现仍严格按序：
+- Sec. IV.D `(Table~\ref{tab:sens}, Appendix~\ref{app:stats})` → `(Appendix~\ref{app:stats})`。
+- Sec. IV.E `as the shallow hardware variant does in Table~\ref{tab:qranndepth}` → `… does (Sec.~\ref{sec:hwdepth})`。
+- scan 表移到 Sec. VI pipeline 验证段后（位于 hw 之前，与 hwbudget 隔一段）。
+
+**验证**：
+- 首引序==编号：图 [1,2,3,4,5,6]、表 [I…XI] 按首次引用（行,列）排序后严格升序（脚本复核 YES）。
+- 内容：7 个被移动浮动体（6 图 + scan）内容多重集（去浮动参数）移动前后一致；其余浮动体仅改参数。
+- 编译：含完整参考文献 **14 页**，0 未定义引用/引文，0 浮动警告。
+- 每个浮动体均有正文引用 + caption 说明；源码紧跟首引段。
+- `main.tex` 未改动；散文无 >100 列行（仅表格数据行除外）；词数 6431（删两处提前表号引用微减 2 词）。
+- 落点页：图1/2 p4、图3/4 p5、图5 p6、图6 p7；表I p4、II p6、III p7、IV–VI p8、VII/VIII p10、IX p11、X/XI p13。通栏 `[!t]` 浮动受顶页槽位限制，个别表（repro/summary）落点较首引晚 1–2 页，属 LaTeX 浮动排版固有行为；源码位置均在首引段后。
+
+## 七、表格编号写法统一（本轮）
+
+**问题**：正文与表标题混用罗马数字（本文表格，经 `\ref` 渲染为 I–XI）与阿拉伯数字 `Table~4`。后者共 2 处（Sec. III.B 正文 L364、tab:repro 标题 L394），均指**原始 QRANN 论文（Ref. yang2026qrann）的表 4**。
+
+**处理**：按作者要求统一为罗马数字，两处 `Table~4` → `Table~IV`。
+- 注：原始 QRANN 稿（`A_quantum_residual_attention…/Manuscript.tex`，Springer `sn-jnl` 类）表格本用阿拉伯数字，其第 4 表即 few-shot 复现表；本文改用 `Table~IV` 为同一序号的罗马写法，所指不变（4=IV），读者仍可对应。
+
+**排查其它编号**：全文其余表格引用均用 `Table~\ref{…}`（罗马 I–XI，无硬编码）；图引用均用 `Fig.~\ref{…}`（无硬编码数字）；图缩写统一 `Fig.`/`Figs.`，无 `Figure` 全拼混用；无残留阿拉伯表号。
+
+**验证**：pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`）exit 0，14 页，0 未定义引用/引文；`main_refined.pdf` 已刷新。

@@ -1,0 +1,643 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  20 DEC 2026 14:18
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-01-21> (./revtex4-2.cls
+Document Class: revtex4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for
+ documentation)
+ Copyright (c) 2019 American Physical Society.
+ mailto:revtex@aps.org
+ Licensed under the LPPL:
+http://www.ctan.org/tex-archive/macros/latex/base/lppl.txt
+ Arthur Ogawa <arthur_ogawa at sbcglobal dot net>
+ Based on work by David Carlisle <david at dcarlisle.demon.co.uk>
+ Version (4.2d--4.2f): Modified by Mark Doyle and Phelype Oleinik
+ .
+ltxutil[2022/06/05 4.2f utilities package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+LaTeX Info: Redefining \@centercr on input line 356.
+Class revtex4-2 Info: Repairing broken LaTeX eqnarray on input line 417.
+\eqncolsep=\skip47
+Class revtex4-2 Info: Repairing hyperref-unfriendly LaTeX definition of \mpfoot
+note on input line 492.
+Class revtex4-2 Info: Repairing broken LateX \@sect on input line 814.
+\intertabularlinepenalty=\count185
+\@tbpen=\count186
+\@arstrutbox@hline=\box50
+Class revtex4-2 Info: Repairing broken LaTeX \@xbitor on input line 1845.
+Class revtex4-2 Info: Making \typeout \long on input line 2110.
+ltxfront[2022/06/05 4.2f frontmatter package (AO,DPC,MD)]
+\c@affil=\count187
+\c@collab=\count188
+\absbox=\box51
+ltxgrid[2022/06/05 4.2f page grid package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+\c@linecount=\count189
+\output@latex=\toks16
+\box@size@1=\box52
+\box@size@2=\box53
+\@protection@box=\box54
+\@topmark@saved=\toks17
+\footins@saved=\box55
+\footins@recovered=\box56
+\column@recovered=\box57
+\pagesofar=\box58
+\footsofar=\box59
+\pagegrid@col=\count190
+Class revtex4-2 Info: Overriding \@vspace, \@vspacer, \@no@pgbk, \@newline, and
+ \\  on input line 5676.
+\c@part=\count191
+\c@section=\count192
+\c@subsection=\count193
+\c@subsubsection=\count194
+\c@paragraph=\count195
+\c@subparagraph=\count196
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\c@figure=\count197
+\fbox@1=\box60
+\c@table=\count198
+\fbox@2=\box61
+\c@video=\count199
+\fbox@4=\box62
+\@bibdataout=\write3
+\widetext@top=\box63
+\widetext@bot=\box64
+Class revtex4-2 Info: Selecting society aps on input line 7669.
+(./aps4-2.rtx
+File: aps4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for documentatio
+n)
+Class revtex4-2 Info: RevTeX society APS selected on input line 40.
+)
+Class revtex4-2 Info: Selecting journal pra on input line 7671.
+Class revtex4-2 Info: APS journal PRA selected on input line 7672.
+ (./aps10pt4-2.rtx
+File: aps10pt4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for document
+ation)
+Class revtex4-2 Info: RevTeX pointsize 10pt selected on input line 39.
+) (./textcase.sty
+Package: textcase 2025/02/16 v1.05 Text only upper/lower case changing (DPC)
+) (./url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+) (./natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip50
+\bibsep=\skip51
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count266
+)
+Class revtex4-2 Info: Repairing natbib's \BibitemShut on input line 7676.
+
+(./revsymb4-2.sty
+Package: revsymb4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for docum
+entation)
+LaTeX Info: Redefining \REV@mathfrak on input line 128.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
+ (./trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(./graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+ (./pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+\stockwidth=\dimen138
+\stockheight=\dimen139
+))
+\Gin@req@height=\dimen140
+\Gin@req@width=\dimen141
+) (./booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen142
+\lightrulewidth=\dimen143
+\cmidrulewidth=\dimen144
+\belowrulesep=\dimen145
+\belowbottomsep=\dimen146
+\aboverulesep=\dimen147
+\abovetopsep=\dimen148
+\cmidrulesep=\dimen149
+\cmidrulekern=\dimen150
+\defaultaddspace=\dimen151
+\@cmidla=\count267
+\@cmidlb=\count268
+\@aboverulesep=\dimen152
+\@belowrulesep=\dimen153
+\@thisruleclass=\count269
+\@lastruleclass=\count270
+\@thisrulewidth=\dimen154
+) (./longtable.sty
+Package: longtable 2026-01-28 v4.27 Multi-page Table package (DPC)
+\LTleft=\skip52
+\LTright=\skip53
+\LTpre=\skip54
+\LTpost=\skip55
+\LTchunksize=\count271
+\LTcapwidth=\dimen155
+\LT@head=\box65
+\LT@firsthead=\box66
+\LT@foot=\box67
+\LT@lastfoot=\box68
+\LT@gbox=\box69
+\LT@cols=\count272
+\LT@rows=\count273
+\c@LT@tables=\count274
+\c@LT@chunks=\count275
+\LT@p@ftn=\toks19
+)
+(./amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+ (./amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks20
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+LaTeX Info: Redefining \frak on input line 111.
+LaTeX Info: Redefining \Bbb on input line 113.
+)) (./bm.sty
+Package: bm 2025/10/21 v1.2g Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup6
+\symboldletters=\mathgroup7
+\symboldsymbols=\mathgroup8
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+LaTeX Info: Redefining \bm on input line 219.
+) (./xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(./xcolor-2022-06-12.sty
+Package: xcolor-2022-06-12 2022/06/12 v2.14 LaTeX color extensions (UK)
+ (./color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+ (./mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+))
+Class revtex4-2 Info: Unrecognized LaTeX tabular. Please update this document c
+lass! (Proceeding with fingers crossed.) on input line 24.
+Class revtex4-2 Info: Patching unrecognized longtable package. (Proceeding with
+ fingers crossed) on input line 24.
+Class revtex4-2 Info: cite was not loaded (OK!) on input line 24.
+Class revtex4-2 Info: mcite was not loaded (OK!) on input line 24.
+Class revtex4-2 Info: multicol was not loaded (OK!) on input line 24.
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count276
+\l__pdf_internal_box=\box70
+)
+(./main.aux)
+Runaway argument?
+{\contentsline {table}{\numberline {VII}{\ignorespaces Two-qubit mult\ETC.
+! File ended while scanning use of \@writefile.
+<inserted text> 
+                \par 
+l.24 \begin{document}
+                     
+? 
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count277
+\scratchdimen=\dimen156
+\scratchbox=\box71
+\nofMPsegments=\count278
+\nofMParguments=\count279
+\everyMPshowfont=\toks21
+\MPscratchCnt=\count280
+\MPscratchDim=\dimen157
+\MPnumerator=\count281
+\makeMPintoPDFobject=\count282
+\everyMPtoPDFconversion=\toks22
+) (./epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+ (./infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (./grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+))
+(./kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+ (./ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (./kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)) (./pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(./iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+ (./epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+\openout3 = `mainNotes.bib'.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 58.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 58.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+
+Package natbib Warning: Citation `cai2023quantum' on page 1 undefined on input 
+line 83.
+
+
+Package natbib Warning: Citation `endo2021hybrid' on page 1 undefined on input 
+line 83.
+
+
+Package natbib Warning: Citation `temme2017error' on page 1 undefined on input 
+line 85.
+
+
+Package natbib Warning: Citation `li2017efficient' on page 1 undefined on input
+ line 85.
+
+
+Package natbib Warning: Citation `endo2018practical' on page 1 undefined on inp
+ut line 85.
+
+
+Package natbib Warning: Citation `giurgica2020digital' on page 1 undefined on i
+nput line 85.
+
+
+Package natbib Warning: Citation `bravyi2021mitigating' on page 1 undefined on 
+input line 87.
+
+
+Package natbib Warning: Citation `maciejewski2020mitigation' on page 1 undefine
+d on input line 87.
+
+
+Package natbib Warning: Citation `vandenberg2023probabilistic' on page 1 undefi
+ned on input line 88.
+
+
+Package natbib Warning: Citation `kandala2019error' on page 1 undefined on inpu
+t line 90.
+
+
+Package natbib Warning: Citation `arute2019quantum' on page 1 undefined on inpu
+t line 90.
+
+
+Package natbib Warning: Citation `zhong2020quantum' on page 1 undefined on inpu
+t line 90.
+
+
+Package natbib Warning: Citation `kim2023evidence' on page 1 undefined on input
+ line 90.
+
+
+Package natbib Warning: Citation `preskill2018quantum' on page 1 undefined on i
+nput line 92.
+
+
+Package natbib Warning: Citation `cerezo2021variational' on page 1 undefined on
+ input line 92.
+
+
+Package natbib Warning: Citation `bharti2022noisy' on page 1 undefined on input
+ line 92.
+
+
+Package natbib Warning: Citation `mcardle2020quantum' on page 1 undefined on in
+put line 92.
+
+
+Package natbib Warning: Citation `peruzzo2014variational' on page 1 undefined o
+n input line 98.
+
+
+Package natbib Warning: Citation `mcclean2016theory' on page 1 undefined on inp
+ut line 98.
+
+
+Package natbib Warning: Citation `caves1981quantum' on page 1 undefined on inpu
+t line 102.
+
+
+Package natbib Warning: Citation `giovannetti2004quantum' on page 1 undefined o
+n input line 102.
+
+
+Package natbib Warning: Citation `giovannetti2011advances' on page 1 undefined 
+on input line 102.
+
+
+Package natbib Warning: Citation `pezze2018quantum' on page 1 undefined on inpu
+t line 102.
+
+
+Package natbib Warning: Citation `degen2017quantum' on page 1 undefined on inpu
+t line 102.
+
+
+Package natbib Warning: Citation `biamonte2017quantum' on page 1 undefined on i
+nput line 105.
+
+
+Package natbib Warning: Citation `yang2026dvaqem' on page 1 undefined on input 
+line 116.
+
+
+Underfull \hbox (badness 5119) in paragraph at lines 119--128
+[]\OT1/cmr/m/n/10 Three ques-tions re-main open. (i) Does the
+ []
+
+
+Package natbib Warning: Citation `yang2026aeqip' on page 1 undefined on input l
+ine 131.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 1 undefined on input l
+ine 132.
+
+
+Package natbib Warning: Citation `yang2026global' on page 1 undefined on input 
+line 134.
+
+
+Package natbib Warning: Citation `yang2026dvaqem' on page 1 undefined on input 
+line 135.
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 129--141
+\OT1/cmr/m/n/10 (PoC) pro-to-col across three arms: the amplitude-
+ []
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+Package natbib Warning: Citation `maciejewski2020mitigation' on page 2 undefine
+d on input line 189.
+
+
+Package natbib Warning: Citation `huang2020predicting' on page 2 undefined on i
+nput line 189.
+
+
+Package natbib Warning: Citation `chen2021robust' on page 2 undefined on input 
+line 189.
+
+
+Package natbib Warning: Citation `endo2018practical' on page 2 undefined on inp
+ut line 192.
+
+
+Package natbib Warning: Citation `giurgica2020digital' on page 2 undefined on i
+nput line 192.
+
+
+Package natbib Warning: Citation `richardson1911' on page 2 undefined on input 
+line 195.
+
+
+Underfull \hbox (badness 1694) in paragraph at lines 187--197
+ \OT1/cmr/m/it/10 a. Ob-serv-able level.[] Read-out in-ver-sion \OT1/cmr/m/n/10
+ es-ti-mates
+ []
+
+
+Package natbib Warning: Citation `yang2026dvaqem' on page 2 undefined on input 
+line 199.
+
+
+Package natbib Warning: Citation `huggins2021virtual' on page 2 undefined on in
+put line 209.
+
+
+Package natbib Warning: Citation `czarnik2021error' on page 2 undefined on inpu
+t line 210.
+
+
+Package natbib Warning: Citation `mcclean2018barren' on page 2 undefined on inp
+ut line 216.
+
+
+LaTeX Warning: Reference `app:stats' on page 2 undefined on input line 245.
+
+[2]
+
+Package natbib Warning: Citation `yang2026aeqip' on page 3 undefined on input l
+ine 272.
+
+
+Package natbib Warning: Citation `nielsen2010quantum' on page 3 undefined on in
+put line 287.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 301.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 327.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 327.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 346.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 356.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 367.
+
+
+Package natbib Warning: Citation `yang2026qrann' on page 3 undefined on input l
+ine 367.
+
+
+Package natbib Warning: Citation `yang2026global' on page 3 undefined on input 
+line 384.
+
+
+Package natbib Warning: Citation `yang2026dvaqem' on page 3 undefined on input 
+line 385.
+
+
+LaTeX Warning: Reference `app:stats' on page 3 undefined on input line 399.
+
+[3]
+
+LaTeX Warning: Reference `app:matrix' on page 4 undefined on input line 421.
+
+
+LaTeX Warning: Reference `app:stats' on page 4 undefined on input line 421.
+
+
+LaTeX Warning: Reference `app:matrix' on page 4 undefined on input line 421.
+
+
+LaTeX Warning: Reference `app:stats' on page 4 undefined on input line 421.
+
+<figures/fig_rmse_panels.png, id=32, 1120.185pt x 614.295pt>
+File: figures/fig_rmse_panels.png Graphic file (type png)
+<use figures/fig_rmse_panels.png>
+Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 438.
+(pdftex.def)             Requested size: 510.0pt x 279.68275pt.
+<figures/fig_improvement_heat.png, id=34, 621.522pt x 614.295pt>
+File: figures/fig_improvement_heat.png Graphic file (type png)
+<use figures/fig_improvement_heat.png>
+Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 4
+49.
+(pdftex.def)             Requested size: 211.56015pt x 209.10124pt.
+<figures/fig_qrann_case.png, id=35, 1336.995pt x 303.534pt>
+File: figures/fig_qrann_case.png Graphic file (type png)
+<use figures/fig_qrann_case.png>
+Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 486.
+(pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
+[4]
+<figures/fig_aeqip_ident.png, id=40, 1084.05pt x 310.761pt>
+File: figures/fig_aeqip_ident.png Graphic file (type png)
+<use figures/fig_aeqip_ident.png>
+Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 527.
+(pdftex.def)             Requested size: 494.70062pt x 141.81375pt.
+<figures/fig_aeqip_eps.png, id=41, 831.105pt x 317.988pt>
+File: figures/fig_aeqip_eps.png Graphic file (type png)
+<use figures/fig_aeqip_eps.png>
+Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 537.
+(pdftex.def)             Requested size: 494.70062pt x 189.27556pt.
+
+
+Package natbib Warning: Citation `yang2026dvaqem' on page 5 undefined on input 
+line 556.
+
+
+LaTeX Warning: Reference `tab:sens' on page 5 undefined on input line 565.
+
+
+LaTeX Warning: Reference `app:stats' on page 5 undefined on input line 565.
+
+
+Underfull \hbox (badness 2165) in paragraph at lines 552--569
+[]\OT1/cmr/m/n/10 Under $\OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 
+:\OT1/cmr/m/n/10 01$, $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\
+OT1/cmr/m/n/10 02$ the un-mit-i-gated wrapped
+ []
+
+[5 <./figures/fig_rmse_panels.png>]
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 569.
+
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 569.
+
+
+Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
+
+<figures/fig_vqcnni_case.png, id=46, 1084.05pt x 310.761pt>
+File: figures/fig_vqcnni_case.png Graphic file (type png)
+<use figures/fig_vqcnni_case.png>
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 571.
+(pdftex.def)             Requested size: 510.0pt x 146.19994pt.
+
+LaTeX Warning: Reference `tab:qranndepth' on page 6 undefined on input line 604
+.
+
+
+LaTeX Warning: Reference `app:stats' on page 6 undefined on input line 609.
+
+
+LaTeX Warning: Reference `app:matrix' on page 6 undefined on input line 610.
+
+
+Package natbib Warning: Citation `kjaergaard2020superconducting' on page 6 unde
+fined on input line 620.
+
+
+LaTeX Warning: Reference `sec:hwdepth' on page 6 undefined on input line 640.
+
+[6 <./figures/fig_improvement_heat.png>] [7 <./figures/fig_qrann_case.png> <./f
+igures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>]
+
+LaTeX Warning: Reference `app:diag' on page 8 undefined on input line 685.
+
+[8 <./figures/fig_vqcnni_case.png>]
+
+LaTeX Warning: Reference `app:diag' on page 9 undefined on input line 820.
+
+
+Underfull \hbox (badness 2762) in paragraph at lines 808--826
+ \OT1/cmr/m/it/10 b. Choice of sim-u-la-tor noise fam-ily.[] \OT1/cmr/m/n/10 Th
+e scan
+ []
+
+
+LaTeX Warning: Reference `app:diag' on page 9 undefined on input line 829.
+
+[9]
+
+Package natbib Warning: Citation `kandala2019error' on page 10 un
