@@ -43,35 +43,26 @@ Jiaotong University, Chengdu 610031, China}
 \date{\today}
 
 \begin{abstract}
-Near-term quantum estimators often return a finite-shot measurement
-distribution that a classical decoder maps to the quantity of interest;
-noise therefore corrupts the \emph{distribution} before any post-processing.
-We benchmark error mitigation at the observable, distribution, and model
-levels across three variational model families with distribution-valued
-readouts: an amplitude-estimation inner-product estimator, a quantum
+Near-term quantum estimators decode finite-shot distributions into target
+quantities, so noise corrupts the distribution before post-processing.  We
+compare observable-, distribution-, and model-level mitigation across three
+variational families: an amplitude-estimation inner-product estimator, a quantum
 residual-attention network for alloy-property regression, and a variational
-quantum--classical interferometer for global phase estimation.  The regression
-model is re-implemented bit-exactly and verified against the original software
-stack, so every mitigated error is measured against a reproducible noiseless
-reference.  In simulated benchmarks replicated over four sampling seeds,
-learned distribution-level maps are the only method class that improves every
-configuration (best-map gains $1.9$--$8.0$); folding with zero-noise
-extrapolation is structurally capped on distribution-valued readouts, and
-model-based maximum likelihood is sharp but brittle, winning only when its
-noise model is exact.  A single execution of the same protocol on a
-superconducting QPU yields a negative result: no mitigator beats the
-unmitigated estimate.  A matched simulator scan and family-fit diagnostics
-locate the cause: the device noise lies \emph{outside} the calibrated
-depolarizing-plus-flip family, with the raw observable anti-correlated to the
-target, a steep but directionally misaligned $\lambda$-response, and
-calibration-to-science drift exceeding the shot-noise floor.  Noise-model
-fidelity, rather than mitigation sophistication, is thus the binding
-constraint on near-term hardware: within the simulated family the best
-method's gain vanishes at a total-variation distance of ${\approx}0.40$, while
-the studied device lies structurally well outside it ($\tv_1=0.543$).
-Hardware transfer therefore calls for device-matched noise models or shallower
-encodings---a reading supported by positive shallow-circuit mitigation margins
-on the same chip.
+quantum--classical interferometer for phase estimation.  The regression model is
+re-implemented bit-exactly against the original software as a reproducible
+noiseless reference.  Across four sampling seeds, learned distribution-level maps
+alone improve every configuration (best-map gains $1.9$--$8.0$); zero-noise
+extrapolation is structurally capped on distribution-valued readouts, while
+model-based maximum likelihood is sharp but brittle, winning only under an exact
+noise model.  In one superconducting QPU execution, no mitigator beats the
+unmitigated estimate.  Matched simulations and family fits trace this failure to
+noise outside the calibrated depolarizing-plus-flip family: anti-correlated raw
+observables, a steep but misaligned $\lambda$-response, and calibration-to-science
+drift above shot noise.  The simulated gain vanishes near total-variation
+distance $0.40$, whereas the device lies outside this regime ($\tv_1=0.543$).
+Noise-model fidelity, not mitigation sophistication, limits hardware transfer;
+positive shallow-circuit margins on the same chip support device-matched noise
+models or shallower encodings.
 \end{abstract}
 
 \maketitle
@@ -253,7 +244,9 @@ arm, where the measured pair makes the flip kernel exact), and, for AE-QIP, an
 analytic effective-$\epsilon$ shrinkage kernel of the GQAE outcome
 distribution.  Sections~\ref{sec:models}--\ref{sec:results} use only
 exact simulators; the single real-device execution is reported in
-Sec.~\ref{sec:hardware}.
+Sec.~\ref{sec:hardware}.  Implementation uses qiskit 2.5.2 with qiskit-aer
+0.17.2 for exact density-matrix simulation, autograd for map training, and
+numpy 2.2.6, scipy 1.15.3, matplotlib 3.10.9 for analysis and plotting.
 \section{Models, readouts, and verification}
 \label{sec:models}
 
@@ -360,9 +353,14 @@ $2.2\times10^{-4}$ \\
 \end{ruledtabular}
 \end{table*}
 
-Table~\ref{tab:repro} compares our 26-subset few-shot re-execution with the
-reported Table~IV of Ref.~\cite{yang2026qrann}: all three metrics agree within
-the reported standard deviations.  For the noise experiments we freeze the
+Our 26-subset few-shot re-execution reproduces the reported Table~4 of
+Ref.~\cite{yang2026qrann} within the reported standard deviations (test
+$R^2$ $0.9801\pm0.0158$ vs.\ $0.984\pm0.010$; RMSE $0.1388\pm0.0474$ vs.\
+$0.127\pm0.036$; MAE $0.0904\pm0.0184$ vs.\ $0.086\pm0.017$).  The original
+reports circuit depth 14, which is not reproducible from the released code
+path; our decomposed circuit has depth 39 (ansatz 30, size 66), and the
+unitary equivalence of Table~\ref{tab:equiv} confirms the two represent the
+same unitary.  For the noise experiments we freeze the
 model of the second subset (index 1, 0-based; selected by median $R^2$, not
 by best score); its noiseless
 accuracy on the original 224-row test set is $R^2{=}0.9873$, RMSE $0.1172$, and
@@ -387,26 +385,6 @@ readout flip, so the $\lambda\to0$ extrapolation is an intercept estimate from
 noisy folded circuits rather than a noise removal.}
 \label{fig:qrann_case}
 \end{figure*}
-
-\begin{table}[htbp]
-\caption{Few-shot reproduction of the original QRANN
-results~\cite{yang2026qrann} (26 subsets of 20 rows, 20 trainable parameters):
-reported Table~IV versus our re-execution (mean $\pm$ std over subsets).  The
-circuit-depth row records a convention difference: the original depth 14 is
-not reproducible from the released code path; our decomposed circuit has
-depth 39 (ansatz 30, size 66), and the unitary equivalence of
-Table~\ref{tab:equiv} shows the two represent the same unitary.}
-\label{tab:repro}
-\begin{ruledtabular}
-\begin{tabular}{lcc}
-Quantity & paper & this work \\
-\hline
-Test $R^2$ & $0.984\pm0.010$ & $0.9801\pm0.0158$ \\
-Test RMSE & $0.127\pm0.036$ & $0.1388\pm0.0474$ \\
-Test MAE & $0.086\pm0.017$ & $0.0904\pm0.0184$ \\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
 
 \subsection{VQ-CNNI: learned global phase estimation ($K{=}5$)}
 \label{sec:vqcnni}
@@ -595,7 +573,7 @@ processor~\cite{kjaergaard2020superconducting}: its circuit is bit-identical
 to the original implementation (Sec.~\ref{sec:qrann}), needs 5
 qubits, and its complete model output is carried by the 2 classical bits of
 the measured pair $(q_2,q_3)$.  The executed protocol
-(Table~\ref{tab:hwbudget}) submitted 36 circuits to the superconducting chip
+submitted 36 circuits to the superconducting chip
 WK\_C180\_3: 4 deterministic key-map circuits that \emph{measure} the vendor's
 bit-string convention instead of assuming it, and 8 calibration plus 8
 held-out science rows, each at folds $\lambda\in\{1,3\}$ (16 circuits per
@@ -610,27 +588,10 @@ calibrates the failure boundary; apart from its labeled hardware row the
 scan contains no device data.  The depth scans of Sec.~\ref{sec:hwdepth} are
 further executions on the same chip.
 
-\begin{table}[htbp]
-\caption{E8 hardware quota budget at the current default size.  Calibration
-rows exclude the model's own few-shot training subset; science rows are
-held-out.}
-\label{tab:hwbudget}
-\begin{ruledtabular}
-\begin{tabular}{lccc}
-Group & circuits & shots each & shots \\
-\hline
-Key map ($|00\rangle,|01\rangle,|10\rangle,|11\rangle$) & 4 & 200 & 800 \\
-Calibration rows $\times$ folds $\{1,3\}$ & 16 & 1024 & 16\,384 \\
-Science rows $\times$ folds $\{1,3\}$ & 16 & 1024 & 16\,384 \\
-\hline
-Total & 36 & & 33\,568 \\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
-
-The pipeline (circuit build with exact Aer references; gate-list conversion to
-the vendor SDK; incremental raw-count dumps; analysis with the identical
-mitigation stack) was first validated locally on a virtual machine: 
+The pipeline (circuit build with exact Aer references; gate-list conversion
+via pyqpanda3 to the OriginQ quantum cloud SDK, with server-side mapping onto
+the pinned qubit block; incremental raw-count dumps; analysis with the
+identical mitigation stack) was first validated locally on a virtual machine: 
 sampling all 36 circuits returns key-map counts exactly
 $\{|00\rangle:200\}$ etc., and the analysis recovers
 $\tv(\text{sampled},\text{exact})=0.034$ (fold 1) and $0.041$ (fold 3), i.e.\
@@ -945,11 +906,10 @@ mitigator (ZNE) yields gain $0.99$ ($0.993$ vs.\ $0.979$ unmitigated) for
 Medium and $0.90$ ($1.361$ vs.\ $1.219$) for Full.
 Second, \emph{the depth-dependent failure is a hardware phenomenon}: a matched
 simulator scan of the identical three variants under device-matched
-depolarizing-plus-flip noise ($p{=}0.002$, $q{=}0.02$, same protocol, fixed
-sampling seed) found positive gain at all three depths ($1.16$-fold,
-$1.74$-fold, $2.45$-fold; artifact \texttt{exp\_depth\_scan.json})---mitigation
-helps throughout in simulation, the opposite of the hardware trend where the
-medium and full variants fail.  Third,
+depolarizing-plus-flip noise found positive gain at all three depths
+($1.16$-, $1.74$-, and $2.45$-fold)---mitigation helps throughout in
+simulation, the opposite of the hardware trend where the medium and full
+variants fail.  Third,
 \emph{the $\tv_1$ values align with the earlier family-scan threshold}:
 shallow ($\tv_1{=}0.341$) sits within the mitigable regime ($\lesssim0.40$,
 Table~\ref{tab:scan}), while full ($\tv_1{=}0.588$) lies well outside it.
@@ -980,10 +940,7 @@ re-implementation's own error floor, not a surrogate.
 
 On the superconducting QPU WK\_C180\_3 the same stack yielded a diagnosed
 negative result: at 5-qubit depths 38--107 no mitigator beat the unmitigated
-estimate\footnote{An earlier execution on the WK\_C180\_2 device with five
-independent submissions (R=5, the same circuit set) also found no positive
-gain across all methods, confirming the negative result across device
-generations.}, and a matched simulator scan located the failure boundary at
+estimate, and a matched simulator scan located the failure boundary at
 $\tv_1^\ast\approx0.40$ within the depolarizing-plus-flip family while no
 family member fit the device distributions.  Shallower encodings re-enter
 the mitigable regime on the same chip: the two-qubit D-VAQEM scan gained
@@ -1007,16 +964,6 @@ NSFC Grants No. 11974290.
 \section*{Data Availability}
 The code supporting the findings of this study is available at 
 \url{https://github.com/RichardYang88/distribution-level-qem}.
-
-\paragraph*{Competing interests.}
-The authors declare no additional competing interests.
-
-\paragraph*{AI-use disclosure.}
-During the preparation of this work the authors used an AI-assisted coding
-tool to develop the software and to assist with language editing. All
-AI-assisted content was reviewed, verified against the underlying data, and
-edited by the authors, who take full responsibility for the content of this
-publication.
 
 \appendix
 
@@ -1234,101 +1181,38 @@ affects no structural conclusion.
 \section{Hardware failure diagnostics in full}
 \label{app:diag}
 
-This appendix expands the three compressed diagnostics of
-Sec.~\ref{sec:hardware} into the five measured quantities, with all bootstrap
-intervals and the extended-family fits.
+This appendix supplies the full numbers, bootstrap intervals and
+extended-family fits behind the three compressed diagnostics of
+Sec.~\ref{sec:hardware}; the interpretation is given there and not repeated.
 
 \begin{enumerate}
-\item \emph{Orientation is destroyed.}
-Within the family the contraction preserves row orientation: at
-$\tv_1=0.36$--$0.40$ the correlation between the raw observable and the target
-property is $r=0.91$--$0.99$.  On hardware, the correlation is \emph{negative}
-($r=-0.387$, bootstrap 95\% CI $[-0.596,-0.092]$), with sign agreement
-$5/8$ (CI $[5/8,6/8]$): the device has inverted, not merely compressed, the
-row ordering for a meaningful subset.  The mean pairwise $\tv$ \emph{between}
-science-row distributions collapses from $0.302$ (noiseless) to $0.168$
-(bootstrap CI $[0.169,0.189]$): rows become less distinguishable, leaving a
-calibration-trained map without the structure to recover the erased,
-partially reversed ranking.
-\item \emph{Folding is $\lambda$-steep but ZNE still fails.}
-The fold-$1\!\to\!3$ amplitude ratio is $2.267$ (CI $[1.769,2.973]$):
-the observable's magnitude \emph{grows} under folding---the device channel is
-strongly $\lambda$-responsive, unlike the $\lambda$-flat noise reported in
-earlier device studies, and opposite to the family's steep contraction (fold
-ratios $0.0007$--$0.24$)---so ZNE has a lever arm.  Yet the raw observable is
-anti-correlated with the target (item~1), so per-row extrapolation moves most
-estimates away from their targets.  ZNE therefore amplifies
-RMSE ($1.257$ vs.\ $1.169$) because it extrapolates a linear trend whose
-underlying orientations are anti-aligned with the target.  This is a
-structural failure of the noise model, not a shot-count limitation.
-\item \emph{The bin bias is directional, not a uniform compression.}
-The fold-1 mean bin offsets (hardware $-$ exact) are
-$(-0.018,-0.046,-0.024,0.087)$: a uniform contraction toward the maximally
-mixed distribution would predict $(0.042,0.003,-0.028,-0.017)$---the
-observed excess of bin $11$ is $13\times$ larger than the uniform-contraction
-prediction.  An asymmetric, state-dependent bias lies outside the symmetric
-depolarizing-plus-flip family.
-\item \emph{Chunk-dependent drift exceeds shot noise.}
-The calibration-chunk mean-row $\tv$ to the noiseless kernel is $0.389$
-(CI $[0.379,0.399]$) while the science-chunk mean-row $\tv$ is $0.271$
-(CI $[0.264,0.281]$)---a $0.118$ gap, ${\sim}8\times$ the per-chunk CI width
-and an order of magnitude above the multinomial shot-noise floor
-($0.021$).
-\item \emph{No family member fits the hardware distributions.}  Transferring
-the scan's flip point to the device requires some $(p,q)$ to reproduce the
-hardware \emph{row by row}, not merely match the aggregate $\tv$.  We fitted
-a 12-point $(p,q)$ grid (the nine
-scan points plus three extras) against the empirical fold-1 hardware
-distributions on the same 8 science rows: the best fit ($p{=}0.02$,
-$q{=}0.05$) leaves a mean-row residual $\tv=0.371$ (max-row $0.568$),
-$18\times$ the multinomial shot-noise floor at $S{=}1024$ ($0.021$ mean-row,
-$0.035$ max-row).  Across the scanned family orientation is preserved
-($r>0.98$) even at its strongest distortion, where the hardware is
-anti-correlated (item~1); the hardware fold ratio ($2.267$, item~2) indicates
-amplitude growth under folding, whereas comparable family points contract
-steeply (fold ratios $0.0007$--$0.24$); and all four mean bin offsets have
-bootstrap intervals excluding zero.  The hardware channel is outside the
-scanned family in orientation, bias symmetry and calib--science
-consistency simultaneously---the structural conclusion does not depend on
-where exactly the family's own flip point sits.  Enlarging the family does
-not change this: refitting the same rows with coherent gate over-rotation,
-$T_1$ amplitude damping, $T_2$ phase damping and asymmetric readout gives a
-best mean-row residual comparable to the two-parameter fit, with the optimal
-relaxation rates collapsing to zero; the best orientation-preserving fit
-cannot reproduce the anti-correlated hardware, so the negative result is not
-an artifact of the narrow two-parameter scan.
+\item \emph{Orientation.}  Hardware correlation $r=-0.387$ (95\% CI
+$[-0.596,-0.092]$), sign agreement $5/8$ (CI $[5/8,6/8]$); mean pairwise $\tv$
+between science-row distributions $0.168$ (CI $[0.169,0.189]$) versus $0.302$
+noiseless.  Within the family $r=0.91$--$0.99$ at $\tv_1=0.36$--$0.40$.
+\item \emph{Folding response.}  Fold-$1\!\to\!3$ amplitude ratio $2.267$
+(CI $[1.769,2.973]$), versus family fold ratios $0.0007$--$0.24$; ZNE RMSE
+$1.257$ vs.\ $1.169$ unmitigated.
+\item \emph{Bin bias.}  Fold-1 mean bin offsets (hardware $-$ exact)
+$(-0.018,-0.046,-0.024,0.087)$; a uniform contraction toward the maximally
+mixed distribution would give $(0.042,0.003,-0.028,-0.017)$, so the bin-$11$
+excess is $13\times$ the uniform-contraction prediction.  All four offsets
+have bootstrap intervals excluding zero.
+\item \emph{Calibration--science drift.}  Calibration-chunk mean-row $\tv$ to
+the noiseless kernel $0.389$ (CI $[0.379,0.399]$) versus science-chunk $0.271$
+(CI $[0.264,0.281]$): a $0.118$ gap, ${\sim}8\times$ the per-chunk CI width and
+an order of magnitude above the multinomial shot-noise floor ($0.021$).
+\item \emph{Family fit.}  A 12-point $(p,q)$ grid (nine scan points plus three
+extras) fitted row by row to the fold-1 hardware distributions on the 8
+science rows gives a best fit ($p{=}0.02$, $q{=}0.05$) with mean-row residual
+$\tv=0.371$ (max-row $0.568$), $18\times$ the shot-noise floor at $S{=}1024$
+($0.021$ mean-row, $0.035$ max-row); the family preserves orientation
+($r>0.98$) even at strongest distortion.  Refitting with coherent gate
+over-rotation, $T_1$ amplitude damping, $T_2$ phase damping and asymmetric
+readout gives a comparable best mean-row residual with the optimal relaxation
+rates collapsing to zero, so the negative result is not an artifact of the
+narrow two-parameter scan.
 \end{enumerate}
-
-\section{Reproducibility and data availability}
-\label{app:repro}
-
-\begin{sloppypar}
-The fusion harness, the hardware pipeline and all raw and analyzed artifacts
-are available in the project repository (\texttt{fusion\_experiments/}); every
-simulated reference table and figure regenerates from the fixed seed-0
-artifact (multi-seed and sensitivity tables from the per-seed artifacts,
-Appendix~\ref{app:stats}), and the hardware tables from the released raw
-counts.  Quantum execution uses qiskit 2.5.2 with qiskit-aer 0.17.2 (exact
-density-matrix simulator); the QRANN equivalence checks of
-Table~\ref{tab:equiv} were run against the original pinned stack (qiskit
-1.0.2, qiskit-machine-learning 0.7.2).  Supporting libraries: numpy 2.2.6,
-scipy 1.15.3, matplotlib 3.10.9, autograd (map training).  Real-hardware
-counts (Sec.~\ref{sec:hardware}) were acquired on the OriginQ quantum cloud
-(chip WK\_C180\_3) through pyqpanda3 gate-list conversion with server-side
-mapping onto a pinned qubit block.  The frozen QRANN weights (subset 1 of 26),
-probe grids, seeds and raw counts are stored with the run; the QRANN
-builders, dataset and observable are used verbatim and VQ-CNNI uses the
-D-VAQEM exact simulator (Secs.~\ref{sec:qrann}--\ref{sec:vqcnni}).  The
-original model manuscripts and code releases cited here are included in the
-project repository.
-
-Simulation seeds are $\{0,1,2,3\}$ with a fixed 17/13 calibration/test split
-per seed; the hardware protocol uses an 8/8 split at $S=1024$ shots; scan
-seeds are $\{0,1,2\}$.  No method hyperparameter is selected on test rows: the
-frozen QRANN subset is chosen by median $R^2$ on training subsets, map
-architectures and losses are fixed a priori, and the sensitivity passes vary
-only the training budget and calibration size.
-\end{sloppypar}
 
 \bibliography{refs}
 

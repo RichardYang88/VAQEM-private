@@ -179,4 +179,30 @@ Recovery/TV₁ 定义 → Sec. IV.E / tab:scan 标题；方法标签词汇表 �
 - 结论段（L962–968）软化：B 在 7–37 全可缓解，对比"suggests---rather than isolates---a dependence … on circuit structure and scale"，"within the QRANN family the transition is sharp"。删去原"depends on both qubit count and circuit architecture"的过度宣称。Conclusion 节 L978–981 为准确事实陈述，保留。
 - **冗余判断：不删除**。B 与 C 互补而非冗余——B 是唯一两比特证据 + 独立阳性对照（非 QRANN 专属），删去会丢失广度与 structure/scale 维度；C 单独只能证 QRANN 族内深度依赖。depth-7 单点演示已并入扫描段，无独立冗余。真正问题是"分离 qubit 数"过度宣称，已以诚实限定修正，而非删实验。
 - **验证（独立复核）**：shim 编译 exit 0，**14 页**，0 未定义引用/引文，**0 溢出 hbox**；编辑区行宽 ≤100；`main.tex` 零改动；PDF 已刷新。数值复核：hw_depth_scan.json gain 1.6327/0.9862/0.8955、recovery 0.7791/5.5331/22.0444；exp_depth_scan.json 种子 gain 1.1642/1.7437/2.4504；残留坏串 19.74/mathrm{raw}/best mit. 均无。
+
+## 2026-12-20（第二轮：表格精简、外部编号统一、措辞/浮动判断）
+
+- **item 1（verbose + 本地引用）**：sec:hwdepth "Second" 观察删去 "(p=0.002, q=0.02, same protocol, fixed sampling seed)" 过程赘述与 "artifact \texttt{exp_depth_scan.json}" 本地文件引用，保留三个增益值（1.16-/1.74-/2.45-fold）。全第 V 章扫描确认无其他本地文件引用。
+- **item 2（编号统一）**：根因——原始 QRANN 论文用 Springer sn-jnl.cls，\thetable=\@Alph\c@section\arabic{table}（阿拉伯），其 few-shot 表为 tab4="Table 4"；本文外部引用误写罗马 "Table~IV"。改为 "Table~4"（阿拉伯，匹配原文）。本文自身表格均 REVTeX 罗马（I–IX）内部一致，图阿拉伯；仅外部引用风格不匹配，已修。
+- **item 5（Table I 判断：保留）**：tab:equiv 是"比特精确复现/可验证噪声地板"论点的证据 backbone（unitary diff 0.0、functional/output <1e-15、0/78 gate-slot、cross-training R² diff 2.2e-4）；结论与摘要反复依赖 "verified re-implementation"。近零差值正是核心内容，非"无信息"。保留（版面紧张可移附录，但不应删）。
+- **item 6（Table II/IV 判断：删除）**：
+  - Table II（tab:repro 复现表）删除——prose 已述"三指标在 reported std 内一致"，与 Table I cross-training 验证部分重叠；三对数值（R²/RMSE/MAE paper vs this work）+ 深度约定差异（原文 14 不可复现，本文 39）并入 prose L363–370。
+  - Table IV（tab:hwbudget 配额预算表）删除——prose L582–588 已含全部数字（36 线路、4 keymap、8+8 行、folds{1,3}、16/组、1024 shots、33568 总、800 keymap、深度 38–107），表无增量；删表并去 \ref。
+- **item 3（"every method fails" 判断：不软化）**：点估计全<1、最优 mitigator CI 全<1，且 L700–714 已充分限定（非 ZNE 法 CI 含 1、bootstrap 2.4–8.5%）。为准确点估计陈述，非过度宣称；不必软化，保留。
+- **item 4（stuck-float 判断：不专门修）**：删 2 表后 stuck 警告由 2 处（510/670）减为 1 处（L573）。日志诊断为 fig:heat（Fig 5 单栏热图）良性延迟至第 7 页（Section V 起始页），已正确放置；tab:summary（Table II）第 6 页正常。论文 14 页干净，专门浮动手术风险>收益，本轮不修；camera-ready 抛光再处理。
+- **验证**：shim 编译 exit 0，14 页，0 未定义引用/引文，0 溢出 hbox；无悬挂 \ref（tab:repro/tab:hwbudget 无残留）、无残留 "Table~IV"/exp_depth_scan；表格重编号 9 张（I=equiv, II=summary, III=scan, IV=hw, V=depthscan, VI=qranndepth, VII=matrix, VIII=seedgains, IX=sens），所有 \ref 自动更新；编辑区行宽≤100；main.tex 零改动；PDF 刷新。
+
+## 2026-12-20（第三轮：Appendix C 精简、Appendix D 删除、Data Availability 清理）
+
+- **item 1（Appendix C 冗余精简）**：app:diag 原 5 项大量重复 Section V 的定性叙述（"device has inverted not merely compressed"、"structural failure not shot-count"、"outside symmetric family"，item 5 又重复 fold ratio/bin offsets/orientation）。Section V 已有 3 项诊断 enumerate + "Choice of simulator noise family" 段。精简 C 为纯定量补充：保留全部 bootstrap CI、sign agreement 5/8 [5/8,6/8]、TV CI [0.169,0.189]、fold ratio CI [1.769,2.973]、uniform-contraction 预测向量 (0.042,0.003,-0.028,-0.017)、max-row 0.568、shot-noise floor 0.021/0.035、calib/science CI、extended-family fit（coherent/T1/T2/asymmetric readout，relaxation→0）；删冗余解释（intro 明示 "interpretation is given there and not repeated"）。app:diag 仍被 Section V 引用 4 次，标签保留。C 由 ~64 行缩至 ~35 行。
+- **item 2（Appendix D 删除）**：app:repro "Reproducibility and data availability" 整段删除——无任何 \ref{app:repro}；代码仓库已在 Data Availability（GitHub URL）提供，复现细节见代码 readme。删去软件版本/种子{0,1,2,3}/17-13 与 8-8 split/无 test 选参等 consolidated 陈述（要素散见 Section III median-R² 选参、Appendix B 多种子、Section V 8+8 行；完整复现以 repo/readme 为准）。附录现 A=matrix, B=stats, C=diag。
+- **item 3（Data Availability 清理）**：删结论脚注（WK_C180_2 早期 R=5 执行跨代确认负结果）；删 \paragraph*{Competing interests.} 与 \paragraph*{AI-use disclosure.} 两段。Data Availability 节（GitHub URL）与 acknowledgments 保留。
+- **验证**：shim 编译 exit 0，14 页，0 未定义引用/引文，0 溢出 hbox；无残留 app:repro/Competing/AI-use/WK_C180_2/脚注；app:diag 4 处引用有效；正文 1225 行（净减 76 行）；main.tex 零改动；PDF 刷新；既有 fig:heat 良性 stuck-float 不变（未触及）。
+- **补记（Appendix D 缺失要素补回）**：逐项核查 D 删除内容在正文的覆盖——已散见者保留（17/13 split L230–231、无 test 调参 L243、exact density-matrix L250、四种子 0–3 L239/1077、8/8+S=1024 Section V、scan 参考+2 种子 L613/719、seed-0 复现 L1184、median-R² 选参 L371、pinned block L606、repo URL Data Availability）。**真正缺失者补回**：① Section II 协议段末补软件栈句（qiskit 2.5.2/aer 0.17.2 exact density-matrix、autograd map training、numpy 2.2.6/scipy 1.15.3/matplotlib 3.10.9）；② Section V pipeline 将 "gate-list conversion to the vendor SDK" 扩为 "via pyqpanda3 to the OriginQ quantum cloud SDK, with server-side mapping onto the pinned qubit block"（补 pyqpanda3/OriginQ 云/server-side mapping）。重编译 exit 0、14 页、0 undefined/0 overfull、行宽合规、main.tex 未动。
+
+## 2026-12-20（第四轮：摘要压缩）
+
+- **单位澄清**：用户称摘要"2000 word"欲压至"1200–1500 词"。实测原摘要仅 261 词，但去 LaTeX 命令后约 2017 字符（含命令 2079），与"2000"吻合；目标 1200–1500 词反比原文长，故按**字符数**理解并执行（压缩至 1200–1500 可见字符）。
+- **压缩结果**：摘要由 261 词/~2017 可见字符缩至 **176 词/1486 可见字符**（原始含命令 1514）。保留核心：三层级对比、三模型族、QRANN 比特精确复现、四种子、distribution-level maps 唯一全配置改善（best-map 1.9–8.0）、ZNE 结构性受限、ML 精确噪声下才胜、单次超导 QPU 执行负结果、噪声 outside family（反关联/λ 失配/calibration-science drift）、TV≈0.40 边界与 device tv1=0.543、浅线路阳性 margins。删冗余修饰与重复解释，未改正文/数值。
+- **验证**：shim 编译 exit 0，**13 页**（较前 14 页减 1），0 未定义引用/引文，0 溢出 hbox；编辑区行宽≤100；main.tex 零改动；PDF 刷新。摘要缩短引起分页重排，stuck-float 警告位置移至 L653/L868（各 2 + clearpage deferred 2），但 aux 确认 tab:hw/tab:qranndepth 等仍正常放置（页 8/10），无缺失浮动；属良性延迟，待 camera-ready 抛光。
 - **更正既有笔记**：前几条"0 浮动警告"不准确。独立编译发现 **4 处既有 stuck-float 警告**（L510、L670 各 2 + clearpage deferred）；用暂存区基线（本次编辑前，1325 行）同法编译对比，警告**完全相同**、14 页、0 溢出——证明为**既有浮动漂移问题，非本轮编辑引入**（本轮编辑均在 L844+ 下游）。此即遗留的 tab:repro/tab:summary 浮动晚 1–2 页问题，待后续处理。
