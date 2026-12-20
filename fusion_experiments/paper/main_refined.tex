@@ -933,10 +933,11 @@ mitigator is ZNE at $0.993$ vs.\ $0.979$ unmitigated for Medium, and $1.361$
 vs.\ $1.219$ for Full).
 Second, \emph{the depth-dependent failure is a hardware phenomenon}: a matched
 simulator scan of the identical three variants under device-matched
-depolarizing-plus-flip noise ($p{=}0.002$, $q{=}0.02$, same protocol) found
-gain increasing with depth ($1.08$-fold, $1.55$-fold, $2.08$-fold;
-artifact \texttt{exp\_depth\_scan.json}), because deeper circuits offer more
-noise bias to correct---the opposite of the hardware trend.  Third,
+depolarizing-plus-flip noise ($p{=}0.002$, $q{=}0.02$, same protocol, fixed
+sampling seed) found positive gain at all three depths ($1.16$-fold,
+$1.74$-fold, $2.45$-fold; artifact \texttt{exp\_depth\_scan.json})---mitigation
+helps throughout in simulation, the opposite of the hardware trend where the
+medium and full variants fail.  Third,
 \emph{the $\tv_1$ values align with the earlier family-scan threshold}:
 shallow ($\tv_1{=}0.341$) sits within the mitigable regime ($\lesssim0.40$,
 Table~\ref{tab:scan}), while full ($\tv_1{=}0.588$) lies well outside it.

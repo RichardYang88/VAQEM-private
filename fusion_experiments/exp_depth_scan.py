@@ -163,7 +163,10 @@ def _noisy_distributions(builder, W, X_rows, y_rows, rows_idx, folds, noise_mode
             body_m.measure(qr.MEASURED[0], 0)
             body_m.measure(qr.MEASURED[1], 1)
             t_noisy = transpile(body_m, be_noisy, optimization_level=1)
-            counts = be_noisy.run(t_noisy, shots=N_SHOTS).result().get_counts()
+            # Deterministic per-(fold,row) shot sampling for reproducibility.
+            counts = be_noisy.run(t_noisy, shots=N_SHOTS,
+                                  seed_simulator=SEED + 1000*int(fold) + i
+                                  ).result().get_counts()
             v = np.zeros(qr.K_OUT)
             for k_bits, n in counts.items():
                 ks = str(k_bits).replace(" ", "")

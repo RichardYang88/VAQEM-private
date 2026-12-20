@@ -133,4 +133,22 @@ Recovery/TV₁ 定义 → Sec. IV.E / tab:scan 标题；方法标签词汇表 �
 
 **排查其它编号**：全文其余表格引用均用 `Table~\ref{…}`（罗马 I–XI，无硬编码）；图引用均用 `Fig.~\ref{…}`（无硬编码数字）；图缩写统一 `Fig.`/`Figs.`，无 `Figure` 全拼混用；无残留阿拉伯表号。
 
+
+## 八、Table VIII 数据完整性核查 + 模拟器可复现性（本轮）
+
+**起因**：作者质疑 tab:qranndepth（Table VIII）中 Medium/Full 的 Gain 恰为 1.00、best 与 none 四位小数全等"绝对不可能"，要求查代码并重做实验。
+
+**核查结论：表格正确，非 bug。**
+- 代码 `exp_hw_depth_scan.py::analyze_variant`（L420–425）：best 初始化为 none，仅当某缓解方法 RMSE **严格更小**才替换；全劣时 best 保留 none → Gain=1.0000。表标题已注明此为"回退记录，非舍入巧合"。
+- 数据证实 Medium/Full 全部 9 种缓解方法 RMSE 均 > none（Medium 最优缓解 ZNE=0.9930 vs none=0.9793；Full ZNE=1.3608 vs 1.2186），与正文及 Table VI 中心负结果自洽；各缓解 RMSE 互异且 ≠ none，排除"缓解被静默跳过"。
+- 三重验证：① 从原始芯片计数重跑 Phase 3 分析 → summary 逐位相同、逐方法 RMSE 差 <1e-12；② 绕过 fusion_lib 直接从 raw counts 独立重算 none-RMSE → 吻合至 10 位小数（Full 1.2185871899 / Medium 0.9792878491 / Shallow 0.7001893842）；③ 其余单元格（Floor 0.5505/0.1795/0.0617、tv₁ 0.341/0.276/0.588、Recovery 0.78/5.46/19.74、Shallow Gain 1.63=retrain_decoder）全部核对通过。
+
+**模拟器对照的可复现性修复**：
+- 发现 `exp_depth_scan.py` 含噪采样未设种子（Aer `run(shots=1024)` 无 seed_simulator），8 行×1024 shots 涨落大；原引用值 1.08/1.55/2.08 为单次运行结果，"随深度单调递增"表述脆弱（无种子重跑得非单调 1.47/1.29/1.36）。
+- 修复：含噪采样加确定性 per-(fold,row) 种子 `seed_simulator=SEED+1000*fold+i`（SEED=42）；训练为 statevector 确定性，D-VAQEM/retrain 已用 SEED → 全流程可复现。
+- 加种子重跑两次**逐位一致**：Shallow 1.1642 / Medium 1.7437 / Full 2.4504（均 >1；本种子下恰单调，但结论不依赖单调性）。
+- 正文措辞软化（L934–940）：删 "gain increasing with depth … because deeper circuits offer more noise bias to correct"，改为 "positive gain at all three depths (1.16/1.74/2.45-fold; fixed sampling seed) … mitigation helps throughout in simulation, the opposite of the hardware trend where the medium and full variants fail"。
+- 引用 artifact `results/exp_depth_scan.json` 已更新为加种子可复现版本；硬件 artifact `hw_depth_scan.json` 经重分析逐位不变。
+
+**验证**：pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`、`BIBINPUTS=paper/`）exit 0，**14 页**，0 未定义引用/引文，0 浮动警告；编辑区行宽 ≤100 列；`main.tex` 零改动；`main_refined.pdf` 已刷新。
 **验证**：pdflatex×2 + bibtex（`BSTINPUTS=/tmp/bstx:`）exit 0，14 页，0 未定义引用/引文；`main_refined.pdf` 已刷新。
