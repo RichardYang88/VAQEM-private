@@ -74,7 +74,7 @@
 \newlabel{sec:res_vqcnni}{{IV\,D}{5}{}{}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Finite-shot RMSE by method for all six configurations (log scale, reference run); each bar is labelled at its right end with the gain (factor) versus unmitigated. Grey bars mark the unmitigated baseline. Method-class ordering varies by configuration (Table\nobreakspace  {}II{}{}{}\hbox {}).}}{6}{}}
 \newlabel{fig:rmse_panels}{{4}{6}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Headline results: unmitigated RMSE versus the best method per configuration (reference run, mean over 8 trials; std in Appendix\nobreakspace  {}A{}{}{}\hbox {}, seed spread in Appendix\nobreakspace  {}B{}{}{}\hbox {}). Noise: analytic kernels (aeqip rows 1--2) or exact density-matrix per-gate depolarizing $p$ plus readout flip $q$. Shots $S$ per trial per fold. Gain is a dimensionless factor (unmitigated RMSE / mitigated RMSE), computed from unrounded RMSEs.}}{6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Headline results: unmitigated RMSE versus the best method per configuration (reference run, mean over 8 trials; std in Appendix\nobreakspace  {}A{}{}{}\hbox {}, seed spread in Appendix\nobreakspace  {}B{}{}{}\hbox {}). Noise: analytic kernels (aeqip rows 1--2) or exact density-matrix per-gate depolarizing $p$ plus readout flip $q$. For the AE-QIP exact-dm row, $p$ is a \emph  {per-gate} rate on the ${\sim }35\,000$-gate transpiled circuit, so $p{=}10^{-5}$/gate accumulates to an effective single-parameter distortion $\epsilon _{\rm  fit}{=}0.241$ (Sec.\nobreakspace  {}III\,A{}{}{}\hbox {}), comparable to the analytic rows. Shots $S$ per trial per fold. Gain is a dimensionless factor (unmitigated RMSE / mitigated RMSE), computed from unrounded RMSEs.}}{6}{}}
 \newlabel{tab:summary}{{II}{6}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {E}Cross-arm synthesis}{6}{}}
 \newlabel{sec:synthesis}{{IV\,E}{6}{}{}{}}
@@ -85,9 +85,9 @@
 \newlabel{sec:hardware}{{V}{7}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Simulator scan---all rows simulated except the labeled hardware row---on the \emph  {identical} protocol (same 8 calibration / 8 science rows, folds $\{1,3\}$, $S{=}1024$, same analysis pipeline): exact density-matrix per-gate depolarizing $p$ plus readout flip $q$, sampled into synthetic counts (reference seed; two further seeds shift the flip bracket to $\mathrm  {TV}_1\approx 0.38$--$0.43$, see text). $\mathrm  {TV}_1$: total-variation distance to the noiseless kernel (fold 1, max over rows). none/ZNE: unmitigated / folding+ZNE RMSE. Best gain: best distribution-level map vs.\ unmitigated. The family flips (best gain $<1$) at $\mathrm  {TV}_1^\ast \approx 0.40$, none$^\ast \approx 1.01$--$1.05$.}}{7}{}}
 \newlabel{tab:scan}{{III}{7}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {a}Calibration protocol and drift.}{7}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces VQ-CNNI arm. (a) Clean sector probabilities $p(m\mid \phi )$; (b) the same under $p{=}0.01$, $q{=}0.02$; (c) wrap-robust median SWPE (dB, lower is better) by method over all trials: distribution-level methods gain $15$--$17$ dB over the unmitigated baseline, ZNE about $10$ dB.}}{8}{}}
 \newlabel{fig:vqcnni_case}{{6}{8}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {a}Calibration protocol and drift.}{8}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Real-hardware (WK\_C180\_3) QRANN results at $S{=}1024$: RMSE and MAE of the standardized alloy property over the 8 held-out science rows, scored on their fold-1 distributions (fold 3 supplies the $\lambda $ axis for ZNE); a single hardware submission. The maps are trained on the hardware's own calibration rows. The noiseless floor of the frozen model on the same rows is RMSE $0.0617$. 95\% CI: percentile interval over $B{=}2000$ multinomial count-bootstraps at the observed shot counts, with the \emph  {full mitigation stack refit} in every replicate (readout inversion, all five maps, decoder retraining, ZNE; Appendix\nobreakspace  {}B{}{}{}\hbox {}); the interval covers shot noise and calibration-fit variability, \emph  {not} device drift across submissions.}}{8}{}}
 \newlabel{tab:hw}{{IV}{8}{}{}{}}
 \citation{kandala2019error,vandenberg2023probabilistic}
@@ -99,13 +99,13 @@
 \newlabel{tab:depthscan}{{V}{10}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces QRANN family depth ablation on WK\_C180\_3: the 5-qubit QRANN circuit at three architectural depths (Shallow/Medium/Full), with the identical protocol, mitigation stack, and shot budget as Table\nobreakspace  {}IV{}{}{}\hbox {}. Variants: Shallow (attention layer only), Medium (attention\nobreakspace  {}+\nobreakspace  {}pooling), Full (complete model). $n_p$: trainable parameters. Floor: noiseless RMSE of each variant on the same 8 science rows. best: lowest-RMSE mitigator, excluding the unmitigated baseline (Shallow: retrain\_decoder; Medium/Full: ZNE). Gain: $\mathrm  {RMSE}_{\mathrm  {none}}/\mathrm  {RMSE}_{\mathrm  {best}}$; Gain\nobreakspace  {}$<1$ (Medium, Full) means even the best mitigator worsens the estimate. Recovery: $\mathrm  {RMSE}_{\mathrm  {best}}/\mathrm  {RMSE}_{\mathrm  {floor}}$ (Sec.\nobreakspace  {}IV\,E{}{}{}\hbox {}). $\mathrm  {TV}_1$: as in Table\nobreakspace  {}III{}{}{}\hbox {}. The Full variant re-executes the model of Table\nobreakspace  {}IV{}{}{}\hbox {} in the separate ablation submission; its unmitigated RMSE ($1.2186$ vs.\ $1.1692$) and $\mathrm  {TV}_1$ ($0.588$ vs.\ $0.543$) differ by between-submission device drift, and gains are computed from unrounded values.}}{10}{}}
 \newlabel{tab:qranndepth}{{VI}{10}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{10}{}}
-\newlabel{sec:conclusion}{{VI}{10}{}{}{}}
 \gdef \LT@i {\LT@entry 
     {4}{79.35452pt}\LT@entry 
     {4}{71.79585pt}\LT@entry 
     {4}{55.96786pt}\LT@entry 
     {1}{16.65285pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{11}{}}
+\newlabel{sec:conclusion}{{VI}{11}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {}Acknowledgments}{11}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {}Data Availability}{11}{}}
 \@writefile{toc}{\appendix }
@@ -118,8 +118,6 @@
 \bibcite{endo2021hybrid}{{2}{2021}{{Endo\ \emph  {et~al.}}}{{Endo, Cai, Benjamin,\ and\ Yuan}}}
 \bibcite{temme2017error}{{3}{2017}{{Temme\ \emph  {et~al.}}}{{Temme, Bravyi,\ and\ Gambetta}}}
 \bibcite{li2017efficient}{{4}{2017}{{Li\ and\ Benjamin}}{{}}}
-\bibcite{endo2018practical}{{5}{2018}{{Endo\ \emph  {et~al.}}}{{Endo, Benjamin,\ and\ Li}}}
-\bibcite{giurgica2020digital}{{6}{2020}{{Giurgica-Tiron\ \emph  {et~al.}}}{{Giurgica-Tiron, Hindy, LaRose, Mari,\ and\ Zeng}}}
 \@writefile{toc}{\contentsline {section}{\numberline {B}Replication statistics and protocol sensitivity}{12}{}}
 \newlabel{app:stats}{{B}{12}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {1}Multi-seed replication and significance tests}{12}{}}
@@ -128,6 +126,8 @@
 \@writefile{toc}{\contentsline {section}{\numberline {C}Hardware failure diagnostics in full}{12}{}}
 \newlabel{app:diag}{{C}{12}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {}References}{12}{}}
+\bibcite{endo2018practical}{{5}{2018}{{Endo\ \emph  {et~al.}}}{{Endo, Benjamin,\ and\ Li}}}
+\bibcite{giurgica2020digital}{{6}{2020}{{Giurgica-Tiron\ \emph  {et~al.}}}{{Giurgica-Tiron, Hindy, LaRose, Mari,\ and\ Zeng}}}
 \bibcite{bravyi2021mitigating}{{7}{2021}{{Bravyi\ \emph  {et~al.}}}{{Bravyi, Sheldon, Kandala, McKay,\ and\ Gambetta}}}
 \bibcite{maciejewski2020mitigation}{{8}{2020}{{Maciejewski\ \emph  {et~al.}}}{{Maciejewski, Zimbor\'as,\ and\ Oszmaniec}}}
 \bibcite{vandenberg2023probabilistic}{{9}{2023}{{van~den Berg\ \emph  {et~al.}}}{{van~den Berg, Minev, Kandala,\ and\ Temme}}}
@@ -147,14 +147,14 @@
 \bibcite{pezze2018quantum}{{23}{2018}{{Pezz\`e\ \emph  {et~al.}}}{{Pezz\`e, Smerzi, Oberthaler, Schmied,\ and\ Treutlein}}}
 \bibcite{degen2017quantum}{{24}{2017}{{Degen\ \emph  {et~al.}}}{{Degen, Reinhard,\ and\ Cappellaro}}}
 \bibcite{biamonte2017quantum}{{25}{2017}{{Biamonte\ \emph  {et~al.}}}{{Biamonte, Wittek, Pancotti, Rebentrost, Wiebe,\ and\ Lloyd}}}
-\bibcite{yang2026dvaqem}{{26}{2026{}}{{Yang\ and\ Wei}}{{}}}
-\bibcite{yang2026aeqip}{{27}{2026{}}{{Yang\ and\ Wei}}{{}}}
-\bibcite{yang2026qrann}{{28}{2026{}}{{Yang\ \emph  {et~al.}}}{{Yang, Zhang,\ and\ Wei}}}
 \@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) per configuration and sampling seed; mean$\pm $sample SD over the four seeds, and decoder-retraining gain (mean$\pm $SD). Seed\nobreakspace  {}0 is the reference run of Table\nobreakspace  {}II{}{}{}\hbox {}. The best map exceeds unity in every cell.}}{13}{}}
 \newlabel{tab:seedgains}{{VIII}{13}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) under protocol sensitivity passes at seed\nobreakspace  {}0: map-training iterations $200/400/800$ (default $400$) and calibration-set size $9/17/25$ (default $17$). The best-map gain exceeds unity in every cell; the iter-400 and calib-17 columns are the reference run of Table\nobreakspace  {}VIII{}{}{}\hbox {}.}}{13}{}}
 \newlabel{tab:sens}{{IX}{13}{}{}{}}
-\bibcite{yang2026global}{{29}{2026{}}{{Yang\ \emph  {et~al.}}}{{Yang, Feng,\ and\ Wei}}}
+\bibcite{yang2026dvaqem}{{26}{2026}{{Yang\ and\ Wei}}{{}}}
+\bibcite{yang2026aeqip}{{27}{2025{}}{{Yang\ \emph  {et~al.}}}{{Yang, Feng,\ and\ Wei}}}
+\bibcite{yang2026qrann}{{28}{2025{}}{{Yang\ \emph  {et~al.}}}{{Yang, Zhang,\ and\ Wei}}}
+\bibcite{yang2026global}{{29}{2026}{{Yang\ \emph  {et~al.}}}{{Yang, Feng,\ and\ Wei}}}
 \bibcite{huang2020predicting}{{30}{2020}{{Huang\ \emph  {et~al.}}}{{Huang, Kueng,\ and\ Preskill}}}
 \bibcite{chen2021robust}{{31}{2021}{{Chen\ \emph  {et~al.}}}{{Chen, Yu, Zeng,\ and\ Flammia}}}
 \bibcite{richardson1911}{{32}{1911}{{Richardson}}{{}}}

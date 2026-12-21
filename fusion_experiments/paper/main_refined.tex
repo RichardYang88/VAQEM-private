@@ -433,8 +433,10 @@ readout inversion \emph{hurts} the exact density-matrix AE-QIP configuration
 ($0.43$-fold) and ideal-kernel MLE hurts wherever noise is present
 ($0.5$--$0.6$-fold), while the learned D-VAQEM maps are the only class whose
 best variant has gain $>1$ in all six configurations at every replicated seed
-(individual variants can fall below unity in the weakest-noise AE-QIP
-configuration).
+(individual D-VAQEM variants can fall below unity in the weakest-noise AE-QIP
+readout-only configuration---the shot-aware \texttt{linear\_mse} map reaches
+$0.80$ in the reference run, Table~\ref{tab:matrix}, and $0.79$ pooled over
+seeds, Appendix~\ref{app:stats}).
 
 \begin{figure*}[!t]
 \includegraphics[width=\textwidth]{figures/fig_rmse_panels.png}
@@ -451,7 +453,11 @@ varies by configuration (Table~\ref{tab:summary}).}
 configuration (reference run, mean over 8 trials; std in Appendix~\ref{app:matrix},
 seed spread in Appendix~\ref{app:stats}).  Noise: analytic kernels (aeqip
 rows 1--2) or exact density-matrix per-gate depolarizing $p$ plus readout flip
-$q$.  Shots $S$ per trial per fold.  Gain is a dimensionless factor
+$q$.  For the AE-QIP exact-dm row, $p$ is a \emph{per-gate} rate on the
+${\sim}35\,000$-gate transpiled circuit, so $p{=}10^{-5}$/gate accumulates to an
+effective single-parameter distortion $\epsilon_{\rm fit}{=}0.241$
+(Sec.~\ref{sec:aeqip}), comparable to the analytic rows.  Shots $S$ per trial
+per fold.  Gain is a dimensionless factor
 (unmitigated RMSE / mitigated RMSE), computed from unrounded RMSEs.}
 \label{tab:summary}
 \begin{ruledtabular}

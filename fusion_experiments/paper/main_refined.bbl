@@ -405,44 +405,48 @@
   {journal} {Nature}\ }\textbf {\bibinfo {volume} {549}},\ \bibinfo {pages}
   {195} (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Yang}\ and\ \citenamefont
-  {Wei}(2026{\natexlab{a}})}]{yang2026dvaqem}%
+  {Wei}(2026)}]{yang2026dvaqem}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
   {Yang}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\
   }\bibfield  {title} {\bibinfo {title} {Distribution-level variational quantum
-  error mitigation for learned quantum metrology}} (\bibinfo {year}
-  {2026}{\natexlab{a}}),\ \bibinfo {note} {unpublished manuscript}\BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Yang}\ and\ \citenamefont
-  {Wei}(2026{\natexlab{b}})}]{yang2026aeqip}%
+  error mitigation for learned quantum metrology}} (\bibinfo {year} {2026}),\
+  \bibinfo {note} {unpublished manuscript, under review at Advanced Quantum
+  Technologies}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph
+  {et~al.}(2025{\natexlab{a}})\citenamefont {Yang}, \citenamefont {Feng},\ and\
+  \citenamefont {Wei}}]{yang2026aeqip}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
-  {Yang}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\
-  }\bibfield  {title} {\bibinfo {title} {Image similarity quantum algorithm and
-  its application in image retrieval system}} (\bibinfo {year}
-  {2026}{\natexlab{b}}),\ \bibinfo {note} {unpublished manuscript}\BibitemShut
+  {Yang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Feng}},\ and\
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
+  {title} {\bibinfo {title} {Image similarity quantum algorithm and its
+  application in image retrieval systems},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Entropy}\ }\textbf {\bibinfo {volume} {27}},\
+  \bibinfo {pages} {137} (\bibinfo {year} {2025}{\natexlab{a}})}\BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Yang}\ \emph
-  {et~al.}(2026{\natexlab{a}})\citenamefont {Yang}, \citenamefont {Zhang},\
+  {et~al.}(2025{\natexlab{b}})\citenamefont {Yang}, \citenamefont {Zhang},\
   and\ \citenamefont {Wei}}]{yang2026qrann}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
   {Yang}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Zhang}},\ and\
   \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
   {title} {\bibinfo {title} {A quantum residual attention neural network for
-  high-precision material property prediction}} (\bibinfo {year}
-  {2026}{\natexlab{a}}),\ \bibinfo {note} {unpublished manuscript}\BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Yang}\ \emph
-  {et~al.}(2026{\natexlab{b}})\citenamefont {Yang}, \citenamefont {Feng},\ and\
-  \citenamefont {Wei}}]{yang2026global}%
+  high-precision material property prediction},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Quantum Information Processing}\ }\textbf
+  {\bibinfo {volume} {24}},\ \bibinfo {pages} {53} (\bibinfo {year}
+  {2025}{\natexlab{b}})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph {et~al.}(2026)\citenamefont {Yang},
+  \citenamefont {Feng},\ and\ \citenamefont {Wei}}]{yang2026global}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
   {Yang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Feng}},\ and\
   \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
   {title} {\bibinfo {title} {Global quantum phase estimation via hybrid
-  quantum--classical learning}} (\bibinfo {year} {2026}{\natexlab{b}}),\
-  \bibinfo {note} {unpublished manuscript}\BibitemShut {NoStop}%
+  quantum--classical learning},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+   {journal} {arXiv preprint arXiv:2605.25049}\ } (\bibinfo {year}
+  {2026})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Huang}\ \emph {et~al.}(2020)\citenamefont {Huang},
   \citenamefont {Kueng},\ and\ \citenamefont {Preskill}}]{huang2020predicting}%
   \BibitemOpen
