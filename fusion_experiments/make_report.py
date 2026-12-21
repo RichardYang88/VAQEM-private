@@ -245,7 +245,7 @@ def fig_rmse_panels(rep, path):
                      f"   S={rep[arm].get('shots', '')}", fontsize=9)
         ax.grid(axis="x", alpha=0.25, lw=0.5)
         ax.tick_params(axis="x", labelsize=7.5)
-    fig.suptitle("Fusion PoC -- finite-shot RMSE by method "
+    fig.suptitle("Finite-shot RMSE by method "
                  "(bar labels: gain vs unmitigated)", fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(path, dpi=170)
@@ -264,7 +264,7 @@ def fig_gain_heat(rep, path):
             if m in res and res[m].get("rmse") and base:
                 M[i, j] = base / res[m]["rmse"]
     fig, ax = plt.subplots(figsize=(8.6, 0.42 * len(methods) + 2.2))
-    cmap = plt.get_cmap("RdYlGn").copy()
+    cmap = plt.get_cmap("RdBu_r").copy()
     cmap.set_bad("#eceff1")
     vmax = max(8.0, float(np.nanmax(M)) * 1.05)
     norm = TwoSlopeNorm(vmin=0.25, vcenter=1.0, vmax=vmax)
@@ -284,7 +284,7 @@ def fig_gain_heat(rep, path):
             if np.isfinite(M[i, j]):
                 ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center",
                         fontsize=7.6,
-                        color="black" if M[i, j] > 0.6 else "white")
+                        color="black" if 0.55 < M[i, j] < 4.0 else "white")
             else:
                 ax.text(j, i, "\u2014", ha="center", va="center",
                         fontsize=8.0, color="#78909c")
@@ -470,7 +470,7 @@ def fig_qrann_case(rep, path):
 
 
 def fig_aeqip_eps(rep, path):
-    """eps-surrogate quality: TV(eps) scan + fitted eps vs first-principle
+    """eps-surrogate quality: TV(eps) scan + fitted eps vs first-principles
     predictions.  Costs ~3 exact-dm probes (~40 s)."""
     arm = rep.get("aeqip", {})
     h = int(arm.get("h", 3))
@@ -503,7 +503,7 @@ def fig_aeqip_eps(rep, path):
                  "(dotted: held-out probes, same eps)", fontsize=9.5)
     ax.legend(fontsize=8)
     ax.grid(alpha=0.25, lw=0.5)
-    # (b) eps_fit vs p with first-principle predictions
+    # (b) eps_fit vs p with first-principles predictions
     ax = axes[1]
     ps = [3e-6, p_ref, 3e-5]
     fits = []
@@ -522,7 +522,7 @@ def fig_aeqip_eps(rep, path):
             color="#08519c", label="eps_fit (exact-dm probe)")
     ax.set_xlabel(r"per-gate depolarizing $p$  ($\times 10^{-5}$)")
     ax.set_ylabel("effective eps [%]")
-    ax.set_title("(b) fitted eps vs first-principle estimates\n"
+    ax.set_title("(b) fitted eps vs first-principles estimates\n"
                  "(oracle-register errors fold in only partially)",
                  fontsize=9.5)
     ax.legend(fontsize=8)

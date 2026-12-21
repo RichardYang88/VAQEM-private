@@ -127,13 +127,13 @@
   Computing and Engineering (QCE)}}}\ (\bibinfo {year} {2020})\ pp.\ \bibinfo
   {pages} {306--316}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bravyi}\ \emph {et~al.}(2021)\citenamefont {Bravyi},
-  \citenamefont {Sheldon}, \citenamefont {Kandala}, \citenamefont {Mckay},\
+  \citenamefont {Sheldon}, \citenamefont {Kandala}, \citenamefont {McKay},\
   and\ \citenamefont {Gambetta}}]{bravyi2021mitigating}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
   {Bravyi}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Sheldon}},
   \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kandala}}, \bibinfo
-  {author} {\bibfnamefont {D.~C.}\ \bibnamefont {Mckay}},\ and\ \bibinfo
+  {author} {\bibfnamefont {D.~C.}\ \bibnamefont {McKay}},\ and\ \bibinfo
   {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Gambetta}},\ }\bibfield
   {title} {\bibinfo {title} {Mitigating measurement errors in multiqubit
   experiments},\ }\href {https://doi.org/10.1103/PhysRevA.103.042605}
@@ -205,12 +205,8 @@
 \bibitem [{\citenamefont {Zhong}\ \emph {et~al.}(2020)\citenamefont {Zhong},
   \citenamefont {Wang}, \citenamefont {Deng}, \citenamefont {Chen},
   \citenamefont {Peng}, \citenamefont {Luo}, \citenamefont {Qin}, \citenamefont
-  {Wu}, \citenamefont {Ding}, \citenamefont {Hu}, \citenamefont {Hu},
-  \citenamefont {Yang}, \citenamefont {Zhang}, \citenamefont {Li},
-  \citenamefont {Li}, \citenamefont {Jiang}, \citenamefont {Gan}, \citenamefont
-  {Yang}, \citenamefont {You}, \citenamefont {Wang}, \citenamefont {Li},
-  \citenamefont {Liu}, \citenamefont {Lu},\ and\ \citenamefont
-  {Pan}}]{zhong2020quantum}%
+  {Wu}, \citenamefont {Ding}, \citenamefont {Hu} \emph
+  {et~al.}}]{zhong2020quantum}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-S.}\ \bibnamefont
   {Zhong}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Wang}},
@@ -220,23 +216,11 @@
   {\bibfnamefont {Y.-H.}\ \bibnamefont {Luo}}, \bibinfo {author} {\bibfnamefont
   {J.}~\bibnamefont {Qin}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
   {Wu}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Ding}}, \bibinfo
-  {author} {\bibfnamefont {Y.}~\bibnamefont {Hu}}, \bibinfo {author}
-  {\bibfnamefont {P.}~\bibnamefont {Hu}}, \bibinfo {author} {\bibfnamefont
-  {X.-Y.}\ \bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont {W.-J.}\
-  \bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
-  {Li}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Li}}, \bibinfo
-  {author} {\bibfnamefont {X.}~\bibnamefont {Jiang}}, \bibinfo {author}
-  {\bibfnamefont {L.}~\bibnamefont {Gan}}, \bibinfo {author} {\bibfnamefont
-  {G.}~\bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
-  {You}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Wang}}, \bibinfo
-  {author} {\bibfnamefont {L.}~\bibnamefont {Li}}, \bibinfo {author}
-  {\bibfnamefont {N.-L.}\ \bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
-  {C.-Y.}\ \bibnamefont {Lu}},\ and\ \bibinfo {author} {\bibfnamefont {J.-W.}\
-  \bibnamefont {Pan}},\ }\bibfield  {title} {\bibinfo {title} {Quantum
-  computational advantage using photons},\ }\href
-  {https://doi.org/10.1126/science.abe8770} {\bibfield  {journal} {\bibinfo
-  {journal} {Science}\ }\textbf {\bibinfo {volume} {370}},\ \bibinfo {pages}
-  {1460} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Hu}}, \emph {et~al.},\ }\bibfield
+  {title} {\bibinfo {title} {Quantum computational advantage using photons},\
+  }\href {https://doi.org/10.1126/science.abe8770} {\bibfield  {journal}
+  {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume} {370}},\ \bibinfo
+  {pages} {1460} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kim}\ \emph {et~al.}(2023)\citenamefont {Kim},
   \citenamefont {Eddins}, \citenamefont {Anand}, \citenamefont {Wei},
   \citenamefont {van~den Berg}, \citenamefont {Rosenblatt}, \citenamefont
@@ -547,19 +531,19 @@
   \bibinfo {address} {Cambridge},\ \bibinfo {year} {2010})\BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Kjaergaard}\ \emph {et~al.}(2020)\citenamefont
-  {Kjaergaard}, \citenamefont {Schwartz}, \citenamefont {Braumuller},
+  {Kjaergaard}, \citenamefont {Schwartz}, \citenamefont {Braum\"uller},
   \citenamefont {Krantz}, \citenamefont {Wang}, \citenamefont {Gustavsson},\
   and\ \citenamefont {Oliver}}]{kjaergaard2020superconducting}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
   {Kjaergaard}}, \bibinfo {author} {\bibfnamefont {M.~E.}\ \bibnamefont
   {Schwartz}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
-  {Braumuller}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Krantz}},
-  \bibinfo {author} {\bibfnamefont {J.~I.-J.}\ \bibnamefont {Wang}}, \bibinfo
-  {author} {\bibfnamefont {S.}~\bibnamefont {Gustavsson}},\ and\ \bibinfo
-  {author} {\bibfnamefont {W.~D.}\ \bibnamefont {Oliver}},\ }\bibfield  {title}
-  {\bibinfo {title} {Superconducting qubits: Current state of play},\ }\href
-  {https://doi.org/10.1146/annurev-conmatphys-031119-050605} {\bibfield
+  {Braum\"uller}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Krantz}}, \bibinfo {author} {\bibfnamefont {J.~I.-J.}\ \bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Gustavsson}},\ and\
+  \bibinfo {author} {\bibfnamefont {W.~D.}\ \bibnamefont {Oliver}},\ }\bibfield
+   {title} {\bibinfo {title} {Superconducting qubits: Current state of play},\
+  }\href {https://doi.org/10.1146/annurev-conmatphys-031119-050605} {\bibfield
   {journal} {\bibinfo  {journal} {Annual Review of Condensed Matter Physics}\
   }\textbf {\bibinfo {volume} {11}},\ \bibinfo {pages} {369} (\bibinfo {year}
   {2020})}\BibitemShut {NoStop}%
