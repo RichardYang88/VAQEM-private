@@ -1,0 +1,44 @@
+hardware reference: {'r_obs_y': -0.387, 'sign_agree': 0.625, 'tv1_vs_exact_max': 0.543, 'tv1_vs_exact_mean': 0.271, 'obs_mean_abs': 0.178}
+=== coherent over-rotation only (p_gate=0, q=0), statevector ===
+eps=-0.40  resid_mean=0.310 resid_max=0.403  r=0.999 sign=0.62  |obs|=0.942
+eps=-0.35  resid_mean=0.298 resid_max=0.414  r=0.999 sign=0.62  |obs|=0.865
+eps=-0.30  resid_mean=0.292 resid_max=0.422  r=1.000 sign=0.75  |obs|=0.817
+eps=-0.25  resid_mean=0.287 resid_max=0.429  r=1.000 sign=1.00  |obs|=0.854
+eps=-0.20  resid_mean=0.282 resid_max=0.432  r=1.000 sign=1.00  |obs|=0.922
+eps=-0.15  resid_mean=0.275 resid_max=0.430  r=1.000 sign=1.00  |obs|=0.976
+eps=-0.10  resid_mean=0.276 resid_max=0.472  r=1.000 sign=1.00  |obs|=1.010
+eps=-0.05  resid_mean=0.277 resid_max=0.512  r=0.999 sign=1.00  |obs|=1.017
+eps=-0.00  resid_mean=0.271 resid_max=0.543  r=0.998 sign=1.00  |obs|=0.995
+eps=+0.05  resid_mean=0.259 resid_max=0.565  r=0.996 sign=1.00  |obs|=0.940
+eps=+0.10  resid_mean=0.241 resid_max=0.575  r=0.990 sign=1.00  |obs|=0.854
+eps=+0.15  resid_mean=0.228 resid_max=0.572  r=0.976 sign=1.00  |obs|=0.740
+eps=+0.20  resid_mean=0.215 resid_max=0.555  r=0.947 sign=1.00  |obs|=0.603
+eps=+0.25  resid_mean=0.206 resid_max=0.526  r=0.885 sign=1.00  |obs|=0.451
+eps=+0.30  resid_mean=0.200 resid_max=0.487  r=0.745 sign=1.00  |obs|=0.294
+eps=+0.35  resid_mean=0.198 resid_max=0.440  r=0.440 sign=0.50  |obs|=0.183
+eps=+0.40  resid_mean=0.207 resid_max=0.390  r=-0.074 sign=0.25  |obs|=0.169
+
+best coherent-only scan: eps=+0.35 resid_mean=0.198
+
+=== fit (eps_x, eps_w) coherent only ===
+coherent fit: {'resid_tv_mean': 0.1691, 'resid_tv_max': 0.4565, 'tv1_vs_exact_max': 0.2579, 'r_obs_y': 0.988, 'sign_agree': 1.0, 'obs_mean_abs': 0.4064, 'eps_x': -0.6, 'eps_w': 0.0729, 'p_gate': 0.0, 'q': 0.0, 'fit_success': True, 'shot_floor_mean': 0.021}
+
+=== fit (eps_x, eps_w, p_gate, q) coherent+depol+readout ===
+full fit: {'resid_tv_mean': 0.168, 'resid_tv_max': 0.4504, 'tv1_vs_exact_max': 0.2749, 'r_obs_y': 0.988, 'sign_agree': 1.0, 'obs_mean_abs': 0.2841, 'eps_x': -0.6, 'eps_w': 0.1055, 'p_gate': 0.0, 'q': 0.0651, 'fit_success': True, 'shot_floor_mean': 0.0211}
+=== amplitude damping (T1) scan, p_dep=0.02, q=0.02 ===
+gamma=0.00  resid_mean=0.208 r=0.999  sign=1.00 TVexact=0.253
+gamma=0.05  resid_mean=0.239 r=0.998  sign=1.00 TVexact=0.366
+gamma=0.10  resid_mean=0.272 r=0.992  sign=0.62 TVexact=0.432
+gamma=0.15  resid_mean=0.299 r=0.981  sign=0.62 TVexact=0.474
+gamma=0.20  resid_mean=0.323 r=0.959  sign=0.62 TVexact=0.504
+gamma=0.25  resid_mean=0.348 r=0.923  sign=0.62 TVexact=0.528
+gamma=0.30  resid_mean=0.377 r=0.863  sign=0.62 TVexact=0.548
+
+=== fit rich (p_dep, gamma, lam, q0, q1) ===
+rich fit: {'resid_tv_mean': 0.2037, 'resid_tv_max': 0.4154, 'tv1_vs_exact_max': 0.2906, 'r_obs_y': 0.9993, 'sign_agree': 1.0, 'obs_mean_abs': 0.3204, 'eps_x': 0.0, 'eps_w': 0.0, 'p_dep': 0.02, 'gamma': 0.0, 'lam': 0.0, 'q0': 0.0707, 'q1': 0.08, 'fit_success': True, 'shot_floor_mean': 0.0212}
+
+=== fit rich + coherent (eps_x, eps_w, p_dep, gamma, lam, q0, q1) ===
+rich+coherent fit: {'resid_tv_mean': 0.1642, 'resid_tv_max': 0.4557, 'tv1_vs_exact_max': 0.2671, 'r_obs_y': 0.988, 'sign_agree': 1.0, 'obs_mean_abs': 0.329, 'eps_x': -0.6, 'eps_w': 0.0885, 'p_dep': 0.0, 'gamma': 0.0, 'lam': 0.0, 'q0': 0.0, 'q1': 0.08, 'fit_success': True, 'shot_floor_mean': 0.0211}
+
+wrote /home/yqc/github/VAQEM/fusion_experiments/results/revision/p2_extended.json
+EXIT=0

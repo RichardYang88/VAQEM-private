@@ -43,6 +43,12 @@ python3 make_report.py --with-dm       # also the exact-dm eps-quality figure
 # 3. Build the manuscript (apsrev4-2.bst must be on BSTINPUTS).
 cd paper
 pdflatex main_refined && bibtex main_refined && pdflatex main_refined && pdflatex main_refined
+cd ..
+
+# 4. P2 noise-family diagnostics on the current hardware run (zero quota;
+#    reads results/hw_qrann_raw.json + hw_qrann_circuits.json).  Run in order:
+python3 p2_diagnostics.py                            # -> revision/p2_diagnostics.json
+python3 results/revision/p2_extended.py --fit --rich # -> revision/p2_extended.json
 ```
 
 ## Data index (`results/`)
@@ -51,10 +57,19 @@ pdflatex main_refined && bibtex main_refined && pdflatex main_refined && pdflate
   per-method RMSE/MAE (per-row MAE included), noise settings and shot budgets.
 - `fusion_poc_seed{0..3}/` — four-seed replication of the protocol.
 - `scan/` — strength-matched simulator family scan (`ana_*.json`).
-- `hw_qrann*.json`, `hw_rep/` — hardware runs, key-map calibration and bootstrap.
+- `hw_qrann_raw.json` — current hardware submission (WK_C180_3, 2026-12-15,
+  36 circuits, 1024 shots); `hw_qrann.json` analysed; `hw_qrann_circuits.json`
+  frozen circuit package; `hw_rep/` five-submission replication (WK_C180_2).
 - `hw_depth_scan*.json`, `exp_depth_scan.json`, `depth_scan_*.json` — depth scans.
 - `qrann_ref/` — verified QRANN reference model and equivalence checks.
-- `revision/` — sensitivity sweeps (calibration size, iteration count).
+- `revision/` — sensitivity sweeps (calibration size, iteration count);
+  `hw_bootstrap.json` (P0 paired count-bootstrap, B=2000, seed 10000);
+  `hw_replication.json` (P1); `p2_diagnostics.json` + `p2_extended.json`
+  (P2 noise-family membership and extended-family fits, current WK_C180_3 run).
+- `*_WKC180_2.json` — archived artifacts of the earlier 2026-10-25 WK_C180_2
+  submission (`hw_qrann_raw_WKC180_2.json`, `hw_bootstrap_WKC180_2.json`,
+  `p2_diagnostics_WKC180_2.json`, `p2_extended_WKC180_2.json`), kept for
+  provenance; the manuscript quotes the current WK_C180_3 run.
 
 ## License
 

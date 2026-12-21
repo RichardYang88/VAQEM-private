@@ -1,0 +1,16 @@
+p=0.02  q=0.05  TV1=0.274 r=0.999 resid(mean/max)=0.205/0.421 floor=0.035
+p=0.03  q=0.05  TV1=0.325 r=0.998 resid(mean/max)=0.205/0.418 floor=0.036
+p=0.04  q=0.05  TV1=0.359 r=0.997 resid(mean/max)=0.207/0.419 floor=0.035
+p=0.05  q=0.05  TV1=0.382 r=0.995 resid(mean/max)=0.208/0.420 floor=0.036
+p=0.06  q=0.05  TV1=0.396 r=0.993 resid(mean/max)=0.210/0.421 floor=0.036
+p=0.08  q=0.05  TV1=0.413 r=0.989 resid(mean/max)=0.212/0.421 floor=0.035
+p=0.05  q=0.02  TV1=0.376 r=0.995 resid(mean/max)=0.208/0.420 floor=0.035
+p=0.08  q=0.02  TV1=0.411 r=0.989 resid(mean/max)=0.212/0.421 floor=0.036
+p=0.12  q=0.02  TV1=0.422 r=0.983 resid(mean/max)=0.213/0.422 floor=0.035
+p=0.04  q=0.02  TV1=0.350 r=0.997 resid(mean/max)=0.207/0.419 floor=0.036
+p=0.06  q=0.02  TV1=0.392 r=0.993 resid(mean/max)=0.210/0.421 floor=0.036
+p=0.1   q=0.02  TV1=0.419 r=0.986 resid(mean/max)=0.213/0.422 floor=0.036
+
+best family fit: p=0.03 q=0.05 resid_mean=0.205 (shot floor 0.036 max-row / 0.021 mean-row)
+hardware: TV1max=0.543 TV1mean=0.271 r=-0.387 fold_ratio=2.267
+wrote /home/yqc/github/VAQEM/fusion_experiments/results/revision/p2_diagnostics.json

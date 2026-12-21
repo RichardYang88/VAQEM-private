@@ -21,6 +21,7 @@ Output: results/revision/p2_diagnostics.json
 """
 import json
 import os
+import time
 
 import numpy as np
 
@@ -98,7 +99,14 @@ def main():
           "r_obs_y": float(np.corrcoef(hw1 @ qr.OBS_COEF, y)[0, 1]),
           "fold_ratio": float(np.mean(np.abs(sci["pm"][3] @ qr.OBS_COEF))
                               / np.mean(np.abs(hw1 @ qr.OBS_COEF)))}
-    out = {"grid": rows, "best_fit_by_resid": best, "hardware": hw,
+    rmeta = raw.get("meta", {})
+    out = {"meta": {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                                 time.gmtime()),
+                    "script": "p2_diagnostics.py",
+                    "raw": os.path.relpath(hb.RAW, HERE),
+                    "backend": rmeta.get("backend"),
+                    "submitted_utc": rmeta.get("submitted_utc")},
+           "grid": rows, "best_fit_by_resid": best, "hardware": hw,
            "hardware_bootstrap": (boot["summary"] if boot else None),
            "conclusion_rule": "family membership requires residual TV "
                               "comparable to the shot-noise floor"}

@@ -4,10 +4,10 @@ RICHER noise family than the two-parameter (p_gate, q_read) depolarizing +
 readout family used by the zero-quota scan (p2_diagnostics.py)?
 
 Motivation.  The two-parameter (p_gate, q_read) family leaves a best residual
-TV of 0.228 against the hardware fold-1 distributions -- ~11x the multinomial
-shot-noise floor (0.021 mean-row at S=1024) -- so the device channel is outside
-that family.  The hardware also degrades the model orientation (r(obs,y)=0.597
-vs 0.998 noiseless; sign agreement 5/8) while keeping a large TV (mean 0.268);
+TV far above the multinomial shot-noise floor (current-run numbers are read
+from p2_diagnostics.json, which must be regenerated first whenever the
+hardware raw counts change), so the device channel is outside that family.
+The hardware also degrades the model orientation while keeping a large TV;
 any successful richer model must reproduce BOTH.  This script refits the SAME
 8 held-out hardware fold-1 distributions with extended families (coherent
 gate over-rotation, T1 amplitude damping, T2 phase damping, asymmetric
@@ -30,6 +30,7 @@ import argparse
 import json
 import os
 import sys
+import time
 
 import numpy as np
 
@@ -252,9 +253,24 @@ def main():
               "tv1_vs_exact_mean": float(row_tv(hw1, p_exact).mean()),
               "obs_mean_abs": float(np.mean(np.abs(hw_obs)))}
     print("hardware reference:", {k: round(v, 3) for k, v in hw_ref.items()})
-    out = {"hardware_reference": hw_ref,
-           "baseline_p2_best_resid_mean": 0.228,
-           "shot_floor_mean_tv": 0.021}
+    p2_path = os.path.join(HERE, "p2_diagnostics.json")
+    if not os.path.exists(p2_path):
+        raise FileNotFoundError(
+            f"{p2_path} missing -- run p2_diagnostics.py first so the "
+            "baseline/floor reference matches the current hardware run")
+    p2_best = json.load(open(p2_path))["best_fit_by_resid"]
+    rmeta = json.load(open(hb.RAW)).get("meta", {})
+    out = {"meta": {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                                 time.gmtime()),
+                    "script": "p2_extended.py",
+                    "args": {"fit": bool(args.fit), "rich": bool(args.rich)},
+                    "raw": os.path.relpath(hb.RAW, HERE),
+                    "backend": rmeta.get("backend"),
+                    "submitted_utc": rmeta.get("submitted_utc")},
+           "hardware_reference": hw_ref,
+           "baseline_p2_best_resid_mean": float(p2_best["resid_tv_mean"]),
+           "baseline_p2_best_resid_max": float(p2_best["resid_tv_max"]),
+           "shot_floor_mean_tv": float(p2_best["shot_floor_mean_tv"])}
 
     scan = scan_coherent(X, W, y, p_exact, hw1)
     out["coherent_scan"] = scan

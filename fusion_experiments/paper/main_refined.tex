@@ -675,8 +675,8 @@ kernel than the science chunk
 (Appendix~\ref{app:diag}).  The negative result is therefore not an artifact
 of cross-device or cross-session calibration: even same-chip, same-submission
 calibration leaves the calibration \emph{family} mismatched to the device
-channel---the best depolarizing-plus-flip fit leaves an
-$18\times$-shot-noise residual with directional bin bias and inverted row
+channel---the best depolarizing-plus-flip fit leaves a
+${\sim}10\times$-shot-noise residual with directional bin bias and inverted row
 orientation.  The failure is attributed to noise-model misspecification,
 with the measured calibration-to-science drift a secondary, quantified
 contributor.
@@ -796,7 +796,7 @@ prediction's magnitude---outside the symmetric
 depolarizing-plus-flip family.
 \item \emph{No calibration-family member fits the device, and calibration
 drifts.}  The best of 12 $(p,q)$ grid points leaves a mean-row residual
-$\tv=0.371$, $18\times$ the shot-noise floor; richer families fit no better
+$\tv=0.205$, ${\sim}10\times$ the shot-noise floor; richer families fit no better
 (Appendix~\ref{app:diag}).  Meanwhile the
 calibration chunk's mean-row deviation ($0.389$) exceeds the science chunk's
 ($0.271$) by ${\sim}6$--$7\times$ the per-chunk CI width, so maps trained on
@@ -1259,9 +1259,9 @@ width ($0.020$ and $0.017$) and about $6\times$ the multinomial shot-noise
 floor ($0.021$).
 \item \emph{Family fit.}  A 12-point $(p,q)$ grid (nine scan points plus three
 extras) fitted row by row to the fold-1 hardware distributions on the 8
-science rows gives a best fit ($p{=}0.02$, $q{=}0.05$) with mean-row residual
-$\tv=0.371$ (max-row $0.568$), $18\times$ the shot-noise floor at $S{=}1024$
-($0.021$ mean-row, $0.035$ max-row); the family preserves orientation
+science rows gives a best fit ($p{=}0.03$, $q{=}0.05$) with mean-row residual
+$\tv=0.205$ (max-row $0.418$), ${\sim}10\times$ the shot-noise floor at $S{=}1024$
+($0.021$ mean-row, $0.036$ max-row); the family preserves orientation
 ($r>0.98$) even at strongest distortion.  Refitting with coherent gate
 over-rotation, $T_1$ amplitude damping, $T_2$ phase damping and asymmetric
 readout gives a comparable best mean-row residual with the optimal relaxation

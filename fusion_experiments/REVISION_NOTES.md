@@ -103,6 +103,22 @@ hardware replication package.
   negative result is robust to these richer physically motivated families —
   not an artifact of the narrow two-parameter scan.
 
+  **[2026-12-22 addendum — current-run regeneration.]**  The P2/Path-1 numbers
+  above (0.228, 0.228→0.203, r=0.597) are from the earlier 2026-10-25 WK_C180_2
+  submission.  The manuscript now uses the 2026-12-15 WK_C180_3 run
+  (`results/hw_qrann_raw.json`); `p2_diagnostics.py` and
+  `results/revision/p2_extended.py --fit --rich` were re-run on it (zero quota)
+  and the outputs archived as `results/revision/p2_diagnostics.json` /
+  `p2_extended.json` (now carrying a `meta` provenance block).  Current-run best
+  two-parameter fit: (p=0.03, q=0.05), mean-row residual TV 0.205 (max-row
+  0.418), ~10× the shot floor (0.021 mean / 0.036 max); `rich_fit` 0.204 with
+  T1/T2 rates → 0.  The earlier WK_C180_2 outputs are kept as
+  `p2_*_WKC180_2.json`, and the genuine WK_C180_2 raw restored to
+  `hw_qrann_raw_WKC180_2.json` (the previous file of that name was a mislabeled
+  byte-copy of the current raw).  The manuscript's former 0.371/0.568/18×
+  family-fit figures were unsupported by any artifact and have been corrected
+  to the current-run values (see `review_report.md` §J).
+
 ## 3. Reviewer-response notes (point-by-point)
 
 - **"No uncertainty quantification."**  Added paired Holm–Wilcoxon (simulator)
