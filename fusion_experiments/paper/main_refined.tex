@@ -108,8 +108,8 @@ Second, the distribution carries redundant noise information: a map
 $f_\omega:\Lambda\bm p\mapsto\bm p$ learned on calibration probes can undo
 distortions invisible to scalar extrapolation.  This is the premise of
 distribution-level variational error mitigation
-(D-VAQEM)~\cite{yang2026dvaqem}, demonstrated there for learned quantum
-metrology.
+(D-VAQEM), demonstrated for learned quantum metrology in our recent work
+(Q.~Yang and L.~Wei, unpublished data, 2026).
 
 Three questions remain open.  (i) Does the distribution-level advantage
 persist across model families with different readout structures
@@ -128,7 +128,7 @@ amplitude-estimation circuit, GQAE), the quantum
 residual-attention neural network (QRANN) of Ref.~\cite{yang2026qrann}
 ($K{=}4$), and the variational quantum--classical neural-network
 interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} as used in
-Ref.~\cite{yang2026dvaqem} ($K{=}5$ excitation sectors).  For (iii), a
+our D-VAQEM work ($K{=}5$ excitation sectors).  For (iii), a
 bit-exact QRANN re-implementation (circuit, dataset, observable, few-shot
 recipe) is validated against the original software stack to machine
 precision (Sec.~\ref{sec:qrann}).  Every noisy root-mean-square error (RMSE)
@@ -194,7 +194,7 @@ weights~\cite{richardson1911} or a linear
 (polynomial degree-1) fit.
 
 \paragraph{Distribution level.}
-D-VAQEM~\cite{yang2026dvaqem} learns a parametric map $f_\omega$ from noisy to
+D-VAQEM learns a parametric map $f_\omega$ from noisy to
 clean distributions on calibration probes $\{\bm x_j\}$ with noiseless
 references $\bm p^*(\bm x_j)$,
 \begin{equation}
@@ -285,13 +285,18 @@ $\epsilon_{\rm fit}{=}0.241$ (total-variation (trace-distance)
 residual~\cite{nielsen2010quantum}
 $\tv=4.7\times10^{-2}$, Fig.~\ref{fig:aeqip_eps}(a)), whereas estimates from 
 gate counts, $1-(1-p)^G=0.296$ and the coherence-product bound
-$0.322$, overestimate it because errors on the unmeasured oracle register fold
+$0.322$, overestimate it (Fig.~\ref{fig:aeqip_eps}(b)) because errors on the unmeasured oracle register fold
 into the readout marginal only partially.  Held-out probes confirm a single
 $\epsilon$ for all $s$ (residuals $3.7$--$7.5\times10^{-2}$); the analytic
 configurations (i)--(ii), by contrast, use the kernel as ground truth.
 Configuration (iii) is therefore a \emph{deliberately misspecified}
 model-based setting: model-based methods face a surrogate kernel while
 learned maps fit the channel from probes.
+Fig.~\ref{fig:aeqip_ident}(c) completes the arm's structure: while panels
+(a)--(b) verify the noiseless loading and kernel, the frozen noiseless decoder
+reproduces the identity on clean probes but is systematically biased on noisy
+ones (shown at $\epsilon{=}0.25$, $q{=}0.03$)---the bias that mitigation must
+remove.
 
 \begin{figure*}[!t]
 \includegraphics[width=0.97\textwidth]{figures/fig_aeqip_ident.png}
@@ -384,7 +389,11 @@ accuracy on the original 224-row test set is $R^2{=}0.9873$, RMSE $0.1172$, and
 on the 13 protocol rows RMSE $0.1385$, MAE $0.0985$, max absolute error (AE)
 $0.3146$---the
 floor against which every mitigated number in this arm is scored
-(Fig.~\ref{fig:qrann_case}(a)).  Noise is exact density-matrix per-gate
+(Fig.~\ref{fig:qrann_case}(a)).  Fig.~\ref{fig:qrann_case}(b) shows the clean
+four-bin distribution of the measured pair across these probes---the input that
+noise displaces (Fig.~\ref{fig:qrann_case}(c), strong-noise case) and that
+folding contracts at the observable level (Fig.~\ref{fig:qrann_case}(d)); the
+latter two panels are analyzed in Sec.~\ref{sec:res_qrann}.  Noise is exact density-matrix per-gate
 depolarizing ($p{=}0.01$, ``mild''; $p{=}0.03$, ``strong'') plus an analytic
 two-bit readout flip ($q{=}0.02$ / $0.05$); folding uses $\lambda\in\{1,3,5\}$.
 The noise model and probe-grid sizes are ours: Ref.~\cite{yang2026qrann}
@@ -409,8 +418,8 @@ a noise removal.}
 \label{sec:vqcnni}
 
 The VQ-CNNI arm is the five-qubit ($N{+}1$, $N{=}4$) hybrid
-interferometer of Ref.~\cite{yang2026global} in the D-VAQEM
-setting~\cite{yang2026dvaqem}: the circuit emits excitation-sector statistics
+interferometer of Ref.~\cite{yang2026global} in our D-VAQEM
+setting: the circuit emits excitation-sector statistics
 $p(m\mid\phi)$ over $K{=}5$ sectors and a noiselessly trained neural decoder
 inverts them to $\phi\in[-\pi,\pi)$.  We use the original D-VAQEM exact
 simulator with depolarizing $p{=}0.01$ and readout flip $q{=}0.02$, and extend
@@ -421,9 +430,12 @@ the D-VAQEM result with the observable-level and MLE controls.
 \subsection{Headline: unmitigated versus best method}
 \label{sec:headline}
 
-Table~\ref{tab:summary} and Figs.~\ref{fig:rmse_panels}--\ref{fig:heat}
+Table~\ref{tab:summary} and Figs.~\ref{fig:rmse_panels} and~\ref{fig:heat}
 summarize all six simulated configurations (reference run; seed replication
-and paired tests in Appendix~\ref{app:stats}).  First, every configuration
+and paired tests in Appendix~\ref{app:stats}): Fig.~\ref{fig:rmse_panels}
+reports the finite-shot RMSE of every method on a log scale with gain labels,
+and Fig.~\ref{fig:heat} collects the same gains as a method-by-configuration
+heatmap.  First, every configuration
 admits a mitigation with gain $\ge 2$, and the best method is
 configuration-dependent (Sec.~\ref{sec:synthesis}).  Second, gains grow with
 noise strength
@@ -494,10 +506,10 @@ with the exactly known flip kernel recovers little ($1.13$-fold,
 $1.07$-fold): the dominant error is gate depolarizing, which acts before
 readout.  Folding+ZNE reaches only $1.55$-fold (Richardson) and $1.36$-fold
 (linear) in the mild case and $1.23$-fold/$1.02$-fold in the strong case.
-The mechanism (Fig.~\ref{fig:qrann_case}): the noisy four-bin distribution is
-displaced by up to $\tv=0.308$ (panel (c)), but folding contracts the
+The mechanism: the noisy four-bin distribution is
+displaced by up to $\tv=0.308$ (Fig.~\ref{fig:qrann_case}(c)), but folding contracts the
 \emph{observable} $2Z_2Z_3$ monotonically toward zero while the readout
-flip---a classical post-rotation channel---is fold-invariant (panel (d)).
+flip---a classical post-rotation channel---is fold-invariant (Fig.~\ref{fig:qrann_case}(d)).
 The extrapolation therefore fits a shrinking, nearly linear curve whose
 intercept is dominated by the $S{=}1024$ sampling noise of the folded
 circuits, which Richardson weights then amplify.  The distribution-level
@@ -535,14 +547,18 @@ inversion, sets the ceiling of model-based mitigation}.
 \label{sec:res_vqcnni}
 
 Under $p{=}0.01$, $q{=}0.02$ the unmitigated wrapped RMSE is $0.5133$ rad
-(median SWPE $-10.7$ dB).  The learned distribution-level maps and decoder
+(median SWPE $-10.7$ dB).  Fig.~\ref{fig:vqcnni_case}(a) shows the clean sector
+probabilities $p(m\mid\phi)$ that the frozen decoder inverts, and
+Fig.~\ref{fig:vqcnni_case}(b) the same probes under the noise channel: the
+displaced sector statistics are the input every mitigator receives.  The learned distribution-level maps and decoder
 retraining collapse the error by $7.2$--$8.4$-fold (retrain $0.0608$,
 linear-mse $0.0640$, mlp-ce $0.0664$, linear-ce $0.0715$; median SWPE down to
-$-27.7$ dB), reproducing the D-VAQEM finding~\cite{yang2026dvaqem} inside the
+$-27.7$ dB), reproducing our earlier D-VAQEM finding inside the
 unified finite-shot harness.  Observable-level calibrated readout inversion
 is close behind ($0.0643$, $8.0$-fold; inversion with the known fitted kernel
-$6.4$-fold), while folding+ZNE reaches only $2.92$-fold
-(Fig.~\ref{fig:vqcnni_case}).  Here the decoder is a flexible network and the
+$6.4$-fold), while folding+ZNE reaches only $2.92$-fold;
+Fig.~\ref{fig:vqcnni_case}(c) compares all methods on the wrap-robust median
+SWPE.  Here the decoder is a flexible network and the
 calibration set is informative, so retraining slightly edges out the frozen
 maps---the mirror image of the QRANN arm, where the frozen decoder is the
 verified observable itself.  This edge is fragile to the calibration-set

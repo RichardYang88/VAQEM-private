@@ -200,3 +200,9 @@ cd paper && pdflatex -interaction=nonstopmode main.tex >/dev/null \
 - Hardware conclusion is structural (channel outside the scanned family AND
   richer coherent/relaxation/readout families), not a claim that any mitigator
   recovers the noiseless floor on this device.
+- The D-VAQEM method paper (companion, under review at Advanced Quantum
+  Technologies, no preprint) is NOT in the reference list.  Per APS/PRA practice
+  it is cited in-text at first mention as "(Q. Yang and L. Wei, unpublished data,
+  2026)" and thereafter as "our D-VAQEM work/setting/finding" (the VQ-CNNI arm
+  reproduces/extends that work).  Reference count 37→36; `yang2026qrann`
+  auto-renumbered [28]→[27].  See `review_report.md` §K.
