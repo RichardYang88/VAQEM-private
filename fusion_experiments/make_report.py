@@ -42,7 +42,7 @@ import vaqem_methods as vm     # noqa: E402
 
 ARM_ORDER = ["aeqip", "qrann", "vqcnni"]
 ARM_TITLE = {"aeqip": "AE-QIP inner product (K=8)",
-             "qrann": "QRANN alloy-property regression (K=4, authors' model)",
+             "qrann": "QRANN alloy-property regression (K=4)",
              "vqcnni": "VQ-CNNI phase estimation (N=4)"}
 METHOD_ORDER = ["none", "linv_known", "linv_known_readout", "linv_known_fit",
                 "linv_calib", "zne_richardson", "zne_poly1",
