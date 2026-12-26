@@ -990,33 +990,41 @@ and scale; within the QRANN family the benefit disappears between depths
 \section{Conclusion}
 \label{sec:conclusion}
 
-Treating the measurement distribution, rather than the scalar observable, as
-the object of error mitigation changes which tools work.  Across three model
-families with verified noiseless references, learned distribution-level maps
-improved nearly every simulated configuration (best-map gains $1.9$--$8.0$;
-individual variants dip below unity only at the weakest noise),
-folding+ZNE was structurally capped on distribution-valued readouts, and
-model-based MLE swung from best to harmful as its noise model went from
-exact to misspecified---gains measured against the bit-exact
-re-implementation's own error floor, not a surrogate.
+This work asked whether treating the measurement distribution---rather than
+the scalar observable---as the object of error mitigation changes which tools
+work, and whether that advantage survives contact with real hardware.  Under
+a single protocol across three model families with bit-exact noiseless
+references (including a nonvariational amplitude-estimation circuit), the
+simulated answer is yes: learned distribution-level maps improved nearly
+every configuration (best-map gains up to eight-fold; 54 of 55
+method-vs-baseline comparisons significant under Holm-adjusted paired
+tests), folding+ZNE was structurally capped on distribution-valued readouts,
+and model-based maximum likelihood proved sharp but brittle---best under an
+exact noise model, harmful once misspecified.  Because every gain is measured
+against the re-implementation's own error floor rather than a surrogate,
+these are genuine mitigation effects, not reference artifacts.
 
-On the superconducting QPU WK\_C180\_3 the same stack yielded a diagnosed
-negative result: at 5-qubit depths 38--107 no mitigator beat the unmitigated
-estimate, and a matched simulator scan located the failure boundary at
-$\tv_1^\ast\approx0.40$ within the depolarizing-plus-flip family while no
-family member fit the device distributions.  Shallower encodings re-enter
-the mitigable regime on the same chip: the two-qubit D-VAQEM scan gained
-$1.5$--$3.7$-fold at all six depths, and within the 5-qubit QRANN family the
-benefit disappeared between depths 17 and 27. On the studied device and depths, 
-the ceiling of mitigation appears to be set more by the structural fidelity
-between calibration and device noise than by the sophistication of the
-inversion.  These hardware conclusions are scoped to one device generation
-and single submissions per protocol: the count-bootstrap bounds shot noise
-and calibration-fit variability but not between-submission drift, and the
-shallow-regime margin shows no clean monotonic depth trend.  Hardware transfer
-calls for device-aware noise characterization, error suppression, or
-shallower encodings; the protocol, budget, scans and analysis stack are
-released so that the boundary can be re-probed on other devices.
+On the superconducting QPU the same stack yielded a diagnosed negative
+result: at the studied deep circuits no mitigator beat the unmitigated
+estimate, and matched simulations plus noise-family fits traced the failure
+to device noise outside the calibrated depolarizing-plus-flip family, beyond
+a mitigability boundary near total-variation distance $0.40$ that the device
+exceeds.  Shallower encodings re-enter the mitigable regime on the same
+chip---both a generic two-qubit control and the QRANN family, whose benefit
+vanishes between depths 17 and 27---showing that the safe operational depth
+depends on circuit structure and scale, not depth alone.  The unifying
+conclusion is that, on this hardware generation, the ceiling of mitigation
+is set more by the structural fidelity between calibration and device noise
+than by the sophistication of the inversion.
+
+These hardware conclusions are scoped to one device generation and single
+submissions per protocol: the count-bootstrap and paired tests bound shot
+noise and calibration-fit variability but not between-submission drift, and
+the shallow-regime margin shows no clean monotonic depth trend.  Hardware
+transfer therefore calls for device-matched noise characterization, error
+suppression, or shallower encodings rather than stronger inversion alone;
+the protocol, budgets, scans and analysis stack are released so that the
+mitigability boundary can be re-probed on other devices.
 
 \begin{acknowledgments}
 This work is partially supported by the National Key R\&D Program of China

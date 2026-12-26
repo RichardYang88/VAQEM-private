@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  26 DEC 2026 18:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  26 DEC 2026 19:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -405,19 +405,19 @@ Underfull \hbox (badness 1259) in paragraph at lines 893--893
  []
 
 [11]
-Underfull \hbox (badness 1097) in paragraph at lines 1036--1049
+Underfull \hbox (badness 1097) in paragraph at lines 1044--1057
 \OT1/cmr/m/n/10 lin-ear/MLP with ce/l2/mse loss), \OT1/cmtt/m/n/10 retrain[]dec
 oder\OT1/cmr/m/n/10 ,
  []
 
 [12]
-Underfull \hbox (badness 1152) in paragraph at lines 1157--1157
+Underfull \hbox (badness 1152) in paragraph at lines 1165--1165
 []\OT1/cmr/m/n/9 TABLE VII. Best distribution-level map gain (un-mit-i-gated/mi
 tigated RMSE) per con-fig-u-ra-tion and sam-pling seed;
  []
 
 
-Underfull \hbox (badness 1122) in paragraph at lines 1271--1274
+Underfull \hbox (badness 1122) in paragraph at lines 1279--1282
  \OT1/cmr/m/n/7 [1\OML/cmm/m/it/7 :\OT1/cmr/m/n/7 769\OML/cmm/m/it/7 ; \OT1/cmr
 /m/n/7 2\OML/cmm/m/it/7 :\OT1/cmr/m/n/7 973]$), ver-sus fam-ily fold ra-tios $0
 \OML/cmm/m/it/7 :\OT1/cmr/m/n/7 0007$--$0\OML/cmm/m/it/7 :\OT1/cmr/m/n/7 24$; Z
@@ -425,13 +425,13 @@ NE
  []
 
 
-Underfull \hbox (badness 3884) in paragraph at lines 1274--1280
+Underfull \hbox (badness 3884) in paragraph at lines 1282--1288
  []\OT1/cmr/m/it/7 Bin bias. \OT1/cmr/m/n/7 Fold-1 mean bin off-sets (hard-ware
  $\OMS/cmsy/m/n/7 ^^@$ \OT1/cmr/m/n/7 ex-
  []
 
 
-Underfull \hbox (badness 8132) in paragraph at lines 1274--1280
+Underfull \hbox (badness 8132) in paragraph at lines 1282--1288
  \OT1/cmr/m/n/7 act) $(\OMS/cmsy/m/n/7 ^^@\OT1/cmr/m/n/7 0\OML/cmm/m/it/7 :\OT1
 /cmr/m/n/7 018\OML/cmm/m/it/7 ; \OMS/cmsy/m/n/7 ^^@\OT1/cmr/m/n/7 0\OML/cmm/m/i
 t/7 :\OT1/cmr/m/n/7 046\OML/cmm/m/it/7 ; \OMS/cmsy/m/n/7 ^^@\OT1/cmr/m/n/7 0\OM
@@ -440,7 +440,7 @@ L/cmm/m/it/7 :\OT1/cmr/m/n/7 024\OML/cmm/m/it/7 ; \OT1/cmr/m/n/7 0\OML/cmm/m/it
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 1274--1280
+Underfull \hbox (badness 1189) in paragraph at lines 1282--1288
  \OT1/cmr/m/n/7 tion to-ward the max-i-mally mixed dis-tri-bu-tion would give
  []
 
@@ -461,10 +461,10 @@ Underfull \hbox (badness 4713) in paragraph at lines 529--535
 
 ) [15] (./main_refined.aux) ) 
 Here is how much of TeX's memory you used:
- 5495 strings out of 480247
- 79884 string characters out of 5896150
- 429345 words of memory out of 5000000
- 23359 multiletter control sequences out of 15000+600000
+ 5497 strings out of 480247
+ 79902 string characters out of 5896150
+ 427913 words of memory out of 5000000
+ 23361 multiletter control sequences out of 15000+600000
  483111 words of font info for 79 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  58i,10n,65p,1848b,384s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -495,7 +495,7 @@ sfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
 cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmt
 t8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam1
 0.pfb>
-Output written on main_refined.pdf (15 pages, 1475263 bytes).
+Output written on main_refined.pdf (15 pages, 1475808 bytes).
 PDF statistics:
  209 PDF objects out of 1000 (max. 8388607)
  120 compressed objects within 2 object streams
