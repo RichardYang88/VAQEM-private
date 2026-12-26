@@ -1,38 +1,29 @@
-WARNING: missing fusion_poc_seed2.json
-WARNING: missing fusion_poc_seed3.json
-WARNING: missing sensitivity pass iters200
-WARNING: missing sensitivity pass iters800
-WARNING: missing sensitivity pass calib9
-WARNING: missing sensitivity pass calib25
 saved /home/yqc/github/VAQEM/fusion_experiments/results/revision/sim_stats.json
 
 == per-config gain mean±sd across seeds (best map, retrain) ==
-qrann/mild     best-map 2.72±0.11 [2.65,2.80]  retrain 2.29±0.09
-qrann/strong   best-map 3.55±0.28 [3.35,3.75]  retrain 2.20±0.13
-aeqip/readout_only best-map 1.84±0.09 [1.78,1.91]  retrain 0.87±0.41
-aeqip/depol_plus_readout best-map 3.03±0.24 [2.86,3.20]  retrain 1.54±0.47
-aeqip/exact_dm_pgate best-map 2.82±0.11 [2.74,2.90]  retrain 1.32±0.34
-vqcnni/depol_readout best-map 8.01±0.00 [8.01,8.02]  retrain 8.06±0.53
+qrann/mild     best-map 2.60±0.15 [2.45,2.80]  retrain 2.19±0.14
+qrann/strong   best-map 3.64±0.28 [3.35,3.97]  retrain 2.20±0.11
+aeqip/readout_only best-map 1.83±0.07 [1.76,1.91]  retrain 1.04±0.34
+aeqip/depol_plus_readout best-map 2.93±0.19 [2.76,3.20]  retrain 1.72±0.37
+aeqip/exact_dm_pgate best-map 2.89±0.33 [2.58,3.35]  retrain 1.73±0.60
+vqcnni/depol_readout best-map 7.88±0.80 [6.79,8.71]  retrain 7.88±0.42
 
 == summary == {
  "all_map_variant_gains_gt1": false,
- "min_map_variant_gain": 0.7954588457336672,
+ "min_map_variant_gain": 0.7917761980771897,
  "best_map_gain_mean_range": [
-  1.8446019906314257,
-  8.013895247859725
+  1.8286885704609515,
+  7.882702459004523
  ],
- "retrain_gain_mean_max": 8.064824473221622,
+ "retrain_gain_mean_max": 7.884863950747263,
  "n_tests_holm": 55,
  "n_sig_holm_005": 54
 }
 
 == LaTeX rows: config & best-map gain & retrain gain & min Holm p ==
-qrann/mild & 2.72$\pm$0.11 & 2.29$\pm$0.09 & 1.7e-03 \\
-qrann/strong & 3.55$\pm$0.28 & 2.20$\pm$0.13 & 1.7e-03 \\
-aeqip/readout_only & 1.84$\pm$0.09 & 0.87$\pm$0.41 & 1.7e-03 \\
-aeqip/depol_plus_readout & 3.03$\pm$0.24 & 1.54$\pm$0.47 & 1.7e-03 \\
-aeqip/exact_dm_pgate & 2.82$\pm$0.11 & 1.32$\pm$0.34 & 1.7e-03 \\
-vqcnni/depol_readout & 8.01$\pm$0.00 & 8.06$\pm$0.53 & 1.7e-03 \\
-EXIT=0
-=== seed 1 ===
-=== seed 2 ===
+qrann/mild & 2.60$\pm$0.15 & 2.19$\pm$0.14 & 2.6e-08 \\
+qrann/strong & 3.64$\pm$0.28 & 2.20$\pm$0.11 & 2.6e-08 \\
+aeqip/readout_only & 1.83$\pm$0.07 & 1.04$\pm$0.34 & 2.6e-08 \\
+aeqip/depol_plus_readout & 2.93$\pm$0.19 & 1.72$\pm$0.37 & 2.6e-08 \\
+aeqip/exact_dm_pgate & 2.89$\pm$0.33 & 1.73$\pm$0.60 & 2.6e-08 \\
+vqcnni/depol_readout & 7.88$\pm$0.80 & 7.88$\pm$0.42 & 2.6e-08 \\

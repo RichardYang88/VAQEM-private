@@ -1168,13 +1168,14 @@ the unmitigated baseline of the same configuration, pooled over the four
 seeds ($4\times8=32$ pairs), and compared with a two-sided Wilcoxon
 signed-rank test; $p$-values are Holm-adjusted over the full family of 55
 method-vs-none comparisons.  Fifty-four of the 55 are significant at
-$\alpha=0.05$ (every best-map variant and the large majority of individual
-maps); the minimum Holm-adjusted $p$ within each configuration is
+$\alpha=0.05$ (all 28 individual map variants, hence every best-map variant);
+the minimum Holm-adjusted $p$ within each configuration is
 $\le2.6\times10^{-8}$.  The sole non-significant comparison is decoder
 retraining on the weakest-noise AE-QIP readout-only configuration (mean gain
-$1.04$, $p_{\mathrm{Holm}}=0.93$), where retraining neither helps nor harms;
-the shot-aware \texttt{linear\_mse} variant on that configuration is
-significantly \emph{harmful} (gain $0.79$).  These tests quantify sampling
+$1.04$, $p_{\mathrm{Holm}}=0.93$), i.e.\ no statistically detectable effect of
+retraining there; the shot-aware \texttt{linear\_mse} variant on that
+configuration is significantly \emph{harmful} (seed-mean gain $0.81$, worst
+seed $0.79$).  These tests quantify sampling
 variability only; device drift is bounded instead by the per-row and
 chunk-level calibration-science deviation diagnostics
 (Sec.~\ref{sec:hardware}).

@@ -155,29 +155,27 @@ def panel_b(ax):
     # ---- column 1: device runs ------------------------------------------
     ax.text(10.5, 90, "WK_C180_3, pinned block", ha="center",
             fontsize=FS_SUB)
-    box(ax, 1, 76, 20, 86, "key-map circuits\n4 × 200 shots", fs=FS_SMALL)
-    box(ax, 1, 54, 20, 72, "calibration rows\n8 rows × folds {1,3}\n"
+    box(ax, 1, 72, 20, 88, "calibration rows\n8 rows × folds {1,3}\n"
         "1024 shots", fc="#fff7ec", fs=FS_SMALL)
-    box(ax, 1, 30, 20, 48, "science rows\n8 rows × folds {1,3}\n"
+    box(ax, 1, 50, 20, 68, "science rows\n8 rows × folds {1,3}\n"
         "1024 shots", fc="#f7fcf5", fs=FS_SMALL)
+    box(ax, 1, 28, 20, 38, "key-map circuits\n4 × 200 shots", fs=FS_SMALL)
 
     # ---- column 2: calibration products / empirical distributions -------
-    box(ax, 25, 76, 46, 86, "bit-order convention\n(key map)", fs=FS_SMALL)
-    box(ax, 25, 64, 46, 74, "readout kernel $A$\n(calibration fit)",
+    box(ax, 25, 74, 46, 84, "readout kernel $A$\n(calibration fit)",
         fc="#deebf7")
-    box(ax, 25, 52, 46, 62, "D-VAQEM map $f_\\omega$\n(5 variants)",
+    box(ax, 25, 62, 46, 72, "D-VAQEM map $f_\omega$\n(5 variants)",
         fc="#efedf5")
-    box(ax, 25, 43, 46, 50, r"decoder retrain $g'$", fc="#f3e6dd")
-    box(ax, 25, 30, 46, 42, r"counts $\rightarrow\ \hat{p}_\lambda\in\Delta^3$"
+    box(ax, 25, 52, 46, 59, r"decoder retrain $g'$", fc="#f3e6dd")
+    box(ax, 25, 40, 46, 50, r"counts $\rightarrow\ \hat{p}_\lambda\in\Delta^3$"
         "\n" r"$\lambda\in\{1,3\}$, $K{=}4$")
+    box(ax, 25, 28, 46, 38, "bit-order convention\n(key map)", fs=FS_SMALL)
 
-    arrow(ax, (20, 81), (25, 81))                       # key map -> bit order
-    # bit-order -> counts, routed in the gap right of column 2
-    ax.plot([46, 48.5, 48.5], [81, 81, 38], color=C_ARROW, lw=1.0, zorder=1)
-    arrow(ax, (48.5, 38), (46, 38))
-    for y0, y1 in ((68, 69), (64, 57), (60, 46.5)):
+    for y0, y1 in ((82, 79), (78, 67), (74, 55.5)):
         arrow(ax, (20, y0), (25, y1))                   # calib -> products
-    arrow(ax, (20, 39), (25, 36))                       # science -> counts
+    arrow(ax, (20, 59), (25, 45))                       # science -> counts
+    arrow(ax, (20, 33), (25, 33))                       # key map -> bit order
+    arrow(ax, (35.5, 38), (35.5, 40))                   # bit order -> counts
 
     # ---- column 3: mitigation methods container --------------------------
     ax.add_patch(FancyBboxPatch((51, 20), 27, 68,
@@ -200,10 +198,10 @@ def panel_b(ax):
             ha="left", va="center", fontsize=FS_SMALL, color="#888888",
             zorder=3, linespacing=1.3)
     # empirical distributions feed the container; trained objects feed lanes
-    arrow(ax, (46, 36), (51, 40))
-    arrow(ax, (46, 69), (51, 70), color=C_READ)
-    arrow(ax, (46, 57), (51, 46), color=C_DVAQ)
-    arrow(ax, (46, 46.5), (51, 34), color=C_RETR)
+    arrow(ax, (46, 45), (51, 40))
+    arrow(ax, (46, 79), (51, 70), color=C_READ)
+    arrow(ax, (46, 67), (51, 46), color=C_DVAQ)
+    arrow(ax, (46, 55.5), (51, 34), color=C_RETR)
 
     # ---- column 4: estimates and scoring ---------------------------------
     box(ax, 83, 64, 99, 78, r"estimates $\hat{y}$" "\n(science rows)")
