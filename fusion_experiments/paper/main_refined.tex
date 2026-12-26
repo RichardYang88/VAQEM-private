@@ -43,29 +43,26 @@ Jiaotong University, Chengdu 610031, China}
 \date{\today}
 
 \begin{abstract}
-Near-term quantum estimators decode finite-shot distributions into target
-quantities, so noise corrupts the distribution before post-processing.  We
-compare mitigation at the observable, distribution, and model levels across
-three model families: an amplitude-estimation inner-product estimator, a quantum
-residual-attention network for alloy-property regression, and a variational
-quantum--classical interferometer for phase estimation.  The regression model of the original publication is
-re-implemented bit-exactly as a reproducible noiseless reference.  Across four sampling seeds, learned distribution-level maps
-alone improve every configuration (best-map gains $1.9$--$8.0$ in the
-reference run, $1.8$--$7.9$ averaged over seeds); zero-noise
-extrapolation is structurally capped on distribution-valued readouts, while
-model-based maximum likelihood is sharp but brittle, winning only under an exact
-noise model.  In one execution on a superconducting quantum processor, no
-mitigator beats the
-unmitigated estimate.  Matched simulations and family fits trace this failure to
-noise outside the calibrated depolarizing-plus-flip family: anti-correlated raw
-observables, a steep but misaligned $\lambda$-response, and calibration-to-science
-drift above shot noise.  The simulated gain vanishes near a total-variation
-distance of $0.40$ between noisy and noiseless readout distributions, whereas
-the device lies outside this regime (distance $0.543$).
-These diagnostics suggest that, in the studied regime, hardware transfer is
-limited more by noise-model fidelity than by mitigation sophistication;
-positive shallow-circuit margins on the same chip support
-device-matched noise models or shallower encodings.
+Near-term quantum estimators decode finite-shot measurement distributions into
+target quantities, so noise corrupts the distribution before post-processing.
+Treating this distribution---rather than the scalar observable---as the object
+of error mitigation changes which tools work.  We test this across three model
+families---amplitude-estimation inner products, quantum residual-attention
+regression, and variational quantum--classical phase estimation---each anchored
+to a bit-exact noiseless re-implementation, comparing observable-,
+distribution-, and model-level mitigation under one protocol.  Learned
+distribution-level maps improve nearly every simulated configuration (gains up
+to $8$-fold); zero-noise extrapolation is structurally capped on
+distribution-valued readouts; and model-based maximum likelihood is sharp but
+brittle, winning only under an exact noise model.  On a superconducting
+processor, by contrast, no mitigator beats the unmitigated estimate at the
+studied depths: matched simulations and noise-family fits trace the failure to
+device noise outside the calibrated depolarizing-plus-flip family, beyond a
+mitigability boundary near total-variation distance $0.40$ that the device
+($0.543$) exceeds.  Shallower circuits re-enter the mitigable regime on the same
+chip.  Hardware transfer thus appears limited more by noise-model fidelity than
+by mitigation sophistication, motivating device-matched noise characterization
+and shallower encodings.
 \end{abstract}
 
 \keywords{quantum error mitigation; variational quantum algorithms;
@@ -987,7 +984,8 @@ and scale; within the QRANN family the benefit disappears between depths
 Treating the measurement distribution, rather than the scalar observable, as
 the object of error mitigation changes which tools work.  Across three model
 families with verified noiseless references, learned distribution-level maps
-improved every simulated configuration (best-map gains $1.9$--$8.0$),
+improved nearly every simulated configuration (best-map gains $1.9$--$8.0$;
+individual variants dip below unity only at the weakest noise),
 folding+ZNE was structurally capped on distribution-valued readouts, and
 model-based MLE swung from best to harmful as its noise model went from
 exact to misspecified---gains measured against the bit-exact
