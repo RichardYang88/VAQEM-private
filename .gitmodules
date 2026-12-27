@@ -1,0 +1,15 @@
+[submodule "D-VAQEM-private"]
+	path = D-VAQEM-private
+	url = git@github.com:RichardYang88/D-VAQEM-private.git
+[submodule "VQCNNI-private"]
+	path = VQCNNI-private
+	url = git@github.com:RichardYang88/VQCNNI-private.git
+[submodule "QEC"]
+	path = QEC
+	url = git@github.com:RichardYang88/QEC.git
+[submodule "Q_img_retrieval"]
+	path = Q_img_retrieval
+	url = git@github.com:RichardYang88/Q_img_retrieval.git
+[submodule "material_property_prediction"]
+	path = material_property_prediction
+	url = git@github.com:RichardYang88/material_property_prediction.git
