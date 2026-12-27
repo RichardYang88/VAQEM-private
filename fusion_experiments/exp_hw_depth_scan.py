@@ -13,7 +13,7 @@ Usage:
 
     # Phase 2: submit to cloud (qenv)
     /home/yqc/github/QEC/qenv/bin/python exp_hw_depth_scan.py --mode submit \
-        --chip-id WK_C180_2 --confirm
+        --chip-id WK_C180_3 --confirm
 
     # Phase 3: analyse (main env)
     python3 exp_hw_depth_scan.py --mode analyze

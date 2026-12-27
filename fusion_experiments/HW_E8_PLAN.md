@@ -2,7 +2,7 @@
 
 **Status: executed.  The single-realization submission ran 2026-10-25
 (`results/hw_qrann_raw.json`); the P1 repeated-submission replication ran
-2026-12-09 (R=5, WK_C180_2, ~169k shots; `results/hw_rep/raw_s{0..4}.json`,
+2026-12-09 (R=5, WK_C180_3, ~169k shots; `results/hw_rep/raw_s{0..4}.json`,
 `results/revision/hw_replication.json` mode=real).  See `P1_EXECUTION_PLAN.md`
 for the step/shots/command/acceptance breakdown and results.**
 
@@ -40,9 +40,9 @@ python3 hw_build.py --n-calib 8 --n-test 8 --folds 1,3 --shots 1024 --dm-ref
 #    (b) real chip -- cheapest possible probe first (4 circuits x 200 shots),
 #        then the full set.  BOTH need --confirm.
 /home/yqc/github/QEC/qenv/bin/python run_hw_qrann.py --mode keymap \
-    --chip-id WK_C180_2 --confirm
+    --chip-id WK_C180_3 --confirm
 /home/yqc/github/QEC/qenv/bin/python run_hw_qrann.py --mode run \
-    --chip-id WK_C180_2 --confirm
+    --chip-id WK_C180_3 --confirm
 
 # 3. ANALYSE (main env: needs autograd via fusion_lib).
 python3 hw_analyze.py --raw results/hw_qrann_raw.json      # or ..._raw_sim.json
@@ -112,7 +112,7 @@ size 60 to 152.
 Needed from you before `--mode run` is executed:
 
 1. **explicit confirmation** to spend real-chip quota;
-2. the **chip id** to use (the QEC runs today used `WK_C180` / `WK_C180_2`;
+2. the **chip id** to use (the QEC runs today used `WK_C180` / `WK_C180_3`;
    any device with >= 5 usable qubits works);
 3. confirmation that the account has >= ~34k shots of real-chip quota
    (the token file `/home/yqc/github/QEC/.originq_token` exists and worked
@@ -122,7 +122,7 @@ Recommended sequence once confirmed: `--mode keymap` (800 shots) to re-verify
 quota and the convention on the actual device, then `--mode run`.
 
 **Executed 2026-12-09 (P1):** confirmation given (user instruction); chip
-`WK_C180_2`; quota verified by the 800-shot keymap probe (|00>/|01>/|10>
+`WK_C180_3`; quota verified by the 800-shot keymap probe (|00>/|01>/|10>
 200/200, |11> 192/200).  R=5 full submissions ran via
 `results/revision/run_p1_replication.sh` (skip-existing + 3× retry; one transient
 vendor `DbRetryConfig` Java error on s1 retried successfully).  Result: the

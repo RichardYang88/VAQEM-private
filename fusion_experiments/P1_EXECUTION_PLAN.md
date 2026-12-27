@@ -2,7 +2,7 @@
 
 Status tracker for the "pending quota" item of `REVISION_NOTES.md`.  User
 confirmation to spend real-chip quota was given explicitly (2026-12-08); chip
-`WK_C180_2` (same device as the paper's single submission).  This file breaks
+`WK_C180_3` (same device as the paper's single submission).  This file breaks
 the pending item into executable steps with shot budgets, exact commands and
 acceptance criteria, and records live status.
 
@@ -36,12 +36,12 @@ $PY results/revision/p1_probe2.py           # chip_info + best 5-qubit block
 #   -> block [57, 67, 76, 85, 86] available; chip responds
 
 # STEP 1 (800 shots): cheapest real call; validates quota + convention
-$PY run_hw_qrann.py --mode keymap --chip-id WK_C180_2 --confirm \
+$PY run_hw_qrann.py --mode keymap --chip-id WK_C180_3 --confirm \
     --out results/hw_rep/raw_keymap_probe.json
 
 # STEP 2 (5 x 33 568 shots): sequential full submissions, different windows
 for k in 0 1 2 3 4; do
-  $PY run_hw_qrann.py --mode run --chip-id WK_C180_2 --confirm \
+  $PY run_hw_qrann.py --mode run --chip-id WK_C180_3 --confirm \
       --out results/hw_rep/raw_s$k.json \
       > results/revision/log_p1_s$k.txt 2>&1
 done
@@ -114,7 +114,7 @@ python3 hw_replicate.py --raws results/hw_rep/raw_s0.json \
 | 3. aggregation | **DONE** 01:21:13Z (mode=real, R=5) | `results/revision/hw_replication.json`; per-sub timestamps + span 18.0 min + window_note embedded |
 | 4. paper update + compile | **DONE** 09:26 local | 7 locations updated; pdflatex ×3 EXIT=0; no undefined refs/citations; Overfull=0; 14 pages |
 
-## Result (R=5, real, WK_C180_2, 2026-12-09, span 18 min)
+## Result (R=5, real, WK_C180_3, 2026-12-09, span 18 min)
 
 The hardware **negative result reproduces** across five independent submissions:
 the mean gain-versus-none is below unity for **every** method (gain = none/method,

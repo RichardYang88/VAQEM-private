@@ -4,7 +4,7 @@ import qcloud_vscr_new as q
 
 token = open("/home/yqc/github/QEC/.originq_token").read().strip()
 svc = q._make_qcloud_service(token)
-be = svc.backend("WK_C180_2")
+be = svc.backend("WK_C180_3")
 try:
     ci = be.chip_info()
     s = str(ci)

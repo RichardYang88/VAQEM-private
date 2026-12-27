@@ -4,7 +4,7 @@
   "raw": "raw_s2.json",
   "hardware": {
    "mode": "run",
-   "backend": "WK_C180_2",
+   "backend": "WK_C180_3",
    "shots": 1024,
    "keymap_shots": 200,
    "mapping": true,

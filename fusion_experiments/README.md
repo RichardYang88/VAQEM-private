@@ -59,14 +59,14 @@ python3 results/revision/p2_extended.py --fit --rich # -> revision/p2_extended.j
 - `scan/` — strength-matched simulator family scan (`ana_*.json`).
 - `hw_qrann_raw.json` — current hardware submission (WK_C180_3, 2026-12-15,
   36 circuits, 1024 shots); `hw_qrann.json` analysed; `hw_qrann_circuits.json`
-  frozen circuit package; `hw_rep/` five-submission replication (WK_C180_2).
+  frozen circuit package; `hw_rep/` five-submission replication (WK_C180_3).
 - `hw_depth_scan*.json`, `exp_depth_scan.json`, `depth_scan_*.json` — depth scans.
 - `qrann_ref/` — verified QRANN reference model and equivalence checks.
 - `revision/` — sensitivity sweeps (calibration size, iteration count);
   `hw_bootstrap.json` (P0 paired count-bootstrap, B=2000, seed 10000);
   `hw_replication.json` (P1); `p2_diagnostics.json` + `p2_extended.json`
   (P2 noise-family membership and extended-family fits, current WK_C180_3 run).
-- `*_WKC180_2.json` — archived artifacts of the earlier 2026-10-25 WK_C180_2
+- `*_WKC180_2.json` — archived artifacts of the earlier 2026-10-25 WK_C180_3
   submission (`hw_qrann_raw_WKC180_2.json`, `hw_bootstrap_WKC180_2.json`,
   `p2_diagnostics_WKC180_2.json`, `p2_extended_WKC180_2.json`), kept for
   provenance; the manuscript quotes the current WK_C180_3 run.

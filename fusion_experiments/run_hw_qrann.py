@@ -5,9 +5,9 @@ Run this inside the pyqpanda3 environment:
 
     /home/yqc/github/QEC/qenv/bin/python run_hw_qrann.py --mode sim
     /home/yqc/github/QEC/qenv/bin/python run_hw_qrann.py --mode keymap \
-        --chip-id WK_C180_2 --confirm
+        --chip-id WK_C180_3 --confirm
     /home/yqc/github/QEC/qenv/bin/python run_hw_qrann.py --mode run \
-        --chip-id WK_C180_2 --confirm
+        --chip-id WK_C180_3 --confirm
 
 Modes
 -----

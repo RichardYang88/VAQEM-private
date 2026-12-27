@@ -1,6 +1,6 @@
 #!/home/yqc/github/QEC/qenv/bin/python
 """
-shallow_demo.py -- shallow 2-qubit distribution-level mitigation demo on WK_C180_2.
+shallow_demo.py -- shallow 2-qubit distribution-level mitigation demo on WK_C180_3.
 
 Demonstrates that D-VAQEM works on real hardware when the circuit is shallow enough
 that device noise approximates a faithful (depolarising-like) contraction.
@@ -18,9 +18,9 @@ Shot budget: ~3,400 (4 keymap x 200 + 8 calib x 200 + 8 science x 200).
 Run:
     /home/yqc/github/QEC/qenv/bin/python shallow_demo.py --mode sim        # dry-run
     /home/yqc/github/QEC/qenv/bin/python shallow_demo.py --mode keymap     # verify
-        --chip-id WK_C180_2 --confirm
+        --chip-id WK_C180_3 --confirm
     /home/yqc/github/QEC/qenv/bin/python shallow_demo.py --mode run        # full
-        --chip-id WK_C180_2 --confirm
+        --chip-id WK_C180_3 --confirm
 """
 
 import argparse
@@ -311,7 +311,7 @@ def counts_to_dist(counts, decode, shots):
 def main():
     ap = argparse.ArgumentParser(description="shallow 2Q D-VAQEM hardware demo")
     ap.add_argument("--mode", default="sim", choices=("sim", "keymap", "run"))
-    ap.add_argument("--chip-id", dest="chip_id", default="WK_C180_2")
+    ap.add_argument("--chip-id", dest="chip_id", default="WK_C180_3")
     ap.add_argument("--token", default=None)
     ap.add_argument("--shots", type=int, default=DATA_SHOTS)
     ap.add_argument("--keymap-shots", dest="keymap_shots", type=int,

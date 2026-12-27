@@ -7,7 +7,7 @@ svc = q._make_qcloud_service(token)
 print("service ok:", type(svc).__name__)
 print("service methods:", [m for m in dir(svc) if not m.startswith("_")])
 try:
-    be = svc.backend("WK_C180_2")
+    be = svc.backend("WK_C180_3")
     print("backend ok:", type(be).__name__)
     print("backend methods:", [m for m in dir(be) if not m.startswith("_")])
     for attr in ("status", "chip_status", "available", "is_available"):

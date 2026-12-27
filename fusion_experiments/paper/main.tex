@@ -55,7 +55,7 @@ re-implemented bit-exactly and verified against the original software stack,
 so every mitigated error is measured against a reproducible noiseless
 reference.  In simulated noise benchmarks replicated over four sampling seeds,
 learned distribution-level maps are the only method class that improves every
-configuration, with best-map gains of $1.9$--$8.0$; folding with zero-noise
+configuration, with best-map gains of $1.9$--$8.0$ (up to $\sim 8$-fold for \texttt{dvaqem\_linear\_mse} on VQ-CNNI); folding with zero-noise
 extrapolation is structurally capped on distribution-valued readouts, and
 model-based maximum likelihood is sharp but brittle, winning only when its
 noise model is exact.  A single execution of the same protocol on a
@@ -128,8 +128,8 @@ error is silently folded into the mitigation budget?
 
 We answer all three with one fused proof-of-concept (PoC) protocol across
 three arms: the amplitude-estimation quantum inner product (AE-QIP) of
-Ref.~\cite{yang2026aeqip} ($K{=}8$ GQAE outcomes), the quantum
-residual-attention neural network (QRANN) of Ref.~\cite{yang2026qrann}
+Ref.~\cite{yang2025aeqip} ($K{=}8$ GQAE outcomes), the quantum
+residual-attention neural network (QRANN) of Ref.~\cite{yang2025qrann}
 ($K{=}4$), and the variational quantum--classical neural-network
 interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} as used in
 Ref.~\cite{yang2026dvaqem} ($K{=}5$ excitation sectors).  Question (iii) is
@@ -211,9 +211,8 @@ regression~\cite{czarnik2021error}; D-VAQEM differs in learning an explicit
 parametric map against noiseless references.  We use linear and
 two-layer MLP maps with three losses: cross-entropy (ce), plain $\ell_2$
 (l2), and a shot-aware mean-square error (mse) that down-weights bins whose
-calibration reference is itself sampling-limited.  Map depths are kept shallow
-(linear or one hidden layer) so that few-shot training stays in the trainable
-regime~\cite{mcclean2018barren}.  A second distribution-level
+calibration reference is itself sampling-limited.  Map depths are kept shallow (linear or one hidden layer) to avoid the barren plateau regime
+described in Ref.~\cite{mcclean2018barren}.  A second distribution-level
 strategy, \emph{decoder retraining}, leaves $\hat{\bm p}$ untouched and refits
 $g$ on noisy calibration data; it trades the verified
 model for one adapted to the noisy channel.
@@ -269,7 +268,7 @@ Sec.~\ref{sec:hardware}.
 
 The AE-QIP arm estimates the inner product $s=\bm x_1\cdot\bm x_2\in[0,1]$ of
 two normalized vectors loaded by uniform controlled rotation
-(UCRM)~\cite{yang2026aeqip}; the loading is exact on the native domain
+(UCRM)~\cite{yang2025aeqip}; the loading is exact on the native domain
 $s\in[0.15,0.98]$ (Fig.~\ref{fig:aeqip_ident}(a)).  The GQAE circuit
 (4 oracle + 3 auxiliary qubits) is measured on the outcome register, giving a
 $K{=}8$ kernel $p(m\mid s)$ (Fig.~\ref{fig:aeqip_ident}(b)) that is
@@ -298,7 +297,7 @@ kernel-based MLE.
 \label{sec:qrann}
 
 The QRANN arm uses the original five-qubit quantum residual-attention
-network~\cite{yang2026qrann}: a QRAL block on all qubits, a QPL block mapping
+network~\cite{yang2025qrann}: a QRAL block on all qubits, a QPL block mapping
 qubits $[0,1]\to[2,3]$, and a second QRAL block on qubits $[2,3,4]$, with 4
 input and 20 trainable parameters.  Its reported observable,
 $2\,Z_2Z_3$, is a linear functional of the four-bin distribution of the pooled
@@ -318,7 +317,7 @@ estimator gradient; both are exact for this circuit.
 \begin{table*}[!t]
 \squeezetable
 \caption{Equivalence of the re-implementation with the original QRANN
-stack~\cite{yang2026qrann}.  ``Gate slots'' compares the decomposed gate list
+stack~\cite{yang2025qrann}.  ``Gate slots'' compares the decomposed gate list
 against the qiskit-1.0.2 build: no qubit-map mismatch in 78 slots; 38 slots
 differ only in gate representation (e.g.\ $u2(0,\pi)$ vs
 $u(\pi/2,0,\pi)$), which the unitary check confirms to be exact.  The
@@ -343,7 +342,7 @@ $2.2\times10^{-4}$ \\
 \end{table*}
 
 Table~\ref{tab:repro} compares our 26-subset few-shot re-execution with the
-reported Table~4 of Ref.~\cite{yang2026qrann}: all three metrics agree within
+reported Table~4 of Ref.~\cite{yang2025qrann}: all three metrics agree within
 the reported standard deviations.  For the noise experiments we freeze the
 model of the second subset (index 1, 0-based; selected by median $R^2$, not
 by best score); its noiseless
@@ -353,13 +352,13 @@ floor against which every mitigated number in this arm is scored
 (Fig.~\ref{fig:qrann_case}(a)).  Noise is exact density-matrix per-gate
 depolarizing ($p{=}0.01$, ``mild''; $p{=}0.03$, ``strong'') plus an analytic
 two-bit readout flip ($q{=}0.02$ / $0.05$); folding uses $\lambda\in\{1,3,5\}$.
-The noise model and probe-grid sizes are ours: Ref.~\cite{yang2026qrann}
+The noise model and probe-grid sizes are ours: Ref.~\cite{yang2025qrann}
 simulates no noise, so absolute noisy RMSE values are protocol-dependent, while
 the noiseless floor is the original model accuracy.
 
 \begin{table}[!htbp]
 \caption{Few-shot reproduction of the original QRANN
-results~\cite{yang2026qrann} (26 subsets of 20 rows, 20 trainable parameters):
+results~\cite{yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters):
 reported Table~4 versus our re-execution (mean $\pm$ std over subsets).  The
 circuit-depth row records a convention difference: the original depth 14 is
 not reproducible from the released code path; our decomposed circuit has

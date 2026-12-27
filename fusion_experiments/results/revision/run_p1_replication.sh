@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# P1 real repeated-submission replication driver (QRANN arm, WK_C180_2).
+# P1 real repeated-submission replication driver (QRANN arm, WK_C180_3).
 # Submits the frozen 36-circuit package R=5 times, spaced SPACING seconds apart
 # so the submissions span different queue/calibration windows.  Incremental raw
 # dumps after every group keep partial data if quota dies mid-run.  After the
@@ -24,7 +24,7 @@ for k in $(seq 0 $((R-1))); do
   for attempt in 1 2 3; do
     t0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
     echo "s$k START attempt=$attempt $t0" | tee -a "$STAMP"
-    "$PY" run_hw_qrann.py --mode run --chip-id WK_C180_2 --confirm \
+    "$PY" run_hw_qrann.py --mode run --chip-id WK_C180_3 --confirm \
         --out "$OUTK" \
         > "results/revision/log_p1_s$k.txt" 2>&1
     rc=$?
