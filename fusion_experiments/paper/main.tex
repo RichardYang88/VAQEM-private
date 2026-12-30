@@ -113,7 +113,7 @@ carries redundant information about the noise: a map learned on calibration
 probes, $f_\omega:\Lambda\bm p\mapsto\bm p$, can undo distortions that no
 scalar extrapolation can see.  The latter idea is the premise of
 distribution-level variational error mitigation
-(D-VAQEM)~\cite{yang2026dvaqem}, demonstrated there for learned quantum
+(D-VAQEM), which we demonstrate here for learned quantum
 metrology.
 
 Three questions remain open.  (i) Does the distribution-level advantage
@@ -131,8 +131,8 @@ three arms: the amplitude-estimation quantum inner product (AE-QIP) of
 Ref.~\cite{yang2025aeqip} ($K{=}8$ GQAE outcomes), the quantum
 residual-attention neural network (QRANN) of Ref.~\cite{yang2025qrann}
 ($K{=}4$), and the variational quantum--classical neural-network
-interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} as used in
-Ref.~\cite{yang2026dvaqem} ($K{=}5$ excitation sectors).  Question (iii) is
+interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} in the D-VAQEM
+configuration ($K{=}5$ excitation sectors).  Question (iii) is
 answered by a bit-exact re-implementation of the original QRANN model---its
 circuit, dataset, observable and few-shot training recipe---validated against
 the original software stack to machine precision (Sec.~\ref{sec:qrann}).  Every noisy RMSE in this paper is
@@ -196,7 +196,7 @@ weights~\cite{richardson1911} or a linear
 (polynomial degree-1) fit.
 
 \paragraph{Distribution level.}
-D-VAQEM~\cite{yang2026dvaqem} learns a parametric map $f_\omega$ from noisy to
+D-VAQEM learns a parametric map $f_\omega$ from noisy to
 clean distributions on calibration probes $\{\bm x_j\}$ with noiseless
 references $\bm p^*(\bm x_j)$,
 \begin{equation}
@@ -380,7 +380,7 @@ Test MAE & $0.086\pm0.017$ & $0.0904\pm0.0184$ \\
 
 The VQ-CNNI arm is the five-qubit ($N{+}1$, $N{=}4$) hybrid
 interferometer of Ref.~\cite{yang2026global} in the D-VAQEM
-setting~\cite{yang2026dvaqem}: the circuit emits excitation-sector statistics
+setting: the circuit emits excitation-sector statistics
 $p(m\mid\phi)$ over $K{=}5$ sectors and a noiselessly trained neural decoder
 inverts them to $\phi\in[-\pi,\pi)$.  We use the original D-VAQEM exact
 simulator with depolarizing $p{=}0.01$ and readout flip $q{=}0.02$.  This arm
@@ -434,7 +434,7 @@ VQ-CNNI & depol+readout & $p{=}0.01,\ q{=}0.02$ & 1024 & 0.5133 & retrain\_decod
 
 \begin{figure*}[!t]
 \includegraphics[width=\textwidth]{figures/fig_rmse_panels.png}
-\caption{Finite-shot RMSE by method for all six configurations (log scale,
+\caption{Finite-shot RMSE by method for all six configurations (linear scale,
 reference run); each bar is labelled at its right end with the gain (factor) versus
 unmitigated.  Grey bars mark the unmitigated baseline.  The ordering of method
 classes---model-based MLE, observable-level, distribution-level---rearranges
@@ -551,7 +551,7 @@ Under $p{=}0.01$, $q{=}0.02$ the unmitigated wrapped RMSE is $0.5133$ rad
 (median SWPE $-10.7$ dB).  The learned distribution-level maps and decoder
 retraining collapse the error by $7.2$--$8.4$-fold (retrain $0.0608$,
 linear-mse $0.0640$, mlp-ce $0.0664$, linear-ce $0.0715$; median SWPE down to
-$-27.7$ dB), reproducing the D-VAQEM finding~\cite{yang2026dvaqem} inside the
+$-27.7$ dB), confirming the D-VAQEM premise within the
 unified finite-shot harness.  Observable-level calibrated readout inversion
 is close behind ($0.0643$, $8.0$-fold; inversion with the known fitted kernel
 $6.4$-fold), while folding+ZNE reaches only $2.92$-fold

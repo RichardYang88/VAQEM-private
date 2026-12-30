@@ -1,6 +1,6 @@
 This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
-The top-level auxiliary file: main_refined.aux
+The top-level auxiliary file: main.aux
 The style file: apsrev4-2.bst
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
@@ -11,8 +11,8 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-Database file #1: main_refinedNotes.bib
-Database file #2: refs.bib
+Database file #1: mainNotes.bib
+Database file #2: references.bib
 control{REVTEX42Control}, control.key{N/A}, control.author{N/A}, control.editor{N/A}, control.title{N/A}, control.pages{N/A}, control.year{N/A}, control.eprint{N/A}, 
 control{apsrev42Control}, control.key{N/A}, control.author{08}, control.editor{1}, control.title{0}, control.pages{0}, control.year{1}, control.eprint{N/A}, 
 Warning--jnrlst (dependency: not reversed) set 1
@@ -28,37 +28,37 @@ Control: year (1) truncated
 Control: production of eprint (0) enabled
 You've used 37 entries,
             6079 wiz_defined-function locations,
-            1858 strings with 22464 characters,
-and the built_in function-call counts, 46335 in all, are:
-= -- 2972
+            1866 strings with 22620 characters,
+and the built_in function-call counts, 46362 in all, are:
+= -- 2979
 > -- 1462
 < -- 283
 + -- 443
 - -- 376
-* -- 7495
-:= -- 4131
+* -- 7506
+:= -- 4135
 add.period$ -- 35
 call.type$ -- 37
 change.case$ -- 175
 chr.to.int$ -- 46
 cite$ -- 37
 duplicate$ -- 4220
-empty$ -- 3240
+empty$ -- 3238
 format.name$ -- 813
-if$ -- 9494
+if$ -- 9499
 int.to.chr$ -- 2
 int.to.str$ -- 44
 missing$ -- 657
 newline$ -- 157
 num.names$ -- 105
-pop$ -- 1560
+pop$ -- 1548
 preamble$ -- 1
 purify$ -- 175
 quote$ -- 0
-skip$ -- 1913
+skip$ -- 1918
 stack$ -- 0
 substring$ -- 969
-swap$ -- 4249
+swap$ -- 4257
 text.length$ -- 176
 text.prefix$ -- 0
 top$ -- 10
@@ -66,5 +66,5 @@ type$ -- 575
 warning$ -- 1
 while$ -- 117
 width$ -- 0
-write$ -- 365
+write$ -- 366
 (There was 1 warning)

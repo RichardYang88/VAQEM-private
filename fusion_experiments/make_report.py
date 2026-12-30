@@ -28,7 +28,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.colors import TwoSlopeNorm, to_rgb
+
+# lettering +20% over the original defaults (10 pt); canvas/layout unchanged
+plt.rcParams.update({"font.size": 12})
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIGDIR = os.path.join(HERE, "figures")
@@ -214,9 +217,28 @@ def write_tables(rep):
 # ----------------------------------------------------------------------
 # figures from the results JSON
 # ----------------------------------------------------------------------
+def _fit_title(ax, text, fs):
+    """Keep the panel title inside its subplot: shrink only this title's
+    fontsize (never the layout) until it fits the axes width / figure edge."""
+    t = ax.set_title(text, fontsize=fs)
+    fig = ax.figure
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    bb = ax.get_window_extent(rend)
+    cx = 0.5 * (bb.x0 + bb.x1)
+    fw = fig.get_window_extent(rend).width
+    limit = min(bb.width, 2 * min(cx, fw - cx))
+    while t.get_window_extent(rend).width > limit and fs > 7.0:
+        fs = round(fs - 0.3, 1)
+        t.set_fontsize(fs)
+        fig.canvas.draw()
+    return t
+
+
 def fig_rmse_panels(rep, path):
     cfgs = config_list(rep)
     fig, axes = plt.subplots(2, 3, figsize=(15.5, 8.5))
+    gain_labels = []
     for ax in axes.ravel():
         ax.axis("off")
     for ax, (arm, cname, c) in zip(axes.ravel(), cfgs):
@@ -234,20 +256,46 @@ def fig_rmse_panels(rep, path):
         # gain label sits immediately to the right of each bar end
         for i, (m, v) in enumerate(zip(ms, vals)):
             if m != "none" and base:
-                ax.text(v * 1.06, i, f"{base / v:.1f}-fold",
-                        va="center", fontsize=7.0, color="#333333")
+                t = ax.text(v * 1.06, i, f"{base / v:.1f}-fold",
+                            va="center", fontsize=8.4, color="#333333")
+                gain_labels.append((ax, i, v, m, t))
         ax.set_yticks(np.arange(len(ms)))
-        ax.set_yticklabels(ms, fontsize=7.5)
-        ax.set_xscale("log")
-        ax.set_xlim(max(min(vals) / 3.0, 1e-4), max(vals) * 2.2)
-        ax.set_xlabel("RMSE (log)")
+        ax.set_yticklabels(ms, fontsize=9.0)
+        # linear axis with a uniform, evenly labelled tick ruler;
+        # longest bar spans 90% of the axis width
+        ax.set_xscale("linear")
+        xmax = max(vals) / 0.90
+        ax.set_xlim(0, xmax)
+        step = next(s for s in (0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0)
+                    if xmax / s <= 8)
+        ticks = np.arange(0.0, xmax + 1e-12, step)
+        dec = 2 if step < 0.1 else 1
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([f"{v:.{dec}f}" for v in ticks])
+        ax.set_xlabel("RMSE")
         ax.set_title(f"{ARM_TITLE[arm]}\n({cname})  {noise_label(arm, c)}"
-                     f"   S={rep[arm].get('shots', '')}", fontsize=9)
+                     f"   S={rep[arm].get('shots', '')}", fontsize=10.8)
         ax.grid(axis="x", alpha=0.25, lw=0.5)
-        ax.tick_params(axis="x", labelsize=7.5)
+        ax.tick_params(axis="x", labelsize=9.0)
     fig.suptitle("Finite-shot RMSE by method "
-                 "(bar labels: gain vs unmitigated)", fontsize=12)
+                 "(bar labels: gain vs unmitigated)", fontsize=14.4)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
+    for ax in axes.ravel():
+        _fit_title(ax, ax.get_title(), 10.8)
+    # keep every gain label inside its subplot: bars close to the axis end
+    # carry the label inside the bar (right-aligned, contrast-aware colour)
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    for ax, i, v, m, t in gain_labels:
+        w = ax.get_window_extent(rend).width
+        x0, x1 = ax.get_xlim()
+        tw = t.get_window_extent(rend).width * (x1 - x0) / w
+        if v * 1.06 + tw > x1 * 0.995:
+            t.set_position((v * 0.985, i))
+            t.set_ha("right")
+            r, g, b = to_rgb(mcolor(m))
+            lum = 0.299 * r + 0.587 * g + 0.114 * b
+            t.set_color("black" if lum > 0.6 else "white")
     fig.savefig(path, dpi=170)
     plt.close(fig)
 
@@ -276,22 +324,22 @@ def fig_gain_heat(rep, path):
                  "depol_readout": "depol+readout"}
     ax.set_xticks(range(len(cfgs)))
     ax.set_xticklabels([f"{arm}\n{cfg_short.get(cname, cname)}"
-                        for arm, cname, _ in cfgs], fontsize=8.0)
+                        for arm, cname, _ in cfgs], fontsize=8.8)
     ax.set_yticks(range(len(methods)))
-    ax.set_yticklabels(methods, fontsize=8.5)
+    ax.set_yticklabels(methods, fontsize=10.2)
     for i in range(len(methods)):
         for j in range(len(cfgs)):
             if np.isfinite(M[i, j]):
                 ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center",
-                        fontsize=7.6,
+                        fontsize=9.1,
                         color="black" if 0.55 < M[i, j] < 4.0 else "white")
             else:
                 ax.text(j, i, "\u2014", ha="center", va="center",
-                        fontsize=8.0, color="#78909c")
+                        fontsize=9.6, color="#78909c")
     cb = fig.colorbar(im, ax=ax, shrink=0.85)
     cb.set_label("RMSE gain vs unmitigated (factor)")
     ax.set_title("Mitigation gain by method and noise configuration "
-                 "(grey \u2014 = method not applicable)", fontsize=11)
+                 "(grey \u2014 = method not applicable)", fontsize=13.2)
     fig.tight_layout()
     fig.savefig(path, dpi=170)
     plt.close(fig)
@@ -315,8 +363,8 @@ def fig_aeqip_ident(rep, path):
     ax.set_xlabel("target inner product s")
     ax.set_ylabel("loaded inner product")
     ax.set_title("(a) UCRM state prep is exact on\n"
-                 f"the native domain s in [{ta.S_LO}, {ta.S_HI}]", fontsize=9.5)
-    ax.legend(fontsize=8)
+                 f"the native domain s in [{ta.S_LO}, {ta.S_HI}]", fontsize=11.4)
+    ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
     # (b) clean analytic kernel p(m|s)
     ax = axes[1]
@@ -327,7 +375,7 @@ def fig_aeqip_ident(rep, path):
                    cmap="viridis")
     ax.set_xlabel("s")
     ax.set_ylabel("GQAE outcome m")
-    ax.set_title("(b) clean kernel p(m|s), K=8 bins", fontsize=9.5)
+    ax.set_title("(b) clean kernel p(m|s), K=8 bins", fontsize=11.4)
     fig.colorbar(im, ax=ax, shrink=0.85, label="p")
     # (c) frozen-decoder calibration (clean vs noisy input)
     ax = axes[2]
@@ -344,8 +392,8 @@ def fig_aeqip_ident(rep, path):
     ax.set_xlabel("true s")
     ax.set_ylabel("decoded s")
     ax.set_title("(c) frozen noiseless decoder:\ncalibration and noise bias",
-                 fontsize=9.5)
-    ax.legend(fontsize=8)
+                 fontsize=11.4)
+    ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
     fig.tight_layout()
     fig.savefig(path, dpi=170)
@@ -378,7 +426,7 @@ def fig_vqcnni_case(rep, path):
                        cmap="viridis")
         ax.set_xlabel("phi [rad]")
         ax.set_ylabel("excitation sector m")
-        ax.set_title(ttl, fontsize=9.5)
+        ax.set_title(ttl, fontsize=11.4)
         fig.colorbar(im, ax=ax, shrink=0.85, label="p")
     ax = axes[2]
     res = arm["configs"]["depol_readout"]["results"]
@@ -389,10 +437,10 @@ def fig_vqcnni_case(rep, path):
     vals = [vals[i] for i in order]
     ax.barh(np.arange(len(ms)), vals, color=[mcolor(m) for m in ms])
     ax.set_yticks(np.arange(len(ms)))
-    ax.set_yticklabels(ms, fontsize=7.5)
+    ax.set_yticklabels(ms, fontsize=9.0)
     ax.set_xlabel("median SWPE [dB]  (lower = better)")
     ax.set_title("(c) VQ-CNNI robust angular error\n(finite-shot, all trials)",
-                 fontsize=9.5)
+                 fontsize=11.4)
     ax.grid(axis="x", alpha=0.25, lw=0.5)
     fig.tight_layout()
     fig.savefig(path, dpi=170)
@@ -427,8 +475,8 @@ def fig_qrann_case(rep, path):
     ax.set_xlabel("true standardized property")
     ax.set_ylabel("model output  $\\langle 2 Z_2 Z_3\\rangle$")
     ax.set_title(f"(a) noiseless accuracy floor\nR$^2$={m['r2']:.3f}  "
-                 f"RMSE={m['rmse']:.3f}  MAE={m['mae']:.3f}", fontsize=9.5)
-    ax.legend(fontsize=8)
+                 f"RMSE={m['rmse']:.3f}  MAE={m['mae']:.3f}", fontsize=11.4)
+    ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
 
     # (b,c) 4-bin readout of the pooled pair, clean vs noisy
@@ -442,11 +490,11 @@ def fig_qrann_case(rep, path):
                        cmap="viridis", vmin=0.0, vmax=max(Pc.max(), Pn.max()))
         ax.set_xlabel("held-out test row (sorted by property)")
         ax.set_ylabel("bin of measured pair (q2,q3)")
-        ax.set_title(ttl, fontsize=9.5)
+        ax.set_title(ttl, fontsize=11.4)
         fig.colorbar(im, ax=ax, shrink=0.85, label="p")
     tv = float(np.max(np.sum(np.abs(Pc - Pn), axis=-1) / 2.0))
     axes[2].set_title(f"(c) noisy $p_{{gate}}$={p}, $q_{{read}}$={q}\n"
-                      f"max TV vs clean = {tv:.3f}", fontsize=9.5)
+                      f"max TV vs clean = {tv:.3f}", fontsize=11.4)
 
     # (d) folding / ZNE on the same rows
     ax = axes[3]
@@ -461,8 +509,8 @@ def fig_qrann_case(rep, path):
     ax.set_xlabel("held-out test row (sorted by property)")
     ax.set_ylabel("decoded property")
     ax.set_title("(d) strong gate noise: folding shrinks the\nobservable "
-                 "further, ZNE cannot restore it", fontsize=9.5)
-    ax.legend(fontsize=7.5)
+                 "further, ZNE cannot restore it", fontsize=11.4)
+    ax.legend(fontsize=9.0)
     ax.grid(alpha=0.25, lw=0.5)
     fig.tight_layout()
     fig.savefig(path, dpi=170)
@@ -496,12 +544,12 @@ def fig_aeqip_eps(rep, path):
         if r.get("role") == "check":
             ax.axhline(r["tv"], ls=":", lw=1.0, color="#e6550d")
             ax.text(0.62, r["tv"], f"check s={r['s']}: TV={r['tv']:.1e}",
-                    fontsize=7.5, color="#e6550d", va="bottom")
+                    fontsize=9.0, color="#e6550d", va="bottom")
     ax.set_xlabel("surrogate eps")
     ax.set_ylabel("TV(exact dm, analytic kernel)")
     ax.set_title(f"(a) single-eps fit at s=0.5, p={p_ref:.0e}/gate\n"
-                 "(dotted: held-out probes, same eps)", fontsize=9.5)
-    ax.legend(fontsize=8)
+                 "(dotted: held-out probes, same eps)", fontsize=11.4)
+    ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
     # (b) eps_fit vs p with first-principles predictions
     ax = axes[1]
@@ -524,8 +572,8 @@ def fig_aeqip_eps(rep, path):
     ax.set_ylabel("effective eps [%]")
     ax.set_title("(b) fitted eps vs first-principles estimates\n"
                  "(oracle-register errors fold in only partially)",
-                 fontsize=9.5)
-    ax.legend(fontsize=8)
+                 fontsize=11.4)
+    ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
     fig.tight_layout()
     fig.savefig(path, dpi=170)

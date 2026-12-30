@@ -27,6 +27,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
+# lettering +20% over the original defaults (10 pt); canvas/layout unchanged
+plt.rcParams.update({"font.size": 12})
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIGDIR = os.path.join(HERE, "paper", "figures")
 
@@ -39,11 +42,11 @@ C_RETR = "#8c564b"
 C_BLOCK = "#333333"
 C_ARROW = "#555555"
 
-FS_BODY = 9.0      # box / lane text (native; ~4.1 pt at \textwidth, as Fig.3-4)
-FS_SMALL = 8.0     # dense annotations
-FS_LABEL = 9.5     # circuit block / wire labels
-FS_SUB = 10.5      # sub-panel titles
-FS_TITLE = 12.0    # panel titles
+FS_BODY = 10.8      # box / lane text (native; ~4.1 pt at \textwidth, as Fig.3-4)
+FS_SMALL = 9.6     # dense annotations
+FS_LABEL = 11.4     # circuit block / wire labels
+FS_SUB = 12.6      # sub-panel titles
+FS_TITLE = 14.4    # panel titles
 
 
 def box(ax, x0, y0, x1, y1, text, fc="#f7f7f7", ec=C_BLOCK, fs=FS_BODY,
@@ -110,8 +113,8 @@ def panel_a(ax):
     ax.text(17, 88, "generic 2-qubit control", ha="center", fontsize=FS_SUB)
     wire(ax, 4, 31.5, 73, r"$q_0$")
     wire(ax, 4, 31.5, 51, r"$q_1$")
-    cblock(ax, 5.5, 14, 73, 51, "H, RZ($x$)", "#deebf7", fs=8.5)
-    cblock(ax, 17, 26, 73, 51, "RY–CX–RY", "#e5f5e0", fs=8.5)
+    cblock(ax, 5.5, 14, 73, 51, "H, RZ($x$)", "#deebf7", fs=10.2)
+    cblock(ax, 17, 26, 73, 51, "RY–CX–RY", "#e5f5e0", fs=10.2)
     ax.text(21.5, 79.5, r"$\times L$", ha="center", fontsize=FS_LABEL)
     meas(ax, 27.5, 73)
     meas(ax, 27.5, 51)
@@ -207,7 +210,7 @@ def panel_b(ax):
     box(ax, 83, 64, 99, 78, r"estimates $\hat{y}$" "\n(science rows)")
     box(ax, 79, 38, 100, 60, "RMSE vs. truth\nper-method gain:\n"
         r"RMSE$_{\rm none}$/RMSE$_{\rm method}$" "\n"
-        "floor: noiseless RMSE", fs=8.0)
+        "floor: noiseless RMSE", fs=9.6)
     arrow(ax, (78, 71), (83, 71))
     arrow(ax, (91, 64), (91, 60))
     ax.text(91, 32, "scored on held-out rows;\n"

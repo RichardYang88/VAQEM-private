@@ -53,7 +53,7 @@
 \bibitem [{\citenamefont {Cai}\ \emph {et~al.}(2023)\citenamefont {Cai},
   \citenamefont {Babbush}, \citenamefont {Benjamin}, \citenamefont {Endo},
   \citenamefont {Huggins}, \citenamefont {Li}, \citenamefont {McClean},\ and\
-  \citenamefont {O'Brien}}]{cai2023quantum}%
+  \citenamefont {O’Brien}}]{cai2023quantum}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
   {Cai}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Babbush}},
@@ -62,11 +62,12 @@
   {\bibfnamefont {W.~J.}\ \bibnamefont {Huggins}}, \bibinfo {author}
   {\bibfnamefont {Y.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont
   {J.~R.}\ \bibnamefont {McClean}},\ and\ \bibinfo {author} {\bibfnamefont
-  {T.~E.}\ \bibnamefont {O'Brien}},\ }\bibfield  {title} {\bibinfo {title}
+  {T.~E.}\ \bibnamefont {O’Brien}},\ }\bibfield  {title} {\bibinfo {title}
   {Quantum error mitigation},\ }\href
   {https://doi.org/10.1103/RevModPhys.95.045005} {\bibfield  {journal}
-  {\bibinfo  {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {95}},\
-  \bibinfo {pages} {045005} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+  {\bibinfo  {journal} {Reviews of Modern Physics}\ }\textbf {\bibinfo {volume}
+  {95}},\ \bibinfo {pages} {045005} (\bibinfo {year} {2023})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Endo}\ \emph {et~al.}(2021)\citenamefont {Endo},
   \citenamefont {Cai}, \citenamefont {Benjamin},\ and\ \citenamefont
   {Yuan}}]{endo2021hybrid}%
@@ -121,11 +122,12 @@
   {Hindy}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {LaRose}},
   \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Mari}},\ and\ \bibinfo
   {author} {\bibfnamefont {W.~J.}\ \bibnamefont {Zeng}},\ }\bibfield  {title}
-  {\bibinfo {title} {Digital zero-noise extrapolation for quantum error
+  {\bibinfo {title} {Digital zero noise extrapolation for quantum error
   mitigation},\ }in\ \href {https://doi.org/10.1109/QCE49297.2020.00045} {\emph
-  {\bibinfo {booktitle} {2020 IEEE International Conference on Quantum
-  Computing and Engineering (QCE)}}}\ (\bibinfo {year} {2020})\ pp.\ \bibinfo
-  {pages} {306--316}\BibitemShut {NoStop}%
+  {\bibinfo {booktitle} {2020 IEEE international conference on quantum
+  computing and engineering (QCE)}}}\ (\bibinfo {organization} {IEEE},\
+  \bibinfo {year} {2020})\ pp.\ \bibinfo {pages} {306--316}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Bravyi}\ \emph {et~al.}(2021)\citenamefont {Bravyi},
   \citenamefont {Sheldon}, \citenamefont {Kandala}, \citenamefont {McKay},\
   and\ \citenamefont {Gambetta}}]{bravyi2021mitigating}%
@@ -153,19 +155,19 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Quantum}\ }\textbf {\bibinfo
   {volume} {4}},\ \bibinfo {pages} {257} (\bibinfo {year} {2020})}\BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {van~den Berg}\ \emph {et~al.}(2023)\citenamefont
-  {van~den Berg}, \citenamefont {Minev}, \citenamefont {Kandala},\ and\
+\bibitem [{\citenamefont {Van Den~Berg}\ \emph {et~al.}(2023)\citenamefont {Van
+  Den~Berg}, \citenamefont {Minev}, \citenamefont {Kandala},\ and\
   \citenamefont {Temme}}]{vandenberg2023probabilistic}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
-  {van~den Berg}}, \bibinfo {author} {\bibfnamefont {Z.~K.}\ \bibnamefont
-  {Minev}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kandala}},\
-  and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Temme}},\ }\bibfield
-   {title} {\bibinfo {title} {Probabilistic error cancellation with sparse
-  pauli--lindblad models},\ }\href {https://doi.org/10.1038/s41567-023-02042-2}
-  {\bibfield  {journal} {\bibinfo  {journal} {Nature Physics}\ }\textbf
-  {\bibinfo {volume} {19}},\ \bibinfo {pages} {1116} (\bibinfo {year}
-  {2023})}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Van
+  Den~Berg}}, \bibinfo {author} {\bibfnamefont {Z.~K.}\ \bibnamefont {Minev}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kandala}},\ and\ \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Temme}},\ }\bibfield  {title}
+  {\bibinfo {title} {Probabilistic error cancellation with sparse
+  pauli--lindblad models on noisy quantum processors},\ }\href
+  {https://doi.org/10.1038/s41567-023-02042-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature physics}\ }\textbf {\bibinfo {volume} {19}},\ \bibinfo
+  {pages} {1116} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kandala}\ \emph {et~al.}(2019)\citenamefont
   {Kandala}, \citenamefont {Temme}, \citenamefont {C\'orcoles}, \citenamefont
   {Mezzacapo}, \citenamefont {Chow},\ and\ \citenamefont
@@ -412,10 +414,10 @@
   {Yang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Feng}},\ and\
   \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
   {title} {\bibinfo {title} {Image similarity quantum algorithm and its
-  application in image retrieval systems},\ }\href@noop {} {\bibfield
-  {journal} {\bibinfo  {journal} {Entropy}\ }\textbf {\bibinfo {volume} {27}},\
-  \bibinfo {pages} {137} (\bibinfo {year} {2025}{\natexlab{a}})}\BibitemShut
-  {NoStop}%
+  application in image retrieval systems},\ }\href
+  {https://doi.org/10.3390/e27020137} {\bibfield  {journal} {\bibinfo
+  {journal} {Entropy}\ }\textbf {\bibinfo {volume} {27}},\ \bibinfo {pages}
+  {137} (\bibinfo {year} {2025}{\natexlab{a}})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Yang}\ \emph
   {et~al.}(2025{\natexlab{b}})\citenamefont {Yang}, \citenamefont {Zhang},\
   and\ \citenamefont {Wei}}]{yang2025qrann}%
@@ -424,9 +426,10 @@
   {Yang}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Zhang}},\ and\
   \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
   {title} {\bibinfo {title} {A quantum residual attention neural network for
-  high-precision material property prediction},\ }\href@noop {} {\bibfield
-  {journal} {\bibinfo  {journal} {Quantum Information Processing}\ }\textbf
-  {\bibinfo {volume} {24}},\ \bibinfo {pages} {53} (\bibinfo {year}
+  high-precision material property prediction},\ }\href
+  {https://doi.org/10.1007/s11128-025-04670-4} {\bibfield  {journal} {\bibinfo
+  {journal} {Quantum Information Processing}\ }\textbf {\bibinfo {volume}
+  {24}},\ \bibinfo {pages} {53} (\bibinfo {year}
   {2025}{\natexlab{b}})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Yang}\ \emph {et~al.}(2026)\citenamefont {Yang},
   \citenamefont {Feng},\ and\ \citenamefont {Wei}}]{yang2026global}%
@@ -435,9 +438,10 @@
   {Yang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Feng}},\ and\
   \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
   {title} {\bibinfo {title} {Global quantum phase estimation via hybrid
-  quantum--classical learning},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
-   {journal} {arXiv preprint arXiv:2605.25049}\ } (\bibinfo {year}
-  {2026})}\BibitemShut {NoStop}%
+  quantum--classical learning},\ }\bibfield  {journal} {\bibinfo  {journal}
+  {arXiv preprint arXiv:2605.25049}\ }\href
+  {https://doi.org/10.48550/arXiv.2605.25049} {10.48550/arXiv.2605.25049}
+  (\bibinfo {year} {2026})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Huang}\ \emph {et~al.}(2020)\citenamefont {Huang},
   \citenamefont {Kueng},\ and\ \citenamefont {Preskill}}]{huang2020predicting}%
   \BibitemOpen
