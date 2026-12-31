@@ -352,7 +352,7 @@ def fig_aeqip_ident(rep, path):
     arm = rep.get("aeqip", {})
     h = int(arm.get("h", 3))
     fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.3))
-    # (a) UCRM loading exactness inside the native domain
+    # (a) Embedding-layer loading exactness inside the native domain
     ax = axes[0]
     sg = np.linspace(ta.S_LO, ta.S_HI, 80)
     e = ta.af.x1 / np.linalg.norm(ta.af.x1)
@@ -362,7 +362,7 @@ def fig_aeqip_ident(rep, path):
             label=r"$\hat{x}_1\cdot x_2(s)$")
     ax.set_xlabel("target inner product s")
     ax.set_ylabel("loaded inner product")
-    ax.set_title("(a) UCRM state prep is exact on\n"
+    ax.set_title("(a) Embedding-layer state prep is exact on\n"
                  f"the native domain s in [{ta.S_LO}, {ta.S_HI}]", fontsize=11.4)
     ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
@@ -374,7 +374,7 @@ def fig_aeqip_ident(rep, path):
                    extent=(s_cal[0], s_cal[-1], -0.5, 2 ** h - 0.5),
                    cmap="viridis")
     ax.set_xlabel("s")
-    ax.set_ylabel("GQAE outcome m")
+    ax.set_ylabel("AE-QIP outcome m")
     ax.set_title("(b) clean kernel p(m|s), K=8 bins", fontsize=11.4)
     fig.colorbar(im, ax=ax, shrink=0.85, label="p")
     # (c) frozen-decoder calibration (clean vs noisy input)
@@ -571,7 +571,7 @@ def fig_aeqip_eps(rep, path):
     ax.set_xlabel(r"per-gate depolarizing $p$  ($\times 10^{-5}$)")
     ax.set_ylabel("effective eps [%]")
     ax.set_title("(b) fitted eps vs first-principles estimates\n"
-                 "(oracle-register errors fold in only partially)",
+                 "(encoding-register errors fold in only partially)",
                  fontsize=11.4)
     ax.legend(fontsize=9.6)
     ax.grid(alpha=0.25, lw=0.5)
@@ -755,7 +755,7 @@ def caveats_md(rep):
           f"- First-principle estimates: bernoulli `1-(1-p)^G` = "
           f"{pred.get('eps_bernoulli', float('nan')):.4f}; coherence-product "
           f"bound = {pred.get('eps_coherence', float('nan')):.4f}.  Both "
-          "OVER-estimate: errors on the unmeasured oracle register fold into "
+          "OVER-estimate: errors on the unmeasured encoding register fold into "
           "the h-qubit readout marginal only partially -- hence eps is "
           "fitted, not derived from gate counts.",
           "- Held-out consistency (single eps for all s): TV residuals "
@@ -789,7 +789,7 @@ def protocol_md(rep):
         "ZNE (richardson, poly1) / task-native MLE (AE-QIP) / D-VAQEM maps "
         "(linear & mlp; ce, l2, shot-aware mse) / decoder retraining.",
         "- Noise: AE-QIP analytic eps-shrinkage + readout flip, plus an "
-        "exact Aer density-matrix config of the real GQAE circuit "
+        "exact Aer density-matrix config of the real AE-QIP circuit "
         "(per-gate depolarizing); QRANN = the authors' 5-qubit circuit on "
         "their alloy dataset, exact Aer density-matrix with per-gate "
         "depolarizing + analytic 2-bit readout flip and unitary folding "

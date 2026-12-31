@@ -6,7 +6,7 @@ Generated 2026-12-08 23:20:29 from `results/fusion_poc.json`.
 - Run: 2026-12-08 22:51:16  (total 451 s), seed=0, trials=8, calib/test probes=17/13, map iters=400.
 - Frozen noiseless decoders (per arm) + held-out probe grids; multinomial finite-shot sampling per trial (S: AE-QIP 4096, QRANN 1024, VQ-CNNI 1024).  For QRANN the frozen decoder *is* the authors' observable (a linear functional of the measured pair's 4-bin distribution), so nothing is fitted in that arm.
 - Methods: none / readout inversion (known & calibrated) / folded ZNE (richardson, poly1) / task-native MLE (AE-QIP) / D-VAQEM maps (linear & mlp; ce, l2, shot-aware mse) / decoder retraining.
-- Noise: AE-QIP analytic eps-shrinkage + readout flip, plus an exact Aer density-matrix config of the real GQAE circuit (per-gate depolarizing); QRANN = the authors' 5-qubit circuit on their alloy dataset, exact Aer density-matrix with per-gate depolarizing + analytic 2-bit readout flip and unitary folding (1/3/5); VQ-CNNI the original D-VAQEM exact simulator.
+- Noise: AE-QIP analytic eps-shrinkage + readout flip, plus an exact Aer density-matrix config of the real AE-QIP circuit (per-gate depolarizing); QRANN = the authors' 5-qubit circuit on their alloy dataset, exact Aer density-matrix with per-gate depolarizing + analytic 2-bit readout flip and unitary folding (1/3/5); VQ-CNNI the original D-VAQEM exact simulator.
 
 ## Headline (unmitigated vs best)
 

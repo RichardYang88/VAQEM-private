@@ -18,7 +18,7 @@
 ### 3. AE-QIP effective-eps surrogate for per-gate noise
 - Transpiled noisy gate counts: 1q g1=7013, 2q g2=18212, 3q(ccx) g3=9886 (G=35111).
 - Fitted eps (one exact-dm probe, TV-optimal): **0.241**.
-- First-principle estimates: bernoulli `1-(1-p)^G` = 0.2961; coherence-product bound = 0.3217.  Both OVER-estimate: errors on the unmeasured oracle register fold into the h-qubit readout marginal only partially -- hence eps is fitted, not derived from gate counts.
+- First-principle estimates: bernoulli `1-(1-p)^G` = 0.2961; coherence-product bound = 0.3217.  Both OVER-estimate: errors on the unmeasured encoding register fold into the h-qubit readout marginal only partially -- hence eps is fitted, not derived from gate counts.
 - Held-out consistency (single eps for all s): TV residuals s=0.5: 4.7e-02, s=0.2: 3.7e-02, s=0.95: 7.5e-02.
 - Consequence for results: model-based mitigations (linv, eps-surrogate MLE) are evaluated against a *slightly misspecified* channel in the exact-dm config -- exactly the regime where learned distribution-level maps are expected to win; the analytic configs use the kernel as ground truth.
 

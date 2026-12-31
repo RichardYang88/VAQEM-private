@@ -3,7 +3,7 @@ task_aeqip.py -- AE-QIP adapter for the fusion harness.
 
 Task: estimate the cosine similarity s = x1.x2 (unit-norm image vectors) from
 the h-bit output histogram of the QFT-based quantum amplitude estimation
-circuit ``ae_qip_fixed.GQAE_layer`` (K = 2^h bins).
+circuit ``ae_qip_fixed.AEQIP_layer`` (K = 2^h bins).
 
 Why the mitigation study is cheap and exact here
 ------------------------------------------------
@@ -33,7 +33,7 @@ import fusion_lib as fl
 import ae_qip_fixed as af
 
 H_DEFAULT = 3
-N_ORACLE = 4                    # af.GQAE_layer(orcal_qubit=4, aux_qubit=h)
+N_ORACLE = 4                    # af.AEQIP_layer(orcal_qubit=4, aux_qubit=h)
 # AE-QIP native domain: the paper's UCRM state-prep tree (get_degree/Us_gate)
 # is EXACT only for non-negative feature vectors (sin(arccos(x)) >= 0 kills
 # signs of half the components).  x1 > 0 is fixed; a non-negative unit x2 with
@@ -147,11 +147,11 @@ def x2_for_s(s):
 
 
 def dm_gate_count(h=H_DEFAULT):
-    """(n_1q, n_2q, n_3q) noisy gates of the transpiled GQAE circuit."""
+    """(n_1q, n_2q, n_3q) noisy gates of the transpiled AE-QIP circuit."""
     from qiskit import transpile
     from qiskit_aer import AerSimulator
     params = af.get_degree(af.x1, af.x2[0])
-    qc = transpile(af.GQAE_layer(N_ORACLE, h, params),
+    qc = transpile(af.AEQIP_layer(N_ORACLE, h, params),
                    AerSimulator(method="density_matrix"),
                    optimization_level=1)
     ops = qc.count_ops()
@@ -189,13 +189,13 @@ def eps_predictions(g1, g2, g3, p_gate):
 
 def dm_exact_hist(s, h=H_DEFAULT, p_gate=0.0):
     """Exact output histogram from Aer density-matrix simulation of the real
-    GQAE circuit with per-gate depolarising noise p_gate.  Readout flips are
+    AE-QIP circuit with per-gate depolarising noise p_gate.  Readout flips are
     applied analytically afterwards (classical post-processing, equivalent)."""
     from qiskit import transpile
     from qiskit_aer import AerSimulator
     from qiskit_aer.noise import NoiseModel, depolarizing_error
     params = af.get_degree(af.x1, x2_for_s(s))
-    qc = af.GQAE_layer(N_ORACLE, h, params)
+    qc = af.AEQIP_layer(N_ORACLE, h, params)
     qc = qc.remove_final_measurements(inplace=False)
     qc = qc.decompose().decompose()   # flatten Us_layer / c_Ug_gate customs
     qc.save_probabilities(list(range(h)))
@@ -277,7 +277,7 @@ def dm_exact_hists(s_list, h=H_DEFAULT, p_gate=0.0, q=0.0):
 
 def build_case_dm(s_calib, s_test, h=H_DEFAULT, p_gate=0.0, q=0.0):
     """Same schema as :func:`build_case`, but the noisy histograms come from
-    exact density-matrix simulation of the *real* GQAE circuit with per-gate
+    exact density-matrix simulation of the *real* AE-QIP circuit with per-gate
     depolarising noise (the honest arm; ~4 s per probe at h=3)."""
     P_cal = clean_hists(s_calib, h)
     P_test = clean_hists(s_test, h)

@@ -118,9 +118,10 @@ $\Lambda$ deforms the whole distribution.  Second, the distribution itself
 carries redundant information about the noise: a map learned on calibration
 probes, $f_\omega:\Lambda\bm p\mapsto\bm p$, can undo distortions that no
 scalar extrapolation can see.  The latter idea is the premise of
-distribution-level variational error mitigation
-(D-VAQEM), which we demonstrate here for learned quantum
-metrology.
+distribution-level variational quantum error mitigation
+(D-VAQEM), developed in a companion manuscript (in preparation); here we
+extend it across variational model families and demonstrate it for learned
+quantum metrology.
 
 Three questions remain open.  (i) Does the distribution-level advantage
 persist across model families with genuinely different readout structures
@@ -134,11 +135,11 @@ error is silently folded into the mitigation budget?
 
 We answer all three with one fused proof-of-concept (PoC) protocol across
 three arms: the amplitude-estimation quantum inner product (AE-QIP) of
-Ref.~\cite{yang2025aeqip} ($K{=}8$ GQAE outcomes), the quantum
+Ref.~\cite{yang2025aeqip} ($K{=}8$ AE-QIP outcomes), the quantum
 residual-attention neural network (QRANN) of Ref.~\cite{yang2025qrann}
 ($K{=}4$), and the variational quantum--classical neural-network
 interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} in the D-VAQEM
-configuration ($K{=}5$ excitation sectors).  Question (iii) is
+configuration ($K{=}5$ collective-imbalance (Dicke) sectors).  Question (iii) is
 answered by a bit-exact re-implementation of the original QRANN model---its
 circuit, dataset, observable and few-shot training recipe---validated against
 the original software stack to machine precision (Sec.~\ref{sec:qrann}).  Every noisy RMSE in this paper is
@@ -173,7 +174,7 @@ levels}
 
 Each arm prepares a state $\rho(\bm x;\bm\theta)$ with a parametrized circuit
 and measures a pooled outcome $m\in\{1,\dots,K\}$ (a computational-basis
-string, a GQAE outcome register, or an excitation sector).  In the noiseless
+string, an AE-QIP outcome register, or a collective-imbalance sector).  In the noiseless
 limit the estimator is characterized by a conditional distribution
 $\bm p^*(\bm x)=\{p^*_m(\bm x)\}$ over probes $\bm x$ drawn from a held-out
 grid, and by a \emph{frozen} decoder $g$ trained noiselessly, so that the
@@ -260,7 +261,7 @@ Noise models are arm-specific but of one family: independent per-gate
 depolarizing channels of strength $p$ in exact density-matrix simulations,
 plus independent readout bit flips of probability $q$ (analytic in the QRANN
 arm, where the measured pair makes the flip kernel exact), and, for AE-QIP, an
-analytic effective-$\epsilon$ shrinkage kernel of the GQAE outcome
+analytic effective-$\epsilon$ shrinkage kernel of the AE-QIP outcome
 distribution.  Unitary folding for ZNE is implemented by circuit folding at
 $\lambda\in\{1,3,5\}$.  Sections~\ref{sec:models}--\ref{sec:results} use no
 real-hardware backend; all quantum data there come from exact simulators.
@@ -275,14 +276,14 @@ Sec.~\ref{sec:hardware}.
 The AE-QIP arm estimates the inner product $s=\bm x_1\cdot\bm x_2\in[0,1]$ of
 two normalized vectors loaded by uniform controlled rotation
 (UCRM)~\cite{yang2025aeqip}; the loading is exact on the native domain
-$s\in[0.15,0.98]$ (Fig.~\ref{fig:aeqip_ident}(a)).  The GQAE circuit
+$s\in[0.15,0.98]$ (Fig.~\ref{fig:aeqip_ident}(a)).  The AE-QIP circuit
 (4 oracle + 3 auxiliary qubits) is measured on the outcome register, giving a
 $K{=}8$ kernel $p(m\mid s)$ (Fig.~\ref{fig:aeqip_ident}(b)) that is
 analytically invertible by MLE.  Three noise configurations are used:
 (i) \emph{readout\_only}, analytic readout flip $q{=}0.03$ with $\epsilon=0$;
 (ii) \emph{depol\_plus\_readout}, the analytic shrinkage kernel at
 $\epsilon{=}0.25$ plus $q{=}0.03$; and (iii) \emph{exact\_dm\_pgate}, the real
-transpiled GQAE circuit under exact density-matrix simulation (abbreviated
+transpiled AE-QIP circuit under exact density-matrix simulation (abbreviated
 \emph{exact-dm}) with per-gate depolarizing $p{=}10^{-5}$ and $q{=}0.02$.  Configuration (iii) transpiles to
 $G{=}35\,111$ noisy gates (7013 one-qubit, 18\,212 two-qubit, 9886 three-qubit
 Toffoli-type gates),
@@ -384,14 +385,15 @@ Test MAE & $0.086\pm0.017$ & $0.0904\pm0.0184$ \\
 \subsection{VQ-CNNI: learned global phase estimation ($K{=}5$)}
 \label{sec:vqcnni}
 
-The VQ-CNNI arm is the five-qubit ($N{+}1$, $N{=}4$) hybrid
+The VQ-CNNI arm is the four-qubit ($N{=}4$) hybrid
 interferometer of Ref.~\cite{yang2026global} in the D-VAQEM
-setting: the circuit emits excitation-sector statistics
-$p(m\mid\phi)$ over $K{=}5$ sectors and a noiselessly trained neural decoder
-inverts them to $\phi\in[-\pi,\pi)$.  We use the original D-VAQEM exact
-simulator with depolarizing $p{=}0.01$ and readout flip $q{=}0.02$.  This arm
-reproduces the D-VAQEM result inside our unified finite-shot harness and
-extends it with the observable-level and MLE controls.
+setting: the circuit emits collective-imbalance sector statistics
+$p(m\mid\phi)$ over $K{=}N{+}1{=}5$ sectors and a noiselessly trained neural decoder
+inverts them to $\phi\in[-\pi,\pi)$.  We use the D-VAQEM exact simulator of the
+companion manuscript with depolarizing $p{=}0.01$ and readout flip $q{=}0.02$.
+This arm reproduces that manuscript's single-arm D-VAQEM result inside our
+unified finite-shot harness and extends it with the observable-level and MLE
+controls.
 \section{Results: simulated noise benchmarks}
 \label{sec:results}
 
@@ -530,7 +532,7 @@ truth and are not affected.
 \begin{figure*}[!t]
 \includegraphics[width=0.97\textwidth]{figures/fig_aeqip_ident.png}
 \caption{AE-QIP arm structure.  (a) UCRM loading is exact on
-$s\in[0.15,0.98]$.  (b) Clean $K{=}8$ GQAE kernel $p(m\mid s)$.  (c) The
+$s\in[0.15,0.98]$.  (b) Clean $K{=}8$ AE-QIP kernel $p(m\mid s)$.  (c) The
 frozen noiseless decoder reproduces the identity on clean probes (train RMSE
 $0.015$) but is systematically biased on noisy probes
 ($\epsilon{=}0.25$, $q{=}0.03$): the bias that mitigation must remove.}

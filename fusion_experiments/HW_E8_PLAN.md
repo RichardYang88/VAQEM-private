@@ -148,11 +148,11 @@ Total ~169 440 shots.  Artifacts: `results/hw_rep/raw_s{0..4}.json`,
 
 ## Follow-ups (separate budgets, not part of E8)
 
-* AE-QIP arm on hardware: `GQAE_layer(4, h)` needs `h + 4 = 7` qubits for
+* AE-QIP arm on hardware: `AEQIP_layer(4, h)` needs `h + 4 = 7` qubits for
   `h=3` (4 oracle + 3 auxiliary) and transpiles to ~35k gates including `ccx`
   -- far beyond a single-shot-friendly budget, so it would need circuit
   cutting or a smaller `h`. The platform does support mid-circuit measurement,
-  which the GQAE protocol requires.
+  which the AE-QIP protocol requires.
 * VQ-CNNI arm on hardware: `N+1 = 5` qubits, but its decoder is trained on the
   D-VAQEM exact simulator, so the calibration set must be shipped too.
 
