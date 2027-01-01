@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  1 JAN 2027 10:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  1 JAN 2027 12:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -480,60 +480,61 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 307.
 
-[3]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 336.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 336.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 419.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 419.
-
-[4]
-<figures/fig_rmse_panels.png, id=251, 1120.185pt x 614.295pt>
-File: figures/fig_rmse_panels.png Graphic file (type png)
-<use figures/fig_rmse_panels.png>
-Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 478.
-(pdftex.def)             Requested size: 435.32716pt x 238.73047pt.
-<figures/fig_improvement_heat.png, id=255, 621.522pt x 614.295pt>
-File: figures/fig_improvement_heat.png Graphic file (type png)
-<use figures/fig_improvement_heat.png>
-Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 4
-89.
-(pdftex.def)             Requested size: 374.38162pt x 370.03271pt.
-<figures/fig_qrann_case.png, id=257, 1336.995pt x 303.534pt>
-File: figures/fig_qrann_case.png Graphic file (type png)
-<use figures/fig_qrann_case.png>
-Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 526.
-(pdftex.def)             Requested size: 422.26787pt x 95.86382pt.
- [5 <./figures/fig_rmse_panels.png>] [6 <./figures/fig_improvement_heat.png> <.
-/figures/fig_qrann_case.png>]
-<figures/fig_aeqip_ident.png, id=274, 1084.05pt x 310.761pt>
+<figures/fig_aeqip_ident.png, id=205, 1084.05pt x 310.761pt>
 File: figures/fig_aeqip_ident.png Graphic file (type png)
 <use figures/fig_aeqip_ident.png>
-Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 567.
+Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 338.
 (pdftex.def)             Requested size: 422.26787pt x 121.0493pt.
-<figures/fig_aeqip_eps.png, id=275, 831.105pt x 317.988pt>
+[3]
+<figures/fig_aeqip_eps.png, id=222, 831.105pt x 317.988pt>
 File: figures/fig_aeqip_eps.png Graphic file (type png)
 <use figures/fig_aeqip_eps.png>
-Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 577.
+Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 348.
 (pdftex.def)             Requested size: 422.26787pt x 161.56036pt.
- [7 <./figures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>]
-<figures/fig_vqcnni_case.png, id=288, 1084.05pt x 310.761pt>
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 361.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 361.
+
+[4 <./figures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>]
+<figures/fig_qrann_case.png, id=243, 1336.995pt x 303.534pt>
+File: figures/fig_qrann_case.png Graphic file (type png)
+<use figures/fig_qrann_case.png>
+Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 425.
+(pdftex.def)             Requested size: 422.26787pt x 95.86382pt.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 458.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 458.
+
+[5 <./figures/fig_qrann_case.png>]
+<figures/fig_rmse_panels.png, id=268, 1120.185pt x 614.295pt>
+File: figures/fig_rmse_panels.png Graphic file (type png)
+<use figures/fig_rmse_panels.png>
+Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 519.
+(pdftex.def)             Requested size: 435.32716pt x 238.73047pt.
+<figures/fig_improvement_heat.png, id=271, 621.522pt x 614.295pt>
+File: figures/fig_improvement_heat.png Graphic file (type png)
+<use figures/fig_improvement_heat.png>
+Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 5
+32.
+(pdftex.def)             Requested size: 374.38162pt x 370.03271pt.
+ [6 <./figures/fig_rmse_panels.png>] [7 <./figures/fig_improvement_heat.png>]
+<figures/fig_vqcnni_case.png, id=294, 1084.05pt x 310.761pt>
 File: figures/fig_vqcnni_case.png Graphic file (type png)
 <use figures/fig_vqcnni_case.png>
-Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 611.
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 625.
 (pdftex.def)             Requested size: 435.32716pt x 124.79533pt.
- [8 <./figures/fig_vqcnni_case.png>] [9] [10] [11] [12]
-[13] [14] [15] (./main.bbl [16]) [17] (./main.aux)
+ [8 <./figures/fig_vqcnni_case.png>] [9]
+[10] [11] [12] [13] [14] [15] (./main.bbl [16]) [17] (./main.aux)
 
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.72pt have occurred.
@@ -542,13 +543,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 3774FBF879E3173C4A1E65AEE2ACDDFF;6868.
  ) 
 Here is how much of TeX's memory you used:
- 11065 strings out of 480247
- 168756 string characters out of 5896150
- 491241 words of memory out of 5000000
- 28715 multiletter control sequences out of 15000+600000
- 486496 words of font info for 93 fonts, out of 8000000 for 9000
+ 11063 strings out of 480247
+ 168723 string characters out of 5896150
+ 493763 words of memory out of 5000000
+ 28713 multiletter control sequences out of 15000+600000
+ 486328 words of font info for 92 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,12n,77p,1753b,582s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 75i,12n,77p,1753b,562s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texliv
@@ -577,10 +578,10 @@ live/texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb></usr/share/texlive/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texlive/texmf-dist/font
 s/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (17 pages, 1384686 bytes).
+Output written on main.pdf (17 pages, 1385678 bytes).
 PDF statistics:
- 567 PDF objects out of 1000 (max. 8388607)
- 460 compressed objects within 5 object streams
+ 573 PDF objects out of 1000 (max. 8388607)
+ 465 compressed objects within 5 object streams
  120 named destinations out of 1000 (max. 500000)
  247 words of extra memory for PDF output out of 10000 (max. 10000000)
 

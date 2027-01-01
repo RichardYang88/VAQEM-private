@@ -377,9 +377,12 @@ def fig_aeqip_ident(rep, path):
     ax.set_ylabel("AE-QIP outcome m")
     ax.set_title("(b) clean kernel p(m|s), K=8 bins", fontsize=11.4)
     fig.colorbar(im, ax=ax, shrink=0.85, label="p")
-    # (c) frozen-decoder calibration (clean vs noisy input)
+    # (c) frozen-decoder calibration (clean vs noisy input).  Use the same
+    # training-set size as the recorded run so the plotted decoder (and its
+    # train-RMSE label) is the one scored in the results tables.
     ax = axes[2]
-    dec = ta.build_decoder(h, n_train=600)
+    n_train = int(rep.get("meta", {}).get("args", {}).get("dec_train", 1600))
+    dec = ta.build_decoder(h, n_train=n_train)
     s_test = ta.s_probe_grid(13, offset=True)
     Pc = np.asarray(ta.clean_hists(s_test, h))
     pred_c = fl.dec_predict(dec, Pc)

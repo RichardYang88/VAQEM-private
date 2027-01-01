@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  1 JAN 2027 10:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  1 JAN 2027 12:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -283,122 +283,109 @@ Underfull \hbox (badness 1721) in paragraph at lines 194--204
  es-ti-mates
  []
 
-[2] [3]
-<figures/fig_rmse_panels.png, id=32, 1120.185pt x 614.295pt>
+[2]
+<figures/fig_aeqip_ident.png, id=28, 1084.05pt x 310.761pt>
+File: figures/fig_aeqip_ident.png Graphic file (type png)
+<use figures/fig_aeqip_ident.png>
+Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 304.
+(pdftex.def)             Requested size: 494.70062pt x 141.81375pt.
+<figures/fig_aeqip_eps.png, id=30, 831.105pt x 317.988pt>
+File: figures/fig_aeqip_eps.png Graphic file (type png)
+<use figures/fig_aeqip_eps.png>
+Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 314.
+(pdftex.def)             Requested size: 494.70062pt x 189.27556pt.
+<figures/fig_qrann_case.png, id=31, 1336.995pt x 303.534pt>
+File: figures/fig_qrann_case.png Graphic file (type png)
+<use figures/fig_qrann_case.png>
+Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 392.
+(pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
+ [3] [4 <./figures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>]
+<figures/fig_rmse_panels.png, id=42, 1120.185pt x 614.295pt>
 File: figures/fig_rmse_panels.png Graphic file (type png)
 <use figures/fig_rmse_panels.png>
-Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 445.
+Package pdftex.def Info: figures/fig_rmse_panels.png  used on input line 486.
 (pdftex.def)             Requested size: 510.0pt x 279.68275pt.
-<figures/fig_improvement_heat.png, id=34, 621.522pt x 614.295pt>
+<figures/fig_improvement_heat.png, id=43, 621.522pt x 614.295pt>
 File: figures/fig_improvement_heat.png Graphic file (type png)
 <use figures/fig_improvement_heat.png>
 Package pdftex.def Info: figures/fig_improvement_heat.png  used on input line 4
-56.
+99.
 (pdftex.def)             Requested size: 211.56015pt x 209.10124pt.
-<figures/fig_qrann_case.png, id=35, 1336.995pt x 303.534pt>
-File: figures/fig_qrann_case.png Graphic file (type png)
-<use figures/fig_qrann_case.png>
-Package pdftex.def Info: figures/fig_qrann_case.png  used on input line 493.
-(pdftex.def)             Requested size: 494.70062pt x 112.31044pt.
- [4]
-<figures/fig_aeqip_ident.png, id=39, 1084.05pt x 310.761pt>
-File: figures/fig_aeqip_ident.png Graphic file (type png)
-<use figures/fig_aeqip_ident.png>
-Package pdftex.def Info: figures/fig_aeqip_ident.png  used on input line 534.
-(pdftex.def)             Requested size: 494.70062pt x 141.81375pt.
- [5 <./figures/fig_rmse_panels.png>]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 542.
+[5 <./figures/fig_qrann_case.png>] [6 <./figures/fig_rmse_panels.png>]
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 590.
 
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 542.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 590.
 
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 
-<figures/fig_aeqip_eps.png, id=44, 831.105pt x 317.988pt>
-File: figures/fig_aeqip_eps.png Graphic file (type png)
-<use figures/fig_aeqip_eps.png>
-Package pdftex.def Info: figures/fig_aeqip_eps.png  used on input line 544.
-(pdftex.def)             Requested size: 494.70062pt x 189.27556pt.
-
-Underfull \hbox (badness 2165) in paragraph at lines 559--576
-[]\OT1/cmr/m/n/10 Under $\OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 
-:\OT1/cmr/m/n/10 01$, $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\
-OT1/cmr/m/n/10 02$ the un-mit-i-gated wrapped
- []
-
-
-Underfull \hbox (badness 1048) in paragraph at lines 559--576
-\OT1/cmr/m/n/10 learned distribution-level maps and de-coder re-train-
- []
-
-<figures/fig_vqcnni_case.png, id=45, 1084.05pt x 310.761pt>
+<figures/fig_vqcnni_case.png, id=52, 1084.05pt x 310.761pt>
 File: figures/fig_vqcnni_case.png Graphic file (type png)
 <use figures/fig_vqcnni_case.png>
-Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 578.
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 592.
 (pdftex.def)             Requested size: 510.0pt x 146.19994pt.
 
-Underfull \hbox (badness 3713) in paragraph at lines 595--602
+Underfull \hbox (badness 3713) in paragraph at lines 609--616
 []\OT1/cmr/m/n/10 Observable-level ZNE is struc-turally lim-ited for
  []
 
 
-Underfull \hbox (badness 1735) in paragraph at lines 595--602
+Underfull \hbox (badness 1735) in paragraph at lines 609--616
 \OT1/cmr/m/n/10 nel (read-out flip, clas-si-cal post-processing) is fold-
  []
 
-[6 <./figures/fig_improvement_heat.png>] [7 <./figures/fig_qrann_case.png> <./f
-igures/fig_aeqip_ident.png> <./figures/fig_aeqip_eps.png>] [8 <./figures/fig_vq
-cnni_case.png>]
+[7 <./figures/fig_improvement_heat.png>] [8 <./figures/fig_vqcnni_case.png>]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 762.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 776.
 
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 762.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 776.
 
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 
 
-Underfull \hbox (badness 2762) in paragraph at lines 817--835
+Underfull \hbox (badness 2762) in paragraph at lines 831--849
  \OT1/cmr/m/it/10 b. Choice of sim-u-la-tor noise fam-ily.[] \OT1/cmr/m/n/10 Th
 e scan
  []
 
 [9] [10]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 999.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 975.
 
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 999.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 975.
 
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 
 
-Underfull \hbox (badness 1960) in paragraph at lines 1008--1014
+Underfull \hbox (badness 1960) in paragraph at lines 1022--1028
 []\OT1/cmr/m/n/10 The depth-dependent fail-ure is a hard-ware phe-
  []
 
 [11]
-Underfull \hbox (badness 2142) in paragraph at lines 1072--1074
+Underfull \hbox (badness 2142) in paragraph at lines 1086--1088
 []\OT1/cmr/m/n/10 The code sup-port-ing the find-ings of this study
  []
 
 [12]
-Underfull \hbox (badness 6252) in paragraph at lines 1332--1339
+Underfull \hbox (badness 6252) in paragraph at lines 1346--1353
  []\OT1/cmr/m/n/7 The bin bias is di-rec-tional, not a uni-form com-pres-
  []
 
 
-Underfull \hbox (badness 4416) in paragraph at lines 1332--1339
+Underfull \hbox (badness 4416) in paragraph at lines 1346--1353
  \OT1/cmr/m/n/7 sion. The fold-1 mean bin off-sets (hard-ware $\OMS/cmsy/m/n/7 
 ^^@$ \OT1/cmr/m/n/7 ex-
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 1339--1348
+Underfull \hbox (badness 1178) in paragraph at lines 1353--1362
  \OT1/cmr/m/n/7 chunk mean-row $[]$ to the noise-less ker-nel is $0\OML/cmm/m/i
 t/7 :\OT1/cmr/m/n/7 389$ (CI
  []
@@ -420,13 +407,13 @@ Underfull \hbox (badness 4713) in paragraph at lines 533--539
 
 ) [15] (./main.aux) ) 
 Here is how much of TeX's memory you used:
- 4864 strings out of 480247
- 69515 string characters out of 5896150
- 420279 words of memory out of 5000000
- 22751 multiletter control sequences out of 15000+600000
+ 4865 strings out of 480247
+ 69526 string characters out of 5896150
+ 421088 words of memory out of 5000000
+ 22752 multiletter control sequences out of 15000+600000
  482929 words of font info for 79 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 55i,10n,62p,1728b,351s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 55i,10n,62p,1728b,371s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 bx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb
@@ -452,7 +439,7 @@ sfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
 cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmt
 t8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (15 pages, 1358079 bytes).
+Output written on main.pdf (15 pages, 1358603 bytes).
 PDF statistics:
  202 PDF objects out of 1000 (max. 8388607)
  117 compressed objects within 2 object streams

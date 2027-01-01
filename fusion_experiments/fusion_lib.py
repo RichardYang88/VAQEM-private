@@ -37,9 +37,7 @@ import autograd
 import autograd.numpy as anp
 
 DVAQEM_CODE = "/home/yqc/github/D-VAQEM/code"
-AEQIP_DIR = ("/home/yqc/github/VAQEM/"
-             "Image_similarity_quantum_algorithm_and_its_application_in_"
-             "image_retrieval_system/Q_img_retrieval")
+AEQIP_DIR = "/home/yqc/github/VAQEM/Q_img_retrieval"
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "results")
 

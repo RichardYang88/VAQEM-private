@@ -1,7 +1,7 @@
 \documentclass[aps,pra,reprint,superscriptaddress,floatfix,longbibliography,nofootinbib]{revtex4-2}
 %DIF LATEXDIFF DIFFERENCE FILE
 %DIF DEL /tmp/main_orig.tex   Thu Dec 31 20:22:20 2026
-%DIF ADD main.tex             Fri Jan  1 10:26:38 2027
+%DIF ADD main.tex             Fri Jan  1 11:24:12 2027
 
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -139,7 +139,8 @@ re-implemented bit-exactly and verified against the original software stack,
 so every mitigated error is measured against a reproducible noiseless
 reference.  In simulated noise benchmarks replicated over four sampling seeds,
 learned distribution-level maps are the only method class that improves every
-configuration, with best-map gains of $1.9$--$8.0$ (up to $\sim 8$-fold for \texttt{dvaqem\_linear\_mse} on VQ-CNNI); folding with zero-noise
+configuration, with best-map gains of $1.9$--$8.0$\DIFdelbegin \DIFdel{(up to $\sim 8$-fold for }\texttt{\DIFdel{dvaqem\_linear\_mse}} %DIFAUXCMD
+\DIFdel{on VQ-CNNI)}\DIFdelend ; folding with zero-noise
 extrapolation is structurally capped on distribution-valued readouts, and
 model-based maximum likelihood is sharp but brittle, winning only when its
 noise model is exact.  A single execution of the same protocol on a

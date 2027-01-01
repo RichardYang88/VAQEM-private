@@ -49,41 +49,41 @@
 \newlabel{sec:aeqip}{{III\,A}{3}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {B}QRANN: verified re-implementation of the original model ($K{=}4$)}{3}{}}
 \newlabel{sec:qrann}{{III\,B}{3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}VQ-CNNI: learned global phase estimation ($K{=}5$)}{3}{}}
+\newlabel{sec:vqcnni}{{III\,C}{3}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces AE-QIP arm structure. (a) Embedding-layer loading is exact on $s\in [0.15,0.98]$. (b) Clean $K{=}8$ AE-QIP kernel $p(m\mid s)$. (c) The frozen noiseless decoder reproduces the identity on clean probes (train RMSE $0.015$) but is systematically biased on noisy probes ($\epsilon {=}0.25$, $q{=}0.03$): the bias that mitigation must remove.}}{4}{}}
+\newlabel{fig:aeqip_ident}{{1}{4}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Effective-$\epsilon $ surrogate for the exact-dm AE-QIP configuration. (a) Total-variation distance between the exact density-matrix kernel and the analytic surrogate as a function of $\epsilon $ (single-probe fit at $s{=}0.5$); the optimum $\epsilon _{\rm  fit}{=}0.241$ (dotted lines: held-out probes at $s{=}0.2,0.95$ with the same $\epsilon $). (b) Fitted $\epsilon $ versus gate-count estimates $1-(1-p)^G$ and the coherence-product bound: both overestimate, because encoding-register errors fold into the measured marginal only partially.}}{4}{}}
+\newlabel{fig:aeqip_eps}{{2}{4}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Equivalence of the re-implementation with the original QRANN stack\nobreakspace  {}\cite  {yang2025qrann}. ``Gate slots'' compares the decomposed gate list against the qiskit-1.0.2 build: no qubit-map mismatch in 78 slots; 38 slots differ only in gate representation (e.g.\ $u2(0,\pi )$ vs $u(\pi /2,0,\pi )$), which the unitary check confirms to be exact. The cross-training row re-runs three few-shot subsets in the original environment with identical circuit, data, initialization and optimizer settings.}}{4}{}}
 \newlabel{tab:equiv}{{I}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Few-shot reproduction of the original QRANN results\nobreakspace  {}\cite  {yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters): reported Table\nobreakspace  {}4 versus our re-execution (mean $\pm $ std over subsets). The circuit-depth row records a convention difference: the original depth 14 is not reproducible from the released code path; our decomposed circuit has depth 39 (ansatz 30, size 66), and the unitary equivalence of Table\nobreakspace  {}I{}{}{}\hbox {} shows the two represent the same unitary.}}{4}{}}
-\newlabel{tab:repro}{{II}{4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}VQ-CNNI: learned global phase estimation ($K{=}5$)}{4}{}}
-\newlabel{sec:vqcnni}{{III\,C}{4}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results: simulated noise benchmarks}{4}{}}
-\newlabel{sec:results}{{IV}{4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A}Headline: unmitigated versus best method}{4}{}}
-\newlabel{sec:headline}{{IV\,A}{4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}QRANN arm: why zero-noise extrapolation fails on a distribution-valued readout}{4}{}}
-\newlabel{sec:res_qrann}{{IV\,B}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Headline results: unmitigated RMSE versus the best method per configuration (reference run, mean over 8 trials; std in Appendix\nobreakspace  {}A{}{}{}\hbox {}, seed spread in Appendix\nobreakspace  {}B{}{}{}\hbox {}). Noise: analytic kernels (aeqip rows 1--2) or exact density-matrix per-gate depolarizing $p$ plus readout flip $q$. Shots $S$ per trial per fold. Gain is a dimensionless factor (unmitigated RMSE / mitigated RMSE).}}{5}{}}
-\newlabel{tab:summary}{{III}{5}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Finite-shot RMSE by method for all six configurations (linear scale, reference run); each bar is labelled at its right end with the gain (factor) versus unmitigated. Grey bars mark the unmitigated baseline. The ordering of method classes---model-based MLE, observable-level, distribution-level---rearranges itself configuration by configuration, as quantified in Table\nobreakspace  {}III{}{}{}\hbox {}.}}{5}{}}
-\newlabel{fig:rmse_panels}{{1}{5}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces QRANN arm case study (frozen original model, subset 1). (a) Noiseless error floor on the 13 protocol rows: RMSE $0.1385$. (b) Clean four-bin distribution of the measured pair across probes. (c) The same probes under $p{=}0.03$, $q{=}0.05$: the histogram is displaced by up to $\mathrm  {TV}=0.308$. (d) Decoded property per held-out test row (strong noise) at folds $\lambda \in \{1,3,5\}$ and after Richardson extrapolation: folding contracts the observable $2Z_2Z_3$ monotonically toward zero while the readout flip is fold-invariant, so the $\lambda \to 0$ extrapolation is an intercept estimate from noisy folded circuits rather than a noise removal.}}{5}{}}
+\newlabel{fig:qrann_case}{{3}{5}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Few-shot reproduction of the original QRANN results\nobreakspace  {}\cite  {yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters): reported Table\nobreakspace  {}4 versus our re-execution (mean $\pm $ std over subsets). The circuit-depth row records a convention difference: the original depth 14 is not reproducible from the released code path; our decomposed circuit has depth 39 (ansatz 30, size 66), and the unitary equivalence of Table\nobreakspace  {}I{}{}{}\hbox {} shows the two represent the same unitary.}}{5}{}}
+\newlabel{tab:repro}{{II}{5}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results: simulated noise benchmarks}{5}{}}
+\newlabel{sec:results}{{IV}{5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Headline: unmitigated versus best method}{5}{}}
+\newlabel{sec:headline}{{IV\,A}{5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}QRANN arm: why zero-noise extrapolation fails on a distribution-valued readout}{5}{}}
+\newlabel{sec:res_qrann}{{IV\,B}{5}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {C}AE-QIP arm: model-based mitigation is sharp but brittle}{5}{}}
 \newlabel{sec:res_aeqip}{{IV\,C}{5}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {a}Surrogate kernel (AE-QIP).}{5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Headline results: unmitigated RMSE versus the best method per configuration (reference run, mean over 8 trials; std in Appendix\nobreakspace  {}A{}{}{}\hbox {}, seed spread in Appendix\nobreakspace  {}B{}{}{}\hbox {}). Noise: analytic kernels (aeqip rows 1--2) or exact density-matrix per-gate depolarizing $p$ plus readout flip $q$. Shots $S$ per trial per fold. Gain is a dimensionless factor (unmitigated RMSE / mitigated RMSE).}}{6}{}}
+\newlabel{tab:summary}{{III}{6}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Finite-shot RMSE by method for all six configurations (linear scale, reference run); each bar is labelled at its right end with the gain (factor) versus unmitigated. Grey bars mark the unmitigated baseline. Top row: the three AE-QIP configurations (readout\_only, depol\_plus\_readout, exact\_dm\_pgate); bottom row: QRANN mild, QRANN strong and VQ-CNNI. The ordering of method classes---model-based MLE, observable-level, distribution-level---rearranges itself configuration by configuration, as quantified in Table\nobreakspace  {}III{}{}{}\hbox {}.}}{6}{}}
+\newlabel{fig:rmse_panels}{{4}{6}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {a}Surrogate kernel (AE-QIP).}{6}{}}
 \citation{kjaergaard2020superconducting}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Mitigation gain (factor) by method (rows) and configuration (columns), reference run; grey cells with an em dash mark methods not applicable to that arm (N/A, not zero gain). Readout inversion and MLE change sign of usefulness across columns; the best D-VAQEM map is positive in every configuration, while the shot-aware linear-mse variant dips below unity in the weakest-noise AE-QIP configuration.}}{6}{}}
-\newlabel{fig:heat}{{2}{6}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D}VQ-CNNI arm: reproduction of D-VAQEM with controls}{6}{}}
-\newlabel{sec:res_vqcnni}{{IV\,D}{6}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {E}Cross-arm synthesis}{6}{}}
-\newlabel{sec:synthesis}{{IV\,E}{6}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {a}Sampling and seeds.}{6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Real-hardware execution (E8): negative result and noise-regime diagnosis}{6}{}}
-\newlabel{sec:hardware}{{V}{6}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces QRANN arm case study (frozen original model, subset 1). (a) Noiseless error floor on the 13 protocol rows: RMSE $0.1385$. (b) Clean four-bin distribution of the measured pair across probes. (c) The same probes under $p{=}0.03$, $q{=}0.05$: the histogram is displaced by up to $\mathrm  {TV}=0.308$. (d) Observable $2Z_2Z_3$ versus folding factor $\lambda \in \{1,3,5\}$: monotone contraction toward zero with a fold-invariant readout flip, so the $\lambda \to 0$ extrapolation is an intercept estimate from noisy folded circuits rather than a noise removal.}}{7}{}}
-\newlabel{fig:qrann_case}{{3}{7}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces AE-QIP arm structure. (a) Embedding-layer loading is exact on $s\in [0.15,0.98]$. (b) Clean $K{=}8$ AE-QIP kernel $p(m\mid s)$. (c) The frozen noiseless decoder reproduces the identity on clean probes (train RMSE $0.015$) but is systematically biased on noisy probes ($\epsilon {=}0.25$, $q{=}0.03$): the bias that mitigation must remove.}}{7}{}}
-\newlabel{fig:aeqip_ident}{{4}{7}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Effective-$\epsilon $ surrogate for the exact-dm AE-QIP configuration. (a) Total-variation distance between the exact density-matrix kernel and the analytic surrogate as a function of $\epsilon $; the optimum $\epsilon _{\rm  fit}{=}0.241$ (dotted lines: held-out probes at $s{=}0.2,0.95$ with the same $\epsilon $). (b) Fitted $\epsilon $ versus gate-count estimates $1-(1-p)^G$ and the coherence-product bound: both overestimate, because encoding-register errors fold into the measured marginal only partially.}}{7}{}}
-\newlabel{fig:aeqip_eps}{{5}{7}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Mitigation gain (factor) by method (rows) and configuration (columns), reference run; grey cells with an em dash mark methods not applicable to that arm (N/A, not zero gain). Readout inversion and MLE change sign of usefulness across columns; the best D-VAQEM map exceeds unity in every configuration, while the shot-aware linear-mse variant is the weakest map in the weakest-noise AE-QIP configuration, where it falls below unity (gain $0.80$; pooled over the four seeds it is significantly harmful, Appendix\nobreakspace  {}B{}{}{}\hbox {}).}}{7}{}}
+\newlabel{fig:heat}{{5}{7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}VQ-CNNI arm: reproduction of D-VAQEM with controls}{7}{}}
+\newlabel{sec:res_vqcnni}{{IV\,D}{7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}Cross-arm synthesis}{7}{}}
+\newlabel{sec:synthesis}{{IV\,E}{7}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {a}Sampling and seeds.}{7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Real-hardware execution (E8): negative result and noise-regime diagnosis}{7}{}}
+\newlabel{sec:hardware}{{V}{7}{}{}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces VQ-CNNI arm. (a) Clean sector probabilities $p(m\mid \phi )$; (b) the same under $p{=}0.01$, $q{=}0.02$; (c) wrap-robust median SWPE (dB, lower is better) by method over all trials: distribution-level methods gain $15$--$17$ dB over the unmitigated baseline, ZNE about $10$ dB.}}{8}{}}
 \newlabel{fig:vqcnni_case}{{6}{8}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces E8 hardware quota budget at the current default size. Calibration rows exclude the model's own few-shot training subset; science rows are held-out.}}{8}{}}
@@ -143,15 +143,15 @@
 \bibcite{arute2019quantum}{{11}{2019}{{Arute\ \emph  {et~al.}}}{{Arute, Arya, Babbush, Bacon, Bardin, Barends, Biswas, Boixo, Brandao, Buell \emph  {et~al.}}}}
 \bibcite{zhong2020quantum}{{12}{2020}{{Zhong\ \emph  {et~al.}}}{{Zhong, Wang, Deng, Chen, Peng, Luo, Qin, Wu, Ding, Hu \emph  {et~al.}}}}
 \bibcite{kim2023evidence}{{13}{2023}{{Kim\ \emph  {et~al.}}}{{Kim, Eddins, Anand, Wei, van~den Berg, Rosenblatt, Nayfeh, Wu, Zaletel, Temme,\ and\ Kandala}}}
-\bibcite{preskill2018quantum}{{14}{2018}{{Preskill}}{{}}}
-\bibcite{cerezo2021variational}{{15}{2021}{{Cerezo\ \emph  {et~al.}}}{{Cerezo, Arrasmith, Babbush, Benjamin, Endo, Fujii, McClean, Mitarai, Yuan, Cincio,\ and\ Coles}}}
-\bibcite{bharti2022noisy}{{16}{2022}{{Bharti\ \emph  {et~al.}}}{{Bharti, Cervera-Lierta, Kyaw, Haug, Alperin-Lea, Anand, Degroote, Lim, Kottmann \emph  {et~al.}}}}
-\bibcite{mcardle2020quantum}{{17}{2020}{{McArdle\ \emph  {et~al.}}}{{McArdle, Endo, Aspuru-Guzik, Benjamin,\ and\ Yuan}}}
 \@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces Best distribution-level map gain (unmitigated/mitigated RMSE) under protocol sensitivity passes at seed\nobreakspace  {}0: map-training iterations $200/400/800$ (default $400$) and calibration-set size $9/17/25$ (default $17$). The best-map gain exceeds unity in every cell; the iter-400 and calib-17 columns are the reference run of Table\nobreakspace  {}X{}{}{}\hbox {}.}}{14}{}}
 \newlabel{tab:sens}{{XI}{14}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {D}Reproducibility and data availability}{14}{}}
 \newlabel{app:repro}{{D}{14}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {}References}{14}{}}
+\bibcite{preskill2018quantum}{{14}{2018}{{Preskill}}{{}}}
+\bibcite{cerezo2021variational}{{15}{2021}{{Cerezo\ \emph  {et~al.}}}{{Cerezo, Arrasmith, Babbush, Benjamin, Endo, Fujii, McClean, Mitarai, Yuan, Cincio,\ and\ Coles}}}
+\bibcite{bharti2022noisy}{{16}{2022}{{Bharti\ \emph  {et~al.}}}{{Bharti, Cervera-Lierta, Kyaw, Haug, Alperin-Lea, Anand, Degroote, Lim, Kottmann \emph  {et~al.}}}}
+\bibcite{mcardle2020quantum}{{17}{2020}{{McArdle\ \emph  {et~al.}}}{{McArdle, Endo, Aspuru-Guzik, Benjamin,\ and\ Yuan}}}
 \bibcite{peruzzo2014variational}{{18}{2014}{{Peruzzo\ \emph  {et~al.}}}{{Peruzzo, McClean, Shadbolt, Yung, Zhou, Love, Aspuru-Guzik,\ and\ O'Brien}}}
 \bibcite{mcclean2016theory}{{19}{2016}{{McClean\ \emph  {et~al.}}}{{McClean, Romero, Babbush,\ and\ Aspuru-Guzik}}}
 \bibcite{caves1981quantum}{{20}{1981}{{Caves}}{{}}}

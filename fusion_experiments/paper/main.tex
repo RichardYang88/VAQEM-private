@@ -55,7 +55,7 @@ re-implemented bit-exactly and verified against the original software stack,
 so every mitigated error is measured against a reproducible noiseless
 reference.  In simulated noise benchmarks replicated over four sampling seeds,
 learned distribution-level maps are the only method class that improves every
-configuration, with best-map gains of $1.9$--$8.0$ (up to $\sim 8$-fold for \texttt{dvaqem\_linear\_mse} on VQ-CNNI); folding with zero-noise
+configuration, with best-map gains of $1.9$--$8.0$; folding with zero-noise
 extrapolation is structurally capped on distribution-valued readouts, and
 model-based maximum likelihood is sharp but brittle, winning only when its
 noise model is exact.  A single execution of the same protocol on a
@@ -286,12 +286,37 @@ effective $\epsilon$ against one exact-dm probe gives
 $\epsilon_{\rm fit}{=}0.241$ (total-variation
 residual $\tv=4.7\times10^{-2}$, Fig.~\ref{fig:aeqip_eps}(a)), whereas estimates from 
 gate counts, $1-(1-p)^G=0.296$ and the coherence-product bound
-$0.322$, overestimate it because errors on the unmeasured encoding register fold
+$0.322$, overestimate it (Fig.~\ref{fig:aeqip_eps}(b)) because errors on the
+unmeasured encoding register fold
 into the readout marginal only partially.  Held-out probes confirm a single
 $\epsilon$ for all $s$ (residuals $3.7$--$7.5\times10^{-2}$).  Configuration
 (iii) is therefore a deliberately misspecified model-based setting:
 exactly the regime in which learned distribution-level maps should overtake
 kernel-based MLE.
+
+\begin{figure*}[!t]
+\includegraphics[width=0.97\textwidth]{figures/fig_aeqip_ident.png}
+\caption{AE-QIP arm structure.  (a) Embedding-layer loading is exact on
+$s\in[0.15,0.98]$.  (b) Clean $K{=}8$ AE-QIP kernel $p(m\mid s)$.  (c) The
+frozen noiseless decoder reproduces the identity on clean probes (train RMSE
+$0.015$) but is systematically biased on noisy probes
+($\epsilon{=}0.25$, $q{=}0.03$): the bias that mitigation must remove.}
+\label{fig:aeqip_ident}
+\end{figure*}
+
+\begin{figure*}[!t]
+\includegraphics[width=0.97\textwidth]{figures/fig_aeqip_eps.png}
+\caption{Effective-$\epsilon$ surrogate for the exact-dm AE-QIP
+configuration.  (a) Total-variation distance between the exact density-matrix
+kernel and the analytic surrogate as a function of $\epsilon$ (single-probe
+fit at $s{=}0.5$); the optimum
+$\epsilon_{\rm fit}{=}0.241$ (dotted lines: held-out probes at $s{=}0.2,0.95$
+with the same $\epsilon$).  (b) Fitted $\epsilon$ versus gate-count 
+estimates $1-(1-p)^G$ and the coherence-product bound: both
+overestimate, because encoding-register errors fold into the measured marginal
+only partially.}
+\label{fig:aeqip_eps}
+\end{figure*}
 
 \subsection{QRANN: verified re-implementation of the original model ($K{=}4$)}
 \label{sec:qrann}
@@ -357,6 +382,20 @@ The noise model and probe-grid sizes are ours: Ref.~\cite{yang2025qrann}
 simulates no noise, so absolute noisy RMSE values are protocol-dependent, while
 the noiseless floor is the original model accuracy.
 
+\begin{figure*}[!t]
+\includegraphics[width=0.97\textwidth]{figures/fig_qrann_case.png}
+\caption{QRANN arm case study (frozen original model, subset 1).  (a)
+Noiseless error floor on the 13 protocol rows: RMSE $0.1385$.  (b) Clean
+four-bin distribution of the measured pair across probes.  (c) The same
+probes under $p{=}0.03$, $q{=}0.05$: the histogram is displaced by up to
+$\tv=0.308$.  (d) Decoded property per held-out test row (strong noise) at folds
+$\lambda\in\{1,3,5\}$ and after Richardson extrapolation: folding contracts the
+observable $2Z_2Z_3$ monotonically toward zero while the readout flip is
+fold-invariant, so the $\lambda\to0$ extrapolation is an intercept estimate
+from noisy folded circuits rather than a noise removal.}
+\label{fig:qrann_case}
+\end{figure*}
+
 \begin{table}[!htbp]
 \caption{Few-shot reproduction of the original QRANN
 results~\cite{yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters):
@@ -396,8 +435,10 @@ controls.
 \label{sec:headline}
 
 Table~\ref{tab:summary} and Figs.~\ref{fig:rmse_panels}--\ref{fig:heat}
-summarize all six simulated configurations (reference run; seed replication and
-paired tests in Appendix~\ref{app:stats}).
+summarize all six simulated configurations (reference run; one panel per
+configuration in Fig.~\ref{fig:rmse_panels}, one column per configuration in
+Fig.~\ref{fig:heat}; seed replication and paired tests in
+Appendix~\ref{app:stats}).
 Every configuration admits a mitigation with gain $\ge 2$, and the
 best method is configuration-dependent: model-based MLE where its kernel is
 exact, learned distribution-level maps where the channel is only
@@ -439,7 +480,9 @@ VQ-CNNI & depol+readout & $p{=}0.01,\ q{=}0.02$ & 1024 & 0.5133 & retrain\_decod
 \includegraphics[width=\textwidth]{figures/fig_rmse_panels.png}
 \caption{Finite-shot RMSE by method for all six configurations (linear scale,
 reference run); each bar is labelled at its right end with the gain (factor) versus
-unmitigated.  Grey bars mark the unmitigated baseline.  The ordering of method
+unmitigated.  Grey bars mark the unmitigated baseline.  Top row: the three
+AE-QIP configurations (readout\_only, depol\_plus\_readout, exact\_dm\_pgate);
+bottom row: QRANN mild, QRANN strong and VQ-CNNI.  The ordering of method
 classes---model-based MLE, observable-level, distribution-level---rearranges
 itself configuration by configuration, as quantified in
 Table~\ref{tab:summary}.}
@@ -451,9 +494,11 @@ Table~\ref{tab:summary}.}
 \caption{Mitigation gain (factor) by method (rows) and configuration
 (columns), reference run; grey cells with an em dash mark methods not applicable to
 that arm (N/A, not zero gain).  Readout inversion and MLE change sign of
-usefulness across columns; the best D-VAQEM map is positive in every
-configuration, while the shot-aware linear-mse variant dips below unity in the
-weakest-noise AE-QIP configuration.}
+usefulness across columns; the best D-VAQEM map exceeds unity in every
+configuration, while the shot-aware linear-mse variant is the weakest map in
+the weakest-noise AE-QIP configuration, where it falls below unity
+(gain $0.80$; pooled over the four seeds it is significantly harmful,
+Appendix~\ref{app:stats}).}
 \label{fig:heat}
 \end{figure}
 
@@ -468,7 +513,8 @@ $1.07$-fold): the dominant error is gate depolarizing, which acts before
 readout.  Folding+ZNE reaches only $1.55$-fold (Richardson) and $1.36$-fold
 (linear) in the mild case and $1.23$-fold/$1.02$-fold in the strong case.
 The mechanism is visible in Fig.~\ref{fig:qrann_case}: the noisy four-bin
-distribution is displaced by up to $\tv=0.308$ (panel (c)), but folding
+distribution (panel (c)) is displaced by up to $\tv=0.308$ from the clean
+distribution (panel (b)), but folding
 contracts the observable $2Z_2Z_3$ monotonically toward zero while the
 readout flip---a classical post-rotation channel---is fold-invariant
 (panel (d)).  The extrapolation therefore fits a shrinking, nearly linear
@@ -483,18 +529,6 @@ functional from 17 noisy calibration rows discards the verified noiseless
 model that the maps keep frozen.  Calibrated readout inversion
 ($2.47$-fold/$1.65$-fold) confirms that the readout part of the channel is
 invertible but insufficient.
-\begin{figure*}[!t]
-\includegraphics[width=0.97\textwidth]{figures/fig_qrann_case.png}
-\caption{QRANN arm case study (frozen original model, subset 1).  (a)
-Noiseless error floor on the 13 protocol rows: RMSE $0.1385$.  (b) Clean
-four-bin distribution of the measured pair across probes.  (c) The same
-probes under $p{=}0.03$, $q{=}0.05$: the histogram is displaced by up to
-$\tv=0.308$.  (d) Observable $2Z_2Z_3$ versus folding factor
-$\lambda\in\{1,3,5\}$: monotone contraction toward zero with a fold-invariant
-readout flip, so the $\lambda\to0$ extrapolation is an intercept estimate from
-noisy folded circuits rather than a noise removal.}
-\label{fig:qrann_case}
-\end{figure*}
 
 \subsection{AE-QIP arm: model-based mitigation is sharp but brittle}
 \label{sec:res_aeqip}
@@ -510,7 +544,7 @@ leads again ($2.89$-fold) with the best maps essentially tied
 configuration the ordering inverts completely: calibrated readout inversion degrades to
 $0.43$-fold (inverting a flip kernel that is not the dominant channel),
 oracle-kernel MLE to $0.66$-fold (the fitted $\epsilon$ kernel of
-Fig.~\ref{fig:aeqip_eps} mismatches the true channel), while the learned maps
+Fig.~\ref{fig:aeqip_eps}(a) mismatches the true channel), while the learned maps
 improve to $2.74$-fold (linear, shot-aware mse) and $2.0$-fold (MLP)---they
 never assume a kernel, they fit the channel from probes.  This is the
 cleanest demonstration in the study that correctness of the noise model,
@@ -524,41 +558,21 @@ probes; model-based methods are therefore evaluated under deliberate
 misspecification there.  The analytic configurations use the kernel as ground
 truth and are not affected.
 
-\begin{figure*}[!t]
-\includegraphics[width=0.97\textwidth]{figures/fig_aeqip_ident.png}
-\caption{AE-QIP arm structure.  (a) Embedding-layer loading is exact on
-$s\in[0.15,0.98]$.  (b) Clean $K{=}8$ AE-QIP kernel $p(m\mid s)$.  (c) The
-frozen noiseless decoder reproduces the identity on clean probes (train RMSE
-$0.015$) but is systematically biased on noisy probes
-($\epsilon{=}0.25$, $q{=}0.03$): the bias that mitigation must remove.}
-\label{fig:aeqip_ident}
-\end{figure*}
-
-\begin{figure*}[!t]
-\includegraphics[width=0.97\textwidth]{figures/fig_aeqip_eps.png}
-\caption{Effective-$\epsilon$ surrogate for the exact-dm AE-QIP
-configuration.  (a) Total-variation distance between the exact density-matrix
-kernel and the analytic surrogate as a function of $\epsilon$; the optimum
-$\epsilon_{\rm fit}{=}0.241$ (dotted lines: held-out probes at $s{=}0.2,0.95$
-with the same $\epsilon$).  (b) Fitted $\epsilon$ versus gate-count 
-estimates $1-(1-p)^G$ and the coherence-product bound: both
-overestimate, because encoding-register errors fold into the measured marginal
-only partially.}
-\label{fig:aeqip_eps}
-\end{figure*}
-
 \subsection{VQ-CNNI arm: reproduction of D-VAQEM with controls}
 \label{sec:res_vqcnni}
 
-Under $p{=}0.01$, $q{=}0.02$ the unmitigated wrapped RMSE is $0.5133$ rad
-(median SWPE $-10.7$ dB).  The learned distribution-level maps and decoder
+Under $p{=}0.01$, $q{=}0.02$ (clean and noisy sector probabilities in
+Fig.~\ref{fig:vqcnni_case}(a) and (b), respectively), the unmitigated wrapped
+RMSE is $0.5133$ rad (median SWPE $-10.7$ dB).  The learned distribution-level maps and decoder
 retraining collapse the error by $7.2$--$8.4$-fold (retrain $0.0608$,
 linear-mse $0.0640$, mlp-ce $0.0664$, linear-ce $0.0715$; median SWPE down to
 $-27.7$ dB), confirming the D-VAQEM premise within the
 unified finite-shot harness.  Observable-level calibrated readout inversion
 is close behind ($0.0643$, $8.0$-fold; inversion with the known fitted kernel
 $6.4$-fold), while folding+ZNE reaches only $2.92$-fold
-(Fig.~\ref{fig:vqcnni_case}).  Here the decoder is a flexible network and the
+(Fig.~\ref{fig:vqcnni_case}(c): median SWPE by method, with the
+distribution-level methods $15$--$17$ dB below the unmitigated baseline and ZNE
+about $10$ dB).  Here the decoder is a flexible network and the
 calibration set is informative, so retraining slightly edges out the frozen
 maps---the mirror image of the QRANN arm, where the frozen decoder is the
 verified observable itself.  This retraining edge is fragile to the

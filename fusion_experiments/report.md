@@ -1,6 +1,6 @@
 # D-VAQEM x QRANN x AE-QIP fusion PoC -- report
 
-Generated 2026-12-08 23:20:29 from `results/fusion_poc.json`.
+Generated 2027-01-01 12:07:06 from `results/fusion_poc.json`.
 
 ## Protocol
 - Run: 2026-12-08 22:51:16  (total 451 s), seed=0, trials=8, calib/test probes=17/13, map iters=400.
@@ -59,7 +59,11 @@ Generated 2026-12-08 23:20:29 from `results/fusion_poc.json`.
 | exact_dm_pgate | dvaqem_linear_mse | 0.0139 | 0.0039 | 0.0102 | 2.74 |  |
 | exact_dm_pgate | retrain_decoder | 0.0245 | 0.0042 | 0.0202 | 1.56 |  |
 
-## Arm: QRANN alloy-property regression (K=4, authors' model)
+![aeqip illustration](figures/fig_aeqip_ident.png)
+
+![aeqip illustration](figures/fig_aeqip_eps.png)
+
+## Arm: QRANN alloy-property regression (K=4)
 
 | config | method | rmse | rmse_std | mae | gain_vs_none | swpe_db_median |
 |---|---|---|---|---|---|---|
@@ -98,6 +102,8 @@ Generated 2026-12-08 23:20:29 from `results/fusion_poc.json`.
 | depol_readout | dvaqem_mlp_ce | 0.0664 | 0.0086 | 0.0544 | 7.73 | -26.79 |
 | depol_readout | dvaqem_linear_mse | 0.0640 | 0.0051 | 0.0508 | 8.02 | -27.59 |
 | depol_readout | retrain_decoder | 0.0608 | 0.0061 | 0.0499 | 8.44 | -27.65 |
+
+![vqcnni illustration](figures/fig_vqcnni_case.png)
 
 ## QRANN arm: provenance and reproduction of the authors' model
 
@@ -153,7 +159,7 @@ Generated 2026-12-08 23:20:29 from `results/fusion_poc.json`.
 ### 3. AE-QIP effective-eps surrogate for per-gate noise
 - Transpiled noisy gate counts: 1q g1=7013, 2q g2=18212, 3q(ccx) g3=9886 (G=35111).
 - Fitted eps (one exact-dm probe, TV-optimal): **0.241**.
-- First-principle estimates: bernoulli `1-(1-p)^G` = 0.2961; coherence-product bound = 0.3217.  Both OVER-estimate: errors on the unmeasured oracle register fold into the h-qubit readout marginal only partially -- hence eps is fitted, not derived from gate counts.
+- First-principle estimates: bernoulli `1-(1-p)^G` = 0.2961; coherence-product bound = 0.3217.  Both OVER-estimate: errors on the unmeasured encoding register fold into the h-qubit readout marginal only partially -- hence eps is fitted, not derived from gate counts.
 - Held-out consistency (single eps for all s): TV residuals s=0.5: 4.7e-02, s=0.2: 3.7e-02, s=0.95: 7.5e-02.
 - Consequence for results: model-based mitigations (linv, eps-surrogate MLE) are evaluated against a *slightly misspecified* channel in the exact-dm config -- exactly the regime where learned distribution-level maps are expected to win; the analytic configs use the kernel as ground truth.
 
