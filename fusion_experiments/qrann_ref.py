@@ -44,9 +44,7 @@ import os
 
 import numpy as np
 
-PAPER_DIR = ("/home/yqc/github/VAQEM/"
-             "A_quantum_residual_attention_neural_network_for_high_precision_"
-             "material_property_prediction/materials_property_prediction")
+PAPER_DIR = "/home/yqc/github/VAQEM/material_property_prediction"
 DATA_DIR = os.path.join(PAPER_DIR, "data/pca")
 HERE = os.path.dirname(os.path.abspath(__file__))
 

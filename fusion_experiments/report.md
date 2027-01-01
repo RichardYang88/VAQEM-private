@@ -1,6 +1,6 @@
 # D-VAQEM x QRANN x AE-QIP fusion PoC -- report
 
-Generated 2027-01-01 12:07:06 from `results/fusion_poc.json`.
+Generated 2027-01-01 12:21:25 from `results/fusion_poc.json`.
 
 ## Protocol
 - Run: 2026-12-08 22:51:16  (total 451 s), seed=0, trials=8, calib/test probes=17/13, map iters=400.
@@ -89,6 +89,8 @@ Generated 2027-01-01 12:07:06 from `results/fusion_poc.json`.
 | strong | dvaqem_mlp_l2 | 0.2573 | 0.0517 | 0.1849 | 3.35 |  |
 | strong | dvaqem_linear_mse | 0.3192 | 0.0682 | 0.2564 | 2.70 |  |
 | strong | retrain_decoder | 0.4086 | 0.0853 | 0.3385 | 2.11 |  |
+
+![qrann illustration](figures/fig_qrann_case.png)
 
 ## Arm: VQ-CNNI phase estimation (N=4)
 

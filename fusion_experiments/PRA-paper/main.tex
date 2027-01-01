@@ -405,7 +405,8 @@ from noisy folded circuits rather than a noise removal.}
 \begin{table}[!htbp]
 \caption{Few-shot reproduction of the original QRANN
 results~\cite{yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters):
-reported Table~4 versus our re-execution (mean $\pm$ std over subsets).  The
+reported Table~4 versus our re-execution (mean $\pm$ std over subsets; RMSE:
+root-mean-square error; MAE: mean absolute error).  The
 circuit-depth row records a convention difference: the original depth 14 is
 not reproducible from the released code path; our decomposed circuit has
 depth 39 (ansatz 30, size 66), and the unitary equivalence of
@@ -466,7 +467,9 @@ configuration (reference run, mean over 8 trials; std in Appendix~\ref{app:matri
 seed spread in Appendix~\ref{app:stats}).  Noise: analytic kernels (aeqip
 rows 1--2) or exact density-matrix per-gate depolarizing $p$ plus readout flip
 $q$.  Shots $S$ per trial per fold.  Gain is a dimensionless factor
-(unmitigated RMSE / mitigated RMSE).}
+(unmitigated RMSE / mitigated RMSE).  Config labels are the harness
+configuration keys: \texttt{depol+readout} $=$ \texttt{depol\_plus\_readout}
+and \texttt{exact\_dm} $=$ exact-dm (Sec.~\ref{sec:aeqip}).}
 \label{tab:summary}
 \begin{ruledtabular}
 \begin{tabular}{llccclcc}
@@ -583,7 +586,7 @@ calibration set is informative, so retraining slightly edges out the frozen
 maps---the mirror image of the QRANN arm, where the frozen decoder is the
 verified observable itself.  This retraining edge is fragile to the
 calibration-set size: across the protocol-sensitivity passes of
-Table~\ref{tab:sens} (Appendix~\ref{app:stats}) decoder retraining falls below
+Appendix~\ref{app:stats} decoder retraining falls below
 unity in 4 of 36 configuration--pass cells, whereas the best distribution-level
 map exceeds unity in all 36; the robust recommendation is therefore the best map
 per configuration, not decoder retraining.
@@ -625,7 +628,7 @@ removes most of the noise-induced error but leaves the RMSE $16\%$ above the
 noiseless floor.
 A learned map can in principle reach $\rho<1$ by also correcting part of the
 model's own approximation bias, as the shallow hardware variant does in
-Table~\ref{tab:qranndepth}.
+the depth ablation of Sec.~\ref{sec:hwdepth}.
 
 \paragraph{Sampling and seeds.}
 Simulated benchmarks use four sampling seeds $\{0,1,2,3\}$ with 8 multinomial
@@ -656,7 +659,8 @@ device basis the circuits have depth 38
 (fold 1) to 107 (fold 3).  The key map returned each target bit string in
 all 200 shots, fixing the convention (classical bit 0 at character 1, bit 1 at
 character 0 of the vendor key) and certifying the readout of the measured
-pair before any science shot was spent.  The result is a single submission; the diagnostics below
+pair before any science shot was spent.  The result is a single submission (per-method RMSEs and bootstrap
+intervals in Table~\ref{tab:hw}); the diagnostics below
 bound---but cannot eliminate---the contribution of device-specific drift to
 the per-method gaps.  This section pairs that single device submission with a
 matched simulator analysis (Table~\ref{tab:scan}) that calibrates the
@@ -665,9 +669,11 @@ contains no device data.  The depth scans of Sec.~\ref{sec:hwdepth} are
 further executions on the same chip.
 
 \begin{table}[!htbp]
-\caption{E8 hardware quota budget at the current default size.  Calibration
-rows exclude the model's own few-shot training subset; science rows are
-held-out.}
+\caption{Hardware quota budget of the QRANN execution on WK\_C180\_3
+(protocol E8) at the current default size: 4 key-map circuits plus 8
+calibration and 8 science rows, each at folds $\lambda\in\{1,3\}$ and 1024
+shots.  Calibration rows exclude the model's own few-shot training subset;
+science rows are held-out.}
 \label{tab:hwbudget}
 \begin{ruledtabular}
 \begin{tabular}{lccc}
@@ -780,9 +786,10 @@ row---on the identical protocol (same 8
 calibration / 8 science rows, folds $\{1,3\}$, $S{=}1024$, same analysis
 pipeline): exact density-matrix per-gate depolarizing $p$ plus readout flip
 $q$, sampled into synthetic counts (reference seed; two further seeds shift
-the flip bracket to $\tv_1\approx0.38$--$0.43$, see text).  $\tv_1$: total
-variation to the noiseless kernel (fold 1, max over rows).  Best gain: best
-distribution-level map vs.\ unmitigated.  The family flips (best gain $<1$)
+the flip bracket to $\tv_1\approx0.38$--$0.43$, see text).  $\tv_1$ ($\tv_3$): total
+variation to the noiseless kernel at fold 1 (fold 3), max over rows.  none
+and ZNE: RMSE of the unmitigated estimate and of folding+ZNE, respectively.
+Best gain: best distribution-level map vs.\ unmitigated.  The family flips (best gain $<1$)
 at $\tv_1^\ast\approx0.40$, none$^\ast\approx1.01$--$1.05$; the hardware point
 (last row, WK\_C180\_3) lies well outside the scan range.}
 \label{tab:scan}
@@ -927,7 +934,7 @@ qubit pair (block~[96,106]), with the same protocol and shot budget
 All six depths showed positive D-VAQEM gain ($\mathrm{gain} > 1$), with
 observed $\tv$ reduction factors between $1.51$-fold and $3.70$-fold
 (Table~\ref{tab:depthscan}).  The raw $\tv$ fluctuated across depths
-($0.127$--$0.472$), reflecting variable instantaneous device noise rather
+($0.127$--$0.460$), reflecting variable instantaneous device noise rather
 than a monotonic depth trend, while the mitigated $\tv$ remained tightly clustered
 ($0.084$--$0.173$).  The gain at the deepest accessible circuit ($L{=}6$,
 depth~37) reached $3.70$-fold, slightly exceeding the shallowest $2.30$-fold.
@@ -940,9 +947,12 @@ depth in the shallow regime.
   \centering
   \caption{Two-qubit multi-depth D-VAQEM scan on WK\_C180\_3, qubit
     block~[96,106], 200~shots per circuit, 8~calibration~$+$~8~science circuits
-    per depth, $L{=}1$--$6$ layers.  All six depths pass, confirming that
-    D-VAQEM is feasible on this device at the 2-qubit
-    scale.}\label{tab:depthscan}
+    per depth, $L{=}1$--$6$ layers.
+    $\bar{\mathrm{TV}}_{\mathrm{raw}}$/$\bar{\mathrm{TV}}_{\mathrm{mit}}$: mean
+    total-variation distance to the noiseless kernel over the 8 science rows,
+    before/after the linear D-VAQEM map; Gain: their ratio; Result: PASS when
+    Gain~$>1$.  All six depths pass, confirming that D-VAQEM is feasible on
+    this device at the 2-qubit scale.}\label{tab:depthscan}
   \begin{ruledtabular}
   \begin{tabular}{crrrrc}
     \hline
@@ -971,7 +981,9 @@ $8$~calibration rows as the full model (L-BFGS-B, maxiter~200), and all three
 were executed on the same WK\_C180\_3 device (block~$[96,97,98,106,107]$,
 $S{=}1024$ shots, folds~$\{1,3\}$, $4$~keymap~$+$~$96$~data circuits) and
 scored with the full mitigation stack.
-Table~\ref{tab:qranndepth} reports the outcome.
+Table~\ref{tab:qranndepth} reports the outcome: a $1.63$-fold gain for the
+shallow variant, and no improvement over the unmitigated estimate for the
+medium and full variants.
 
 \begin{table}[tb]
   \centering
@@ -988,8 +1000,8 @@ Table~\ref{tab:qranndepth} reports the outcome.
     where best is the lowest-RMSE method with the unmitigated baseline
     as a fallback; Gain~$=1.00$ (Medium, Full) therefore records that no
     mitigator improved on the unmitigated estimate, not a rounded
-    coincidence.  Recovery:
-    $\mathrm{RMSE}_{\mathrm{best}}/\mathrm{RMSE}_{\mathrm{floor}}$ ($1.0$:
+    coincidence.  Recovery (the ratio $\rho$ of
+    Sec.~\ref{sec:synthesis}): $\mathrm{RMSE}_{\mathrm{best}}/\mathrm{RMSE}_{\mathrm{floor}}$ ($1.0$:
     exact recovery of the noiseless floor; $<1$: the mitigated estimate also
     corrects part of the model's own approximation bias).  $\tv_1$: fold-1
     total-variation distance between the hardware and noiseless distributions
@@ -1103,8 +1115,8 @@ publication.
 
 Table~\ref{tab:matrix} lists every method in every configuration (mean and
 std over 8 trials; MAE in the same units as RMSE; gain versus the unmitigated
-baseline of the same configuration).  Method labels are the harness
-identifiers: \texttt{linv} = readout inversion (known or calibrated kernel),
+baseline of the same configuration).  Configuration labels follow
+Table~\ref{tab:summary}; method labels are the harness identifiers: \texttt{linv} = readout inversion (known or calibrated kernel),
 \texttt{zne} = folding+ZNE (Richardson or linear), \texttt{dvaqem} = learned
 distribution-level map (linear/MLP with ce/l2/mse loss),
 \texttt{retrain\_decoder} = decoder retraining, and \texttt{mle} = model-based
@@ -1118,8 +1130,9 @@ maximum likelihood (ideal or oracle kernel).
 % caption within the column as well (longtable defaults to a 4in parbox).
 \setlength{\LTcapwidth}{\columnwidth}%
 \begin{longtable}[z]{@{\extracolsep{\fill}}llcc@{}}
-\caption{Full method matrix: RMSE with trial std in parentheses, and gain
-versus unmitigated, for all arms, configurations and methods.  AE-QIP rows use
+\caption{Full method matrix: RMSE with trial std in parentheses (8 trials
+per row), and gain (unmitigated/mitigated RMSE), for all arms, configurations
+and methods.  AE-QIP rows use
 $S{=}4096$, QRANN and VQ-CNNI $S{=}1024$ shots per trial; per-row MAE values
 are in the released JSON.}
 \label{tab:matrix}\\
