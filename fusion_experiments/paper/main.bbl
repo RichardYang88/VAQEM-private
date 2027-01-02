@@ -438,10 +438,9 @@
   {Yang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Feng}},\ and\
   \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Wei}},\ }\bibfield
   {title} {\bibinfo {title} {Global quantum phase estimation via hybrid
-  quantum--classical learning},\ }\bibfield  {journal} {\bibinfo  {journal}
-  {arXiv preprint arXiv:2605.25049}\ }\href
-  {https://doi.org/10.48550/arXiv.2605.25049} {10.48550/arXiv.2605.25049}
-  (\bibinfo {year} {2026})\BibitemShut {NoStop}%
+  quantum--classical learning},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+   {journal} {arXiv preprint arXiv:2605.25049}\ } (\bibinfo {year}
+  {2026})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Huang}\ \emph {et~al.}(2020)\citenamefont {Huang},
   \citenamefont {Kueng},\ and\ \citenamefont {Preskill}}]{huang2020predicting}%
   \BibitemOpen

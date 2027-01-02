@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  2 JAN 2027 00:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  2 JAN 2027 01:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -514,7 +514,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 445.
 
 
-Overfull \hbox (4.60272pt too wide) in paragraph at lines 492--502
+Overfull \hbox (8.38055pt too wide) in paragraph at lines 492--502
 [][] 
  []
 
@@ -534,7 +534,7 @@ gures/fig_improvement_heat.png>]
 <figures/fig_vqcnni_case.png, id=294, 1084.05pt x 310.761pt>
 File: figures/fig_vqcnni_case.png Graphic file (type png)
 <use figures/fig_vqcnni_case.png>
-Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 610.
+Package pdftex.def Info: figures/fig_vqcnni_case.png  used on input line 612.
 (pdftex.def)             Requested size: 435.32716pt x 124.79533pt.
  [8 <./figures/fig_vqcnni_case.png>] [9]
 [10] [11] [12] [13] [14] (./main.bbl [15]) [16] (./main.aux)
@@ -543,16 +543,16 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.72pt have occurred.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 3774FBF879E3173C4A1E65AEE2ACDDFF;6868.
+(rerunfilecheck)             Checksum: B573E7E6908633ADA8D1DFB141EE2718;6868.
  ) 
 Here is how much of TeX's memory you used:
  11056 strings out of 480247
  168665 string characters out of 5896150
- 492924 words of memory out of 5000000
+ 491935 words of memory out of 5000000
  28713 multiletter control sequences out of 15000+600000
  486328 words of font info for 92 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,12n,77p,1819b,471s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 75i,12n,77p,1819b,467s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texliv
@@ -581,7 +581,7 @@ live/texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb></usr/share/texlive/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texlive/texmf-dist/font
 s/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (16 pages, 1386153 bytes).
+Output written on main.pdf (16 pages, 1391965 bytes).
 PDF statistics:
  572 PDF objects out of 1000 (max. 8388607)
  462 compressed objects within 5 object streams

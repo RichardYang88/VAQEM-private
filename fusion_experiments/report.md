@@ -1,6 +1,6 @@
 # D-VAQEM x QRANN x AE-QIP fusion PoC -- report
 
-Generated 2027-01-01 12:21:25 from `results/fusion_poc.json`.
+Generated 2027-01-02 01:29:32 from `results/fusion_poc.json`.
 
 ## Protocol
 - Run: 2026-12-08 22:51:16  (total 451 s), seed=0, trials=8, calib/test probes=17/13, map iters=400.
@@ -17,7 +17,7 @@ Generated 2027-01-01 12:21:25 from `results/fusion_poc.json`.
 | aeqip | exact_dm_pgate | exact dm, p=1e-05/gate, q=0.02 | 4096 | 8 | 0.0381 | dvaqem_linear_mse | 0.0139 | 2.74 |
 | qrann | mild | exact dm, p_gate=0.01, q_read=0.02 | 1024 | 8 | 0.4509 | dvaqem_mlp_l2 | 0.1613 | 2.80 |
 | qrann | strong | exact dm, p_gate=0.03, q_read=0.05 | 1024 | 8 | 0.8610 | dvaqem_mlp_l2 | 0.2573 | 3.35 |
-| vqcnni | depol_readout | depol p=0.01, readout q=0.02 | 1024 | 8 | 0.5133 | retrain_decoder | 0.0608 | 8.44 |
+| vqcnni | depol_readout | depol p=0.01, readout q=0.03 | 1024 | 8 | 1.4937 | retrain_decoder | 0.0690 | 21.64 |
 
 ![RMSE panels](figures/fig_rmse_panels.png)
 
@@ -61,8 +61,6 @@ Generated 2027-01-01 12:21:25 from `results/fusion_poc.json`.
 
 ![aeqip illustration](figures/fig_aeqip_ident.png)
 
-![aeqip illustration](figures/fig_aeqip_eps.png)
-
 ## Arm: QRANN alloy-property regression (K=4)
 
 | config | method | rmse | rmse_std | mae | gain_vs_none | swpe_db_median |
@@ -92,18 +90,18 @@ Generated 2027-01-01 12:21:25 from `results/fusion_poc.json`.
 
 ![qrann illustration](figures/fig_qrann_case.png)
 
-## Arm: VQ-CNNI phase estimation (N=4)
+## Arm: VQ-CNNI phase estimation (N=8)
 
 | config | method | rmse | rmse_std | mae | gain_vs_none | swpe_db_median |
 |---|---|---|---|---|---|---|
-| depol_readout | none | 0.5133 | 0.0432 | 0.3867 | 1.00 | -10.67 |
-| depol_readout | linv_known_fit | 0.0797 | 0.0098 | 0.0668 | 6.44 | -25.20 |
-| depol_readout | linv_calib | 0.0643 | 0.0052 | 0.0510 | 7.98 | -27.62 |
-| depol_readout | zne_richardson | 0.1758 | 0.0260 | 0.1344 | 2.92 | -20.40 |
-| depol_readout | dvaqem_linear_ce | 0.0715 | 0.0106 | 0.0592 | 7.18 | -25.64 |
-| depol_readout | dvaqem_mlp_ce | 0.0664 | 0.0086 | 0.0544 | 7.73 | -26.79 |
-| depol_readout | dvaqem_linear_mse | 0.0640 | 0.0051 | 0.0508 | 8.02 | -27.59 |
-| depol_readout | retrain_decoder | 0.0608 | 0.0061 | 0.0499 | 8.44 | -27.65 |
+| depol_readout | none | 1.4937 | 0.0175 | 1.2601 | 1.00 | 0.83 |
+| depol_readout | linv_known_fit | 1.0984 | 0.1625 | 0.8530 | 1.36 | -3.56 |
+| depol_readout | linv_calib | 0.8009 | 0.2332 | 0.6037 | 1.86 | -7.85 |
+| depol_readout | zne_richardson | 0.5636 | 0.0426 | 0.4903 | 2.65 | -6.06 |
+| depol_readout | dvaqem_linear_ce | 0.4553 | 0.0215 | 0.3789 | 3.28 | -9.03 |
+| depol_readout | dvaqem_mlp_ce | 0.0966 | 0.0257 | 0.0780 | 15.46 | -23.94 |
+| depol_readout | dvaqem_linear_mse | 0.1007 | 0.0170 | 0.0792 | 14.83 | -24.20 |
+| depol_readout | retrain_decoder | 0.0690 | 0.0168 | 0.0576 | 21.64 | -26.00 |
 
 ![vqcnni illustration](figures/fig_vqcnni_case.png)
 

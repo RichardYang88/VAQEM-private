@@ -73,8 +73,8 @@
 \newlabel{fig:qrann_case}{{3}{5}{QRANN arm case study (frozen original model, subset 1). (a) Noiseless error floor on the 13 protocol rows: RMSE $0.1385$. (b) Clean four-bin distribution of the measured pair across probes. (c) The same probes under $p{=}0.03$, $q{=}0.05$: the histogram is displaced by up to $\tv =0.308$. (d) Decoded property per held-out test row (strong noise) at folds $\lambda \in \{1,3,5\}$ and after Richardson extrapolation: folding contracts the observable $2Z_2Z_3$ monotonically toward zero while the readout flip is fold-invariant, so the $\lambda \to 0$ extrapolation is an intercept estimate from noisy folded circuits rather than a noise removal}{figure.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Few-shot reproduction of the original QRANN results\nobreakspace  {}\cite  {yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters): reported Table\nobreakspace  {}4 versus our re-execution (mean $\pm $ std over subsets; RMSE: root-mean-square error; MAE: mean absolute error). The circuit-depth row records a convention difference: the original depth 14 is not reproducible from the released code path; our decomposed circuit has depth 39 (ansatz 30, size 66), and the unitary equivalence of Table\nobreakspace  {}\ref  {tab:equiv} shows the two represent the same unitary.}}{5}{table.2}\protected@file@percent }
 \newlabel{tab:repro}{{2}{5}{Few-shot reproduction of the original QRANN results~\cite {yang2025qrann} (26 subsets of 20 rows, 20 trainable parameters): reported Table~4 versus our re-execution (mean $\pm $ std over subsets; RMSE: root-mean-square error; MAE: mean absolute error). The circuit-depth row records a convention difference: the original depth 14 is not reproducible from the released code path; our decomposed circuit has depth 39 (ansatz 30, size 66), and the unitary equivalence of Table~\ref {tab:equiv} shows the two represent the same unitary}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}VQ-CNNI: learned global phase estimation ($K{=}5$)}{5}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:vqcnni}{{3.3}{5}{VQ-CNNI: learned global phase estimation ($K{=}5$)}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}VQ-CNNI: learned global phase estimation ($K{=}9$)}{5}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:vqcnni}{{3.3}{5}{VQ-CNNI: learned global phase estimation ($K{=}9$)}{subsection.3.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Results: simulated noise benchmarks}{5}{section.4}\protected@file@percent }
 \newlabel{sec:results}{{4}{5}{Results: simulated noise benchmarks}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Headline: unmitigated versus best method}{5}{subsection.4.1}\protected@file@percent }
@@ -92,8 +92,8 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}VQ-CNNI arm: reproduction of D-VAQEM with controls}{7}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:res_vqcnni}{{4.4}{7}{VQ-CNNI arm: reproduction of D-VAQEM with controls}{subsection.4.4}{}}
 \citation{kjaergaard2020superconducting}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces VQ-CNNI arm. (a) Clean sector probabilities $p(m\mid \phi )$; (b) the same under $p{=}0.01$, $q{=}0.02$; (c) wrap-robust median SWPE (dB, lower is better) by method over all trials: distribution-level methods gain $15$--$17$ dB over the unmitigated baseline, ZNE about $10$ dB.}}{8}{figure.6}\protected@file@percent }
-\newlabel{fig:vqcnni_case}{{6}{8}{VQ-CNNI arm. (a) Clean sector probabilities $p(m\mid \phi )$; (b) the same under $p{=}0.01$, $q{=}0.02$; (c) wrap-robust median SWPE (dB, lower is better) by method over all trials: distribution-level methods gain $15$--$17$ dB over the unmitigated baseline, ZNE about $10$ dB}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces VQ-CNNI arm. (a) Clean sector probabilities $p(m\mid \phi )$; (b) the same under $p{=}0.01$, $q{=}0.03$; (c) wrap-robust median SWPE (dB, lower is better) by method over all trials: the best distribution-level methods gain $25$--$27$ dB over the unmitigated baseline, ZNE about $7$ dB.}}{8}{figure.6}\protected@file@percent }
+\newlabel{fig:vqcnni_case}{{6}{8}{VQ-CNNI arm. (a) Clean sector probabilities $p(m\mid \phi )$; (b) the same under $p{=}0.01$, $q{=}0.03$; (c) wrap-robust median SWPE (dB, lower is better) by method over all trials: the best distribution-level methods gain $25$--$27$ dB over the unmitigated baseline, ZNE about $7$ dB}{figure.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Cross-arm synthesis}{8}{subsection.4.5}\protected@file@percent }
 \newlabel{sec:synthesis}{{4.5}{8}{Cross-arm synthesis}{subsection.4.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Real-hardware execution (E8): negative result and noise-regime diagnosis}{8}{section.5}\protected@file@percent }
@@ -120,7 +120,7 @@
     {4}{83.35452pt}\LT@entry 
     {4}{79.79585pt}\LT@entry 
     {4}{63.96812pt}\LT@entry 
-    {1}{20.65286pt}}
+    {4}{24.20844pt}}
 \@writefile{toc}{\contentsline {section}{\numberline {A}Full method matrix}{13}{appendix.A}\protected@file@percent }
 \newlabel{app:matrix}{{A}{13}{Full method matrix}{appendix.A}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {9}{Full method matrix: RMSE with trial std in parentheses (8 trials per row), and gain (unmitigated/mitigated RMSE), for all arms, configurations and methods. AE-QIP rows use $S{=}4096$, QRANN and VQ-CNNI $S{=}1024$ shots per trial; per-row MAE values are in the released JSON.}}{13}{table.9}\protected@file@percent }
@@ -134,7 +134,6 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Multi-seed replication}{14}{subsection.B.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Paired significance tests}{14}{subsection.B.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Protocol sensitivity}{14}{subsection.B.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}Hardware bootstrap}{14}{subsection.B.4}\protected@file@percent }
 \bibstyle{iopart-num}
 \bibdata{references}
 \bibcite{cai2023quantum}{{1}{}{{}}{{}}}
@@ -142,12 +141,13 @@
 \bibcite{temme2017error}{{3}{}{{}}{{}}}
 \bibcite{li2017efficient}{{4}{}{{}}{{}}}
 \bibcite{endo2018practical}{{5}{}{{}}{{}}}
-\bibcite{giurgica2020digital}{{6}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}Hardware bootstrap}{15}{subsection.B.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {B.5}Numerical reproducibility}{15}{subsection.B.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {C}Hardware failure diagnostics in full}{15}{appendix.C}\protected@file@percent }
 \newlabel{app:diag}{{C}{15}{Hardware failure diagnostics in full}{appendix.C}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {D}Reproducibility and data availability}{15}{appendix.D}\protected@file@percent }
 \newlabel{app:repro}{{D}{15}{Reproducibility and data availability}{appendix.D}{}}
+\bibcite{giurgica2020digital}{{6}{}{{}}{{}}}
 \bibcite{bravyi2021mitigating}{{7}{}{{}}{{}}}
 \bibcite{maciejewski2020mitigation}{{8}{}{{}}{{}}}
 \bibcite{vandenberg2023probabilistic}{{9}{}{{}}{{}}}

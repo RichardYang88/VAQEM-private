@@ -45,7 +45,7 @@ at the observable, distribution, and model levels across three variational
 model families with distribution-valued readouts, each measured against a
 verified noiseless reference.  In simulated noise, learned distribution-level
 maps are the only method class that improves every configuration (best-map
-gains $1.9$--$8.0$); folding with zero-noise extrapolation is structurally
+gains $1.9$--$15.5$); folding with zero-noise extrapolation is structurally
 capped on such readouts, and model-based maximum likelihood wins only when its
 noise model is exact.  A single execution of the same protocol on a
 superconducting QPU yields a negative result: no mitigator beats the
@@ -121,7 +121,7 @@ Ref.~\cite{yang2025aeqip} ($K{=}8$ AE-QIP outcomes), the quantum
 residual-attention neural network (QRANN) of Ref.~\cite{yang2025qrann}
 ($K{=}4$), and the variational quantum--classical neural-network
 interferometer (VQ-CNNI) of Ref.~\cite{yang2026global} in the D-VAQEM
-configuration ($K{=}5$ collective-imbalance (Dicke) sectors).  Question (iii) is
+configuration ($K{=}9$ collective-imbalance (Dicke) sectors).  Question (iii) is
 answered by a bit-exact re-implementation of the original QRANN model---its
 circuit, dataset, observable and few-shot training recipe---validated against
 the original software stack to machine precision (Sec.~\ref{sec:qrann}).  Every noisy root-mean-square error (RMSE) in this paper is
@@ -131,9 +131,9 @@ a measured, reproducible number---the error floor of each configuration.
 In the simulated benchmarks (Sec.~\ref{sec:results}),
 distribution-level learned maps are the only method class that improves every
 configuration (best-map gain $>1$ in all six at every replicated seed; best-map
-gains span factors of $1.9$--$8.0$, and decoder retraining reaches up to $8.4$ (mean $7.9$ across replications) on
+gains span factors of $1.9$--$15.5$, and decoder retraining reaches up to $21.6$ (mean $20.7$ across replications) on
 VQ-CNNI).  Folding+ZNE is structurally capped on distribution-valued readouts
-(at most a factor of $1.8$ on the QRANN arm, $2.9$ on VQ-CNNI): folding
+(at most a factor of $1.8$ on the QRANN arm, $2.7$ on VQ-CNNI): folding
 contracts the observable toward zero while leaving the fold-invariant readout
 flip untouched, and Richardson weights then amplify finite-shot noise.
 Model-based MLE is a sharp but brittle tool (a factor of $6.6$ with an exact
@@ -406,15 +406,15 @@ Test MAE & $0.086\pm0.017$ & $0.0904\pm0.0184$ \\
 \end{ruledtabular}
 \end{table}
 
-\subsection{VQ-CNNI: learned global phase estimation ($K{=}5$)}
+\subsection{VQ-CNNI: learned global phase estimation ($K{=}9$)}
 \label{sec:vqcnni}
 
-The VQ-CNNI arm is the four-qubit ($N{=}4$) hybrid
+The VQ-CNNI arm is the eight-qubit ($N{=}8$) hybrid
 interferometer of Ref.~\cite{yang2026global} in the D-VAQEM
 setting: the circuit emits collective-imbalance sector statistics
-$p(m\mid\phi)$ over $K{=}N{+}1{=}5$ sectors and a noiselessly trained neural decoder
+$p(m\mid\phi)$ over $K{=}N{+}1{=}9$ sectors and a noiselessly trained neural decoder
 inverts them to $\phi\in[-\pi,\pi)$.  We use the D-VAQEM exact simulator of the
-manuscript under review with depolarizing $p{=}0.01$ and readout flip $q{=}0.02$.
+manuscript under review with depolarizing $p{=}0.01$ and readout flip $q{=}0.03$.
 This arm reproduces that manuscript's single-arm D-VAQEM result inside our
 unified finite-shot harness and extends it with the observable-level and MLE
 controls.
@@ -463,7 +463,7 @@ AE-QIP & depol+readout & $\epsilon{=}0.25,\ q{=}0.03$ & 4096 & 0.0683 & mle\_ora
 AE-QIP & exact\_dm & $p{=}10^{-5},\ q{=}0.02$ & 4096 & 0.0381 & dvaqem\_linear\_mse & 0.0139 & 2.74 \\
 QRANN & mild & $p{=}0.01,\ q{=}0.02$ & 1024 & 0.4509 & dvaqem\_mlp\_l2 & 0.1613 & 2.80 \\
 QRANN & strong & $p{=}0.03,\ q{=}0.05$ & 1024 & 0.8610 & dvaqem\_mlp\_l2 & 0.2573 & 3.35 \\
-VQ-CNNI & depol+readout & $p{=}0.01,\ q{=}0.02$ & 1024 & 0.5133 & retrain\_decoder & 0.0608 & 8.44 \\
+VQ-CNNI & depol+readout & $p{=}0.01,\ q{=}0.03$ & 1024 & 1.4937 & retrain\_decoder & 0.0690 & 21.64 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -552,19 +552,21 @@ configurations use the kernel as ground truth and are not affected.
 \subsection{VQ-CNNI arm: reproduction of D-VAQEM with controls}
 \label{sec:res_vqcnni}
 
-Under $p{=}0.01$, $q{=}0.02$ (clean and noisy sector probabilities in
+Under $p{=}0.01$, $q{=}0.03$ (clean and noisy sector probabilities in
 Fig.~\ref{fig:vqcnni_case}(a) and (b), respectively), the unmitigated wrapped
-RMSE is $0.5133$ rad (median SWPE $-10.7$ dB).  The learned distribution-level maps and decoder
-retraining collapse the error by $7.2$--$8.4$-fold (retrain $0.0608$,
-linear-mse $0.0640$, mlp-ce $0.0664$, linear-ce $0.0715$; median SWPE down to
-$-27.7$ dB), confirming the D-VAQEM premise within the
-unified finite-shot harness.  Observable-level calibrated readout inversion
-is close behind ($0.0643$, $8.0$-fold; inversion with the known fitted kernel
-$6.4$-fold), while folding+ZNE reaches only $2.92$-fold
-(Fig.~\ref{fig:vqcnni_case}(c): median SWPE by method, with the
-distribution-level methods $15$--$17$ dB below the unmitigated baseline and ZNE
-about $10$ dB).  Here the decoder is a flexible network and the
-calibration set is informative, so retraining slightly edges out the frozen
+RMSE is $1.4937$ rad (median SWPE $+0.8$ dB): at $N{=}8$ the deeper circuit
+accumulates enough noise to nearly randomize the phase estimate.  The best
+learned distribution-level maps and decoder retraining collapse the error by
+$14.8$--$21.6$-fold (retrain $0.0690$, mlp-ce $0.0966$, linear-mse $0.1007$;
+median SWPE down to $-26.0$ dB), confirming the D-VAQEM premise within the
+unified finite-shot harness; the linear-ce map is weaker here ($0.4553$,
+$3.3$-fold).  Observable-level methods lag far behind: calibrated readout
+inversion reaches only $1.86$-fold ($0.8009$; inversion with the known fitted
+kernel $1.36$-fold) and folding+ZNE $2.65$-fold
+(Fig.~\ref{fig:vqcnni_case}(c): median SWPE by method, with the best
+distribution-level methods $25$--$27$ dB below the unmitigated baseline and ZNE
+about $7$ dB).  Here the decoder is a flexible network and the
+calibration set is informative, so retraining again edges out the frozen
 maps---the mirror image of the QRANN arm, where the frozen decoder is the
 verified observable itself.  This retraining edge is fragile to the
 calibration-set size: across the protocol-sensitivity passes of
@@ -576,9 +578,9 @@ configuration, not decoder retraining.
 \begin{figure*}[!t]
 \includegraphics[width=\textwidth]{figures/fig_vqcnni_case.png}
 \caption{VQ-CNNI arm.  (a) Clean sector probabilities $p(m\mid\phi)$;
-(b) the same under $p{=}0.01$, $q{=}0.02$; (c) wrap-robust median SWPE (dB,
-lower is better) by method over all trials: distribution-level methods gain
-$15$--$17$ dB over the unmitigated baseline, ZNE about $10$ dB.}
+(b) the same under $p{=}0.01$, $q{=}0.03$; (c) wrap-robust median SWPE (dB,
+lower is better) by method over all trials: the best distribution-level methods gain
+$25$--$27$ dB over the unmitigated baseline, ZNE about $7$ dB.}
 \label{fig:vqcnni_case}
 \end{figure*}
 
@@ -596,8 +598,8 @@ structurally limited for distribution-valued readouts whenever part of the
 channel (readout flip, classical post-processing) is fold-invariant and the
 observable contracts under folding; in all three configurations where
 folding+ZNE is evaluated (QRANN mild/strong and VQ-CNNI), its gains
-($1.0$--$2.9$-fold) trail the best distribution-level result
-($2.8$--$8.4$-fold).
+($1.0$--$2.7$-fold) trail the best distribution-level result
+($2.8$--$15.5$-fold).
 
 The noiseless floor makes mitigation measurable: each arm carries
 a verified or reproducible noiseless accuracy (QRANN $0.1385$; AE-QIP decoder
@@ -1023,7 +1025,7 @@ levels across three variational model families, and the central finding is
 that treating the measurement distribution, rather than the scalar observable,
 as the object of mitigation changes which tools work.  Against verified
 noiseless references, learned distribution-level maps improved every simulated
-configuration (best-map gains $1.9$--$8.0$), observable-level folding+ZNE was
+configuration (best-map gains $1.9$--$15.5$), observable-level folding+ZNE was
 structurally capped on distribution-valued readouts, and model-based maximum
 likelihood swung from best to harmful as its noise model went from exact to
 misspecified.  Because the regression arm is a bit-exact re-implementation of
@@ -1160,14 +1162,14 @@ qrann strong & dvaqem\_mlp\_ce & 0.2575\,(0.0543) & 3.34 \\
 qrann strong & dvaqem\_mlp\_l2 & 0.2573\,(0.0517) & 3.35 \\
 qrann strong & dvaqem\_linear\_mse & 0.3192\,(0.0682) & 2.70 \\
 qrann strong & retrain\_decoder & 0.4086\,(0.0853) & 2.11 \\
-vqcnni depol+readout & none & 0.5133\,(0.0432) & 1.00 \\
-vqcnni depol+readout & linv\_known\_fit & 0.0797\,(0.0098) & 6.44 \\
-vqcnni depol+readout & linv\_calib & 0.0643\,(0.0052) & 7.98 \\
-vqcnni depol+readout & zne\_richardson & 0.1758\,(0.0260) & 2.92 \\
-vqcnni depol+readout & dvaqem\_linear\_ce & 0.0715\,(0.0106) & 7.18 \\
-vqcnni depol+readout & dvaqem\_mlp\_ce & 0.0664\,(0.0086) & 7.73 \\
-vqcnni depol+readout & dvaqem\_linear\_mse & 0.0640\,(0.0051) & 8.02 \\
-vqcnni depol+readout & retrain\_decoder & 0.0608\,(0.0061) & 8.44 \\
+vqcnni depol+readout & none & 1.4937\,(0.0175) & 1.00 \\
+vqcnni depol+readout & linv\_known\_fit & 1.0984\,(0.1625) & 1.36 \\
+vqcnni depol+readout & linv\_calib & 0.8009\,(0.2332) & 1.86 \\
+vqcnni depol+readout & zne\_richardson & 0.5636\,(0.0426) & 2.65 \\
+vqcnni depol+readout & dvaqem\_linear\_ce & 0.4553\,(0.0215) & 3.28 \\
+vqcnni depol+readout & dvaqem\_mlp\_ce & 0.0966\,(0.0257) & 15.46 \\
+vqcnni depol+readout & dvaqem\_linear\_mse & 0.1007\,(0.0170) & 14.83 \\
+vqcnni depol+readout & retrain\_decoder & 0.0690\,(0.0168) & 21.64 \\
 \end{longtable}
 \section{Replication statistics and protocol sensitivity}
 \label{app:stats}
@@ -1178,9 +1180,9 @@ every configuration at each of the four sampling seeds (0--3), each entry a
 mean over 8 finite-shot trials, together with the mean and sample standard
 deviation across seeds and the decoder-retraining gain.  The best map is
 configuration-dependent (\texttt{mlp\_l2} for QRANN, \texttt{linear\_l2} or
-\texttt{linear\_mse} for AE-QIP, \texttt{linear\_mse} for VQ-CNNI) and exceeds
+\texttt{linear\_mse} for AE-QIP, \texttt{mlp\_ce} for VQ-CNNI) and exceeds
 unity in all 24 configuration--seed cells; the reference-seed headline range
-$1.9$--$8.0$ becomes $1.8$--$7.9$ when averaged over seeds.  Individual map
+$1.9$--$15.5$ becomes $1.8$--$15.9$ when averaged over seeds.  Individual map
 variants can fall below unity in the weakest-noise AE-QIP readout-only
 configuration (the shot-aware \texttt{linear\_mse} map reaches $0.79$), which
 is why the robust claim is stated for the best map per configuration,
@@ -1202,7 +1204,7 @@ QRANN strong          & 3.35 & 3.75 & 3.97 & 3.50 & 3.64$\pm$0.28 & 2.20$\pm$0.1
 AE-QIP readout-only   & 1.91 & 1.78 & 1.87 & 1.76 & 1.83$\pm$0.07 & 1.04$\pm$0.34 \\
 AE-QIP depol+readout  & 2.86 & 3.20 & 2.76 & 2.90 & 2.93$\pm$0.19 & 1.72$\pm$0.37 \\
 AE-QIP exact-dm       & 2.74 & 2.90 & 3.35 & 2.58 & 2.89$\pm$0.33 & 1.73$\pm$0.60 \\
-VQ-CNNI depol+readout & 8.02 & 8.01 & 6.79 & 8.71 & 7.88$\pm$0.80 & 7.88$\pm$0.42 \\
+VQ-CNNI depol+readout & 15.46 & 15.73 & 16.45 & 15.82 & 15.87$\pm$0.42 & 20.72$\pm$2.00 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -1228,7 +1230,7 @@ calibration-set size, we repeated the seed-0 benchmark at map iterations
 $\{200,400,800\}$ (default $400$) and calibration sizes $\{9,17,25\}$ (default
 $17$).  Table~\ref{tab:sens} reports the best-map gain in each pass.  The
 best-map gain exceeds unity in all 36 configuration--pass cells (range
-$1.91$--$10.12$); no configuration flips sign, and the configuration ordering
+$1.91$--$20.17$); no configuration flips sign, and the configuration ordering
 is preserved (VQ-CNNI largest, AE-QIP readout-only smallest).  The gains are
 thus stable to a $4\times$ change in training budget and a $\sim\!3\times$
 change in calibration size.  Decoder retraining, by contrast, is sensitive to
@@ -1255,7 +1257,7 @@ QRANN strong          & 3.35 & 3.35 & 3.64 & 3.36 & 3.35 & 3.49 \\
 AE-QIP readout-only   & 1.91 & 1.91 & 1.92 & 1.91 & 1.91 & 1.91 \\
 AE-QIP depol+readout  & 2.77 & 2.86 & 2.85 & 2.75 & 2.86 & 2.91 \\
 AE-QIP exact-dm       & 2.31 & 2.74 & 2.84 & 2.04 & 2.74 & 3.12 \\
-VQ-CNNI depol+readout & 8.48 & 8.02 & 8.00 & 9.99 & 8.02 & 10.12 \\
+VQ-CNNI depol+readout & 18.05 & 15.46 & 13.60 & 7.59 & 15.46 & 20.17 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
