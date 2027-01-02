@@ -5,7 +5,7 @@ Reads results/fusion_poc.json (written by run_fusion_poc.py) and produces:
   tables/main_results.{csv,md,tex}   every (arm, config, method) metric row
   tables/summary.{csv,md,tex}        per-config headline (none vs best)
   tables/validation_caveats.md       quantitative backing for the 3 caveats
-  figures/fig_rmse_panels.png        per-config RMSE bars (log scale)
+  figures/fig_rmse_panels.png        per-config RMSE bars (linear scale)
   figures/fig_improvement_heat.png   gain-vs-none heatmap, methods x configs
   figures/fig_aeqip_ident.png        domain exactness / decoder calibration
   figures/fig_vqcnni_case.png        sector-prob heatmaps + swpe_db bars
@@ -256,7 +256,7 @@ def fig_rmse_panels(rep, path):
         # gain label sits immediately to the right of each bar end
         for i, (m, v) in enumerate(zip(ms, vals)):
             if m != "none" and base:
-                t = ax.text(v * 1.06, i, f"{base / v:.1f}-fold",
+                t = ax.text(v * 1.06, i, f"{base / v:.2f}-fold",
                             va="center", fontsize=8.4, color="#333333")
                 gain_labels.append((ax, i, v, m, t))
         ax.set_yticks(np.arange(len(ms)))
