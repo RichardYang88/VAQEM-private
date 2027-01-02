@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  2 JAN 2027 01:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.17)  2 JAN 2027 09:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -343,73 +343,79 @@ Underfull \hbox (badness 2762) in paragraph at lines 820--838
 e scan
  []
 
-[9] [10]
-Underfull \hbox (badness 1960) in paragraph at lines 998--1004
+[9]
+<figures/fig_hw_structure.png, id=65, 882.54424pt x 790.71883pt>
+File: figures/fig_hw_structure.png Graphic file (type png)
+<use figures/fig_hw_structure.png>
+Package pdftex.def Info: figures/fig_hw_structure.png  used on input line 891.
+(pdftex.def)             Requested size: 510.0pt x 456.94014pt.
+ [10] [11 <./figures/fig_hw_structure.png>]
+Underfull \hbox (badness 1960) in paragraph at lines 1031--1037
 []\OT1/cmr/m/n/10 The depth-dependent fail-ure is a hard-ware phe-
  []
 
 
-Underfull \hbox (badness 3281) in paragraph at lines 1005--1019
+Underfull \hbox (badness 3281) in paragraph at lines 1038--1052
 []\OT1/cmr/m/n/10 The $[][]$ val-ues align with the ear-lier family-
  []
 
 
-Underfull \hbox (badness 3068) in paragraph at lines 1005--1019
+Underfull \hbox (badness 3068) in paragraph at lines 1038--1052
 \OT1/cmr/m/n/10 mit-i-ga-ble regime ($\U/msa/m/n/10 . \OT1/cmr/m/n/10 0\OML/cmm
 /m/it/10 :\OT1/cmr/m/n/10 40$, Ta-ble VI[]), while full
  []
 
 
-Underfull \hbox (badness 1062) in paragraph at lines 1005--1019
+Underfull \hbox (badness 1062) in paragraph at lines 1038--1052
 \OT1/cmr/m/n/10 to mitigate---as in the fam-ily scan, $[]$ mag-ni-tude
  []
 
-[11]
-Underfull \hbox (badness 2142) in paragraph at lines 1061--1063
+[12]
+Underfull \hbox (badness 2142) in paragraph at lines 1094--1096
 []\OT1/cmr/m/n/10 The code sup-port-ing the find-ings of this study
  []
 
-[12]
-Underfull \hbox (badness 4266) in paragraph at lines 1327--1335
+[13]
+Underfull \hbox (badness 4266) in paragraph at lines 1360--1368
  []\OT1/cmr/m/it/7 The bin bias is di-rec-tional, not a uni-form com-pres-
  []
 
 
-Underfull \hbox (badness 4048) in paragraph at lines 1327--1335
+Underfull \hbox (badness 4048) in paragraph at lines 1360--1368
  \OT1/cmr/m/it/7 sion. \OT1/cmr/m/n/7 The fold-1 mean bin off-sets (hard-ware $
 \OMS/cmsy/m/n/7 ^^@$ \OT1/cmr/m/n/7 ex-
  []
 
 
-Underfull \hbox (badness 2393) in paragraph at lines 1327--1335
+Underfull \hbox (badness 2393) in paragraph at lines 1360--1368
  \OT1/cmr/m/n/7 boot-strap in-ter-vals ex-clud-ing zero. A uni-form con-trac-
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 1335--1344
+Underfull \hbox (badness 1178) in paragraph at lines 1368--1377
  \OT1/cmr/m/n/7 chunk mean-row $[]$ to the noise-less ker-nel is $0\OML/cmm/m/i
 t/7 :\OT1/cmr/m/n/7 389$ (CI
  []
 
-[13] (./main.bbl
+[14] (./main.bbl
 Underfull \hbox (badness 1968) in paragraph at lines 332--338
  \OT1/cmr/m/n/9 Guzik, The the-ory of vari-a-tional hy-brid quantum-
  []
 
-[14]
+[15]
 Underfull \hbox (badness 4713) in paragraph at lines 532--538
  []\OT1/cmr/m/n/9 M. Kjaer-gaard, M. E. Schwartz, J. Braum^^?uller,
  []
 
-) [15] (./main.aux) ) 
+) [16] (./main.aux) ) 
 Here is how much of TeX's memory you used:
- 4865 strings out of 480247
- 69107 string characters out of 5896150
- 420837 words of memory out of 5000000
- 22752 multiletter control sequences out of 15000+600000
+ 4872 strings out of 480247
+ 69330 string characters out of 5896150
+ 420909 words of memory out of 5000000
+ 22758 multiletter control sequences out of 15000+600000
  483278 words of font info for 80 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 55i,10n,62p,1792b,371s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 55i,10n,62p,1843b,371s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 bx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb
@@ -436,10 +442,10 @@ cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt
 10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/s
 hare/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (15 pages, 1377239 bytes).
+Output written on main.pdf (16 pages, 1610317 bytes).
 PDF statistics:
- 207 PDF objects out of 1000 (max. 8388607)
- 120 compressed objects within 2 object streams
+ 212 PDF objects out of 1000 (max. 8388607)
+ 122 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 36 words of extra memory for PDF output out of 10000 (max. 10000000)
 

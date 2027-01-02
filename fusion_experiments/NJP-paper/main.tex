@@ -912,11 +912,42 @@ to hardware calls for device-matched noise models or shallower encodings.
 \subsection{Depth dependence on the device}
 \label{sec:hwdepth}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_hw_structure.png}
+\caption{Circuit structures and mitigation dataflow of the device experiments
+of Sec.~\ref{sec:hwdepth}.  (a)~Left: the generic two-qubit control ansatz
+(H and RZ feature encoding, $L$ repeated RY--CX--RY entangling layers, random
+untrained parameters; transpiled depths 7--37).  Right: the 5-qubit QRANN
+family; $U(x)$ is the four-input $Z$-feature map, QRAL$_1$/QRAL$_2$ are
+attention layers and QPL the pooling layer ($q_0\!\to\!q_2$,
+$q_1\!\to\!q_3$); the measured pair $(q_2,q_3)$ carries the observable
+$2Z_2Z_3$.  Brackets mark the three nested variants with their transpiled
+depths and trainable-parameter counts (Table~\ref{tab:qranndepth}).
+(b)~Execution-and-mitigation dataflow, identical for all variants: key-map
+circuits fix the vendor bit-order convention; calibration rows fit the
+readout kernel $A$, train the D-VAQEM maps $f_\omega$ and the retrained
+decoder $g'$; science rows at folds $\lambda\in\{1,3\}$ yield empirical
+distributions $\hat p_\lambda\in\Delta^3$---probability vectors over the
+$K{=}4$ outcomes of the measured pair---which feed all five applicable
+mitigators (colours as in Fig.~\ref{fig:rmse_panels}).  Coloured arrows mark
+the three methods that additionally consume a trained object ($A$,
+$f_\omega$, $g'$); the baseline and ZNE need no trained object (ZNE
+extrapolates the two folds of $\hat p$), hence carry no coloured arrow.
+MLE is greyed out: QRANN has
+no analytic likelihood.  Estimates are scored on held-out science rows
+against the noiseless floor; the gain box uses the per-method definition
+$\mathrm{RMSE}_{\mathrm{none}}/\mathrm{RMSE}_{\mathrm{method}}$, while the
+tables report the best over methods.}\label{fig:hwstruct}
+\end{figure*}
+
 The structural diagnosis above predicts that shallower encodings should
 re-enter the mitigable regime on the same chip.  To test this directly, a
-shallow two-qubit circuit (depth~7, parameters~4) was executed on the same
-WK\_C180\_3 device (qubit block [96,106], 200 shots per circuit, 8 calibration
-and 8 science rows).  The identical linear distribution-level map (D-VAQEM)
+shallow two-qubit hardware-efficient ansatz---H and RZ feature encoding
+followed by RY--CX--RY entangling layers, with random untrained parameters
+(Fig.~\ref{fig:hwstruct}(a), left)---was executed at depth~7 (4~parameters) on
+the same WK\_C180\_3 device (qubit block [96,106], 200 shots per circuit,
+8 calibration and 8 science rows).  The identical linear distribution-level map (D-VAQEM)
 that fails at depths 38--107 reduced the total-variation distance by a factor
 of $2.06$ ($\tv$: $0.118\to0.057$).  To probe the depth dependence, the same
 circuit family was scanned at depths $\{7,13,19,25,31,37\}$ on the identical
@@ -964,11 +995,13 @@ its specific gate structure.  To isolate the contribution of depth alone on the
 identical 5-qubit model family, the QRANN circuit was architecturally simplified
 by retaining only the initial attention layer (QRANN-shallow, 9~parameters,
 transpiled depth~17), and by further adding a single two-qubit pooling layer
-(QRANN-medium, 15~parameters, depth~27).  Each variant was refit on the same
+(QRANN-medium, 15~parameters, depth~27).  The three nested structures are
+sketched in Fig.~\ref{fig:hwstruct}(a) (right).  Each variant was refit on the same
 $8$~calibration rows as the full model (L-BFGS-B, maxiter~200), and all three
 were executed on the same WK\_C180\_3 device (block~$[96,97,98,106,107]$,
 $S{=}1024$ shots, folds~$\{1,3\}$, $4$~keymap~$+$~$96$~data circuits) and
-scored with the full mitigation stack.
+scored with the full mitigation stack
+(dataflow in Fig.~\ref{fig:hwstruct}(b)).
 Table~\ref{tab:qranndepth} reports the outcome: a $1.63$-fold gain for the
 shallow variant, and no improvement over the unmitigated estimate for the
 medium and full variants.
