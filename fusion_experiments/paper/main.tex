@@ -41,8 +41,8 @@ Jiaotong University, Chengdu 610031, China}
 Near-term quantum estimators return a finite-shot measurement distribution
 that a classical decoder maps to the quantity of interest, so noise corrupts
 the distribution before post-processing acts.  We benchmark error mitigation
-at the observable, distribution, and model levels across three variational
-model families with distribution-valued readouts, each measured against a
+at the observable, distribution, and model levels across three model
+families with distribution-valued readouts, each measured against a
 verified noiseless reference.  In simulated noise, learned distribution-level
 maps are the only method class that improves every configuration (best-map
 gains $1.9$--$15.5$); folding with zero-noise extrapolation is structurally
@@ -155,9 +155,11 @@ levels}
 \subsection{Measurement distributions as the data of a hybrid estimator}
 \label{sec:readout}
 
-Each arm prepares a state $\rho(\bm x;\bm\theta)$ with a parametrized circuit
-and measures a pooled outcome $m\in\{1,\dots,K\}$ (a computational-basis
-string, an AE-QIP outcome register, or a collective-imbalance sector).  In the noiseless
+Each arm prepares a state $\rho(\bm x;\bm\theta)$---with trained variational
+parameters $\bm\theta$ for QRANN and VQ-CNNI, and a fixed, nonvariational
+amplitude-estimation circuit for AE-QIP---and measures a pooled outcome
+$m\in\{1,\dots,K\}$ (a computational-basis string, an AE-QIP outcome register,
+or a collective-imbalance sector).  In the noiseless
 limit the estimator is characterized by a conditional distribution
 $\bm p^*(\bm x)=\{p^*_m(\bm x)\}$ over probes $\bm x$ drawn from a held-out
 grid, and by a frozen decoder $g$ trained noiselessly, so that the
@@ -278,10 +280,16 @@ gate counts, $1-(1-p)^G=0.296$ and the coherence-product bound
 $0.322$, overestimate it (Fig.~\ref{fig:aeqip_eps}(b)) because errors on the
 unmeasured encoding register fold
 into the readout marginal only partially.  Held-out probes confirm a single
-$\epsilon$ for all $s$ (residuals $3.7$--$7.5\times10^{-2}$).  Configuration
+$\epsilon$ for all $s$ (residuals $3.7$--$7.5\times10^{-2}$; horizontal dotted
+lines in Fig.~\ref{fig:aeqip_eps}(a)); the analytic configurations (i)--(ii),
+by contrast, use the kernel as ground truth.  Configuration
 (iii) is therefore a deliberately misspecified model-based setting:
 exactly the regime in which learned distribution-level maps should overtake
-kernel-based MLE.
+kernel-based MLE.  Fig.~\ref{fig:aeqip_ident}(c) completes the arm's
+structure: while panels (a)--(b) verify the noiseless loading and kernel, the
+frozen noiseless decoder reproduces the identity on clean probes but is
+systematically biased on noisy ones (shown at $\epsilon{=}0.25$, $q{=}0.03$)---the
+bias that mitigation must remove.
 
 \begin{figure*}[!t]
 \includegraphics[width=0.97\textwidth]{figures/fig_aeqip_ident.png}
@@ -364,7 +372,11 @@ by best score); its noiseless
 accuracy on the original 224-row test set is $R^2{=}0.9873$, RMSE $0.1172$, and
 on the 13 protocol rows RMSE $0.1385$, mean absolute error (MAE) $0.0985$, max AE $0.3146$---the
 floor against which every mitigated number in this arm is scored
-(Fig.~\ref{fig:qrann_case}(a)).  Noise is exact density-matrix per-gate
+(Fig.~\ref{fig:qrann_case}(a)).  Fig.~\ref{fig:qrann_case}(b) shows the clean
+four-bin distribution of the measured pair across these probes---the input that
+noise displaces (Fig.~\ref{fig:qrann_case}(c), strong-noise case) and that
+folding contracts at the observable level (Fig.~\ref{fig:qrann_case}(d)); the
+latter two panels are analyzed in Sec.~\ref{sec:res_qrann}.  Noise is exact density-matrix per-gate
 depolarizing ($p{=}0.01$, ``mild''; $p{=}0.03$, ``strong'') plus an analytic
 two-bit readout flip ($q{=}0.02$ / $0.05$); folding uses $\lambda\in\{1,3,5\}$.
 The noise model and probe-grid sizes are ours: Ref.~\cite{yang2025qrann}
@@ -1054,11 +1066,14 @@ sharp rather than gradual.
 \label{sec:conclusion}
 
 We have compared error mitigation at the observable, distribution, and model
-levels across three variational model families, and the central finding is
+levels across three model families (including a nonvariational
+amplitude-estimation circuit), and the central finding is
 that treating the measurement distribution, rather than the scalar observable,
 as the object of mitigation changes which tools work.  Against verified
 noiseless references, learned distribution-level maps improved every simulated
-configuration (best-map gains $1.9$--$15.5$), observable-level folding+ZNE was
+configuration (best-map gains $1.9$--$15.5$; 54 of 55 method-vs-baseline
+comparisons significant under Holm-adjusted paired tests,
+Appendix~\ref{app:stats}), observable-level folding+ZNE was
 structurally capped on distribution-valued readouts, and model-based maximum
 likelihood swung from best to harmful as its noise model went from exact to
 misspecified.  Because the regression arm is a bit-exact re-implementation of
@@ -1097,13 +1112,6 @@ The code supporting the findings of this study is available at
 \paragraph*{Competing interests.}
 The authors declare no additional competing interests.
 
-\paragraph*{AI-use disclosure.}
-During the preparation of this work the authors used an AI-assisted coding
-tool to develop the software and to assist with language editing. All
-AI-assisted content was reviewed, verified against the underlying data, and
-edited by the authors, who take full responsibility for the content of this
-publication.
-
 \appendix
 
 \section{Full method matrix}
@@ -1116,7 +1124,13 @@ Table~\ref{tab:summary}; method labels are the harness identifiers: \texttt{linv
 \texttt{zne} = folding+ZNE (Richardson or linear), \texttt{dvaqem} = learned
 distribution-level map (linear/MLP with ce/l2/mse loss),
 \texttt{retrain\_decoder} = decoder retraining, and \texttt{mle} = model-based
-maximum likelihood (ideal or oracle kernel).
+maximum likelihood (ideal or oracle kernel).  Configuration labels:
+\texttt{readout\_only} (readout-only), \texttt{depol\_plus\_readout}
+(depol+readout), \texttt{exact\_dm\_pgate} (exact-dm); the hyphenated forms in
+Tables~\ref{tab:seedgains}--\ref{tab:sens} denote the same configurations.
+\texttt{linv\_known}: known analytic kernel (AE-QIP);
+\texttt{linv\_known\_readout}: known readout-flip kernel only (QRANN);
+\texttt{linv\_known\_fit}: fitted effective kernel (VQ-CNNI).
 
 \squeezetable
 \scriptsize
